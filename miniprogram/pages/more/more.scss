@@ -1,0 +1,121 @@
+.intro {
+  margin-top: 8rpx;
+}
+
+.item {
+  margin-bottom: 18rpx;
+  padding: 0;
+  overflow: hidden;
+}
+
+.item-head {
+  display: flex;
+  align-items: flex-start;
+  padding: 26rpx 24rpx;
+}
+
+.item-head:active {
+  background: #f7f9fc;
+}
+
+.item-icon {
+  font-size: 40rpx;
+  line-height: 1.2;
+  margin-right: 18rpx;
+}
+
+.item-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-title {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.item-desc {
+  margin-top: 8rpx;
+  line-height: 1.7;
+}
+
+.item-arrow {
+  margin-left: 12rpx;
+  color: var(--text-3);
+  font-size: 26rpx;
+}
+
+.steps {
+  padding: 4rpx 24rpx 24rpx;
+  border-top: 2rpx solid var(--line);
+  background: #fbfcfe;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 18rpx;
+}
+
+.step-no {
+  flex: none;
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 16rpx;
+  border-radius: 50%;
+  background: #e8effb;
+  color: var(--primary);
+  font-size: 22rpx;
+  text-align: center;
+  line-height: 36rpx;
+}
+
+.step-text {
+  flex: 1;
+  font-size: 25rpx;
+  color: var(--text-2);
+  line-height: 1.8;
+}
+
+.tmpl-btn {
+  margin-top: 22rpx;
+}
+
+.code {
+  margin-top: 20rpx;
+  padding: 22rpx;
+  border-radius: 12rpx;
+  background: #1f2430;
+  color: #d7e0f0;
+  font-size: 22rpx;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 900rpx;
+}
+
+.tip {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 18rpx;
+}
+
+.tip:last-child {
+  margin-bottom: 0;
+}
+
+.tip-dot {
+  flex: none;
+  width: 22rpx;
+  color: var(--primary);
+  font-size: 26rpx;
+  line-height: 1.8;
+}
+
+.tip-text {
+  flex: 1;
+  font-size: 25rpx;
+  color: var(--text-2);
+  line-height: 1.8;
+}

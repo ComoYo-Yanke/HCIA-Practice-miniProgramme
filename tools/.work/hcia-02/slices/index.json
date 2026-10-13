@@ -1,0 +1,116 @@
+{
+  "bankId": "hcia-02",
+  "total": 120,
+  "batchSize": 10,
+  "batches": [
+    {
+      "n": "01",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\slices\\batch-01.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\analysis\\analysis-01.json",
+      "count": 10,
+      "from": 101,
+      "to": 110
+    },
+    {
+      "n": "02",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\slices\\batch-02.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\analysis\\analysis-02.json",
+      "count": 10,
+      "from": 111,
+      "to": 120
+    },
+    {
+      "n": "03",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\slices\\batch-03.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\analysis\\analysis-03.json",
+      "count": 10,
+      "from": 121,
+      "to": 130
+    },
+    {
+      "n": "04",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\slices\\batch-04.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\analysis\\analysis-04.json",
+      "count": 10,
+      "from": 131,
+      "to": 140
+    },
+    {
+      "n": "05",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\slices\\batch-05.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\analysis\\analysis-05.json",
+      "count": 10,
+      "from": 141,
+      "to": 150
+    },
+    {
+      "n": "06",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\slices\\batch-06.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\analysis\\analysis-06.json",
+      "count": 10,
+      "from": 151,
+      "to": 160
+    },
+    {
+      "n": "07",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\slices\\batch-07.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\analysis\\analysis-07.json",
+      "count": 10,
+      "from": 161,
+      "to": 170
+    },
+    {
+      "n": "08",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\slices\\batch-08.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\analysis\\analysis-08.json",
+      "count": 10,
+      "from": 171,
+      "to": 180
+    },
+    {
+      "n": "09",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\slices\\batch-09.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\analysis\\analysis-09.json",
+      "count": 10,
+      "from": 181,
+      "to": 190
+    },
+    {
+      "n": "10",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\slices\\batch-10.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\analysis\\analysis-10.json",
+      "count": 10,
+      "from": 191,
+      "to": 200
+    },
+    {
+      "n": "11",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\slices\\batch-11.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\analysis\\analysis-11.json",
+      "count": 10,
+      "from": 201,
+      "to": 210
+    },
+    {
+      "n": "12",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\slices\\batch-12.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-02\\analysis\\analysis-12.json",
+      "count": 10,
+      "from": 211,
+      "to": 220
+    }
+  ],
+  "chapters": [
+    "AI 概览与发展",
+    "机器学习基础",
+    "深度学习与神经网络",
+    "计算机视觉",
+    "自然语言处理与大模型",
+    "AI 开发框架",
+    "AI 芯片与算力",
+    "昇腾 AI 软硬件栈",
+    "数据工程与数据处理",
+    "算法与数据结构",
+    "AI 应用与行业场景"
+  ]
+}

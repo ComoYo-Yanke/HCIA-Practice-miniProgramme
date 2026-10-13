@@ -1,0 +1,329 @@
+/* ============================================================
+   全局设计令牌与基础样式
+   ============================================================ */
+page {
+  --primary: #2f6fed;
+  --primary-dark: #1f57c9;
+  --primary-soft: #e8f0ff;
+  --ok: #16a34a;
+  --ok-soft: #e7f7ee;
+  --bad: #e5484d;
+  --bad-soft: #fdecec;
+  --warn: #f59e0b;
+  --warn-soft: #fff5e6;
+  --text: #12161f;
+  --text-2: #5b6577;
+  --text-3: #98a2b3;
+  --line: #e8ecf3;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --radius: 20rpx;
+  --shadow: 0 4rpx 20rpx rgba(19, 33, 68, 0.06);
+
+  background: var(--bg);
+  color: var(--text);
+  font-size: 28rpx;
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Helvetica, "Microsoft YaHei", sans-serif;
+}
+
+view, text, button, input, textarea {
+  box-sizing: border-box;
+  word-break: break-word;
+}
+
+.container {
+  padding: 24rpx;
+  padding-bottom: 48rpx;
+}
+
+/* ---------------------------------------------------------- 卡片/排版 */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--shadow);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.between {
+  justify-content: space-between;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.dim {
+  color: var(--text-3);
+}
+
+.tiny {
+  font-size: 24rpx;
+}
+
+.small {
+  font-size: 26rpx;
+}
+
+.bold {
+  font-weight: 600;
+}
+
+.big {
+  font-size: 60rpx;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -2rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background: var(--line);
+  margin: 24rpx 0;
+}
+
+/* --------------------------------------------------------------- 标签 */
+.tag {
+  display: inline-block;
+  font-size: 22rpx;
+  line-height: 1.5;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: #eef2f8;
+  color: var(--text-2);
+  margin: 0 10rpx 8rpx 0;
+}
+
+.tag-primary {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.tag-ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.tag-bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.tag-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+/* --------------------------------------------------------- 进度/数据条 */
+.bar {
+  height: 14rpx;
+  background: #eef2f8;
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999rpx;
+  transition: width 0.35s ease;
+}
+
+.bar-fill.ok {
+  background: var(--ok);
+}
+
+.bar-fill.bad {
+  background: var(--bad);
+}
+
+.bar-fill.warn {
+  background: var(--warn);
+}
+
+/* ------------------------------------------------------------- 统计格 */
+.stat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -8rpx;
+}
+
+.stat-cell {
+  width: 50%;
+  padding: 8rpx;
+}
+
+.stat-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  box-shadow: var(--shadow);
+}
+
+.stat-num {
+  font-size: 46rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+
+/* --------------------------------------------------------------- 按钮 */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:active {
+  background: var(--primary-dark);
+}
+
+.btn-ghost {
+  background: #eef2f8;
+  color: var(--text-2);
+}
+
+.btn-ghost:active {
+  background: #e2e8f2;
+}
+
+.btn-danger {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-group {
+  display: flex;
+  margin-top: 20rpx;
+}
+
+.btn-group .btn {
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.btn-group .btn:last-child {
+  margin-right: 0;
+}
+
+/* ------------------------------------------------------------- 空状态 */
+.empty {
+  text-align: center;
+  color: var(--text-3);
+  padding: 90rpx 40rpx;
+  font-size: 26rpx;
+  line-height: 1.8;
+}
+
+.empty-icon {
+  font-size: 72rpx;
+  margin-bottom: 16rpx;
+}
+
+/* ------------------------------------------------------------- 分组头 */
+.section-title {
+  font-size: 26rpx;
+  color: var(--text-2);
+  font-weight: 600;
+  margin: 28rpx 4rpx 16rpx;
+}
+
+/* ------------------------------------------------------- 错误可见化 */
+/* 任何页面数据出错都直接显示原因，绝不留白屏 */
+.err {
+  border-left: 8rpx solid var(--bad);
+  background: var(--bad-soft);
+}
+
+.err-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--bad);
+  margin-bottom: 10rpx;
+}
+
+.err-body {
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #7a2226;
+  white-space: pre-wrap;
+}
+
+/* --------------------------------------------------------------- AI 区 */
+/* 刷题页与统计页共用，放在全局避免两边重复定义 */
+.ai-body {
+  margin-top: 14rpx;
+  padding: 20rpx 22rpx;
+  border-left: 6rpx solid #7c5cff;
+  border-radius: 12rpx;
+  background: #f6f3ff;
+  color: var(--text);
+  font-size: 26rpx;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ai-ops {
+  margin-top: 20rpx;
+}
+
+.mini-btn {
+  padding: 10rpx 24rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid var(--line);
+  background: var(--card);
+  color: var(--text-2);
+  font-size: 24rpx;
+}
+
+.mini-primary {
+  border-color: rgba(124, 92, 255, 0.45);
+  background: #efeaff;
+  color: #5b3fd6;
+}
+
+.ai-warn {
+  margin-top: 16rpx;
+  padding: 14rpx 18rpx;
+  border-radius: 12rpx;
+  background: var(--bad-soft);
+  color: #a02024;
+  font-size: 23rpx;
+  line-height: 1.7;
+}
+

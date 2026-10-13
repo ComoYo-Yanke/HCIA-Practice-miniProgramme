@@ -1,0 +1,3239 @@
+{
+  "schemaVersion": "1.0",
+  "bank": {
+    "id": "hcia-01",
+    "name": "HCIA 一号题库",
+    "subject": "HCIA-AI",
+    "version": "1.0.0",
+    "description": "由「HCIA一号题库1-100.txt」转换而来，解析与标签待 AI 补全",
+    "sourceFile": "HCIA一号题库1-100.txt",
+    "questionCount": 100,
+    "convertedAt": "2026-10-11T14:25:40.439Z"
+  },
+  "questions": [
+    {
+      "id": "q0086f169ba",
+      "no": 1,
+      "type": "multiple",
+      "stem": "在深度学习任务中，遇到数据不平衡的问题时，可以用以下哪些方法进行解决？",
+      "options": [
+        {
+          "key": "A",
+          "text": "过采样"
+        },
+        {
+          "key": "B",
+          "text": "随机采样"
+        },
+        {
+          "key": "C",
+          "text": "随机欠采样"
+        },
+        {
+          "key": "D",
+          "text": "重编码"
+        }
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,C",
+        "answerKind": "letters",
+        "lineNo": 1
+      }
+    },
+    {
+      "id": "qfa239f4dee",
+      "no": 2,
+      "type": "judge",
+      "stem": "PyTorch、MindSpore等AI开发框架通常提供内置的数据处理功能，用于数据采集、数据清洗、特征选择和归一化等操作。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "answerKind": "judge-true",
+        "lineNo": 5
+      }
+    },
+    {
+      "id": "qff67193b1f",
+      "no": 3,
+      "type": "single",
+      "stem": "在智慧医疗场景下，以下技术未加速 AI 模型建设的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "临床知识图谱 – 数据挖掘"
+        },
+        {
+          "key": "B",
+          "text": "虚拟环境 – 算法实训"
+        },
+        {
+          "key": "C",
+          "text": "智能终端 – 边缘训练"
+        },
+        {
+          "key": "D",
+          "text": "医学影像–计算机视觉"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 8
+      }
+    },
+    {
+      "id": "qa96bc649a9",
+      "no": 4,
+      "type": "single",
+      "stem": "在深度学习网络中，反向传播算法用于计算各层参数的梯度，在反向传播算法中使用什么法则进行链式求导？",
+      "options": [
+        {
+          "key": "A",
+          "text": "乘法法则"
+        },
+        {
+          "key": "B",
+          "text": "链式法则"
+        },
+        {
+          "key": "C",
+          "text": "对等法则"
+        },
+        {
+          "key": "D",
+          "text": "归一法则"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "B",
+        "answerKind": "letters",
+        "lineNo": 12
+      }
+    },
+    {
+      "id": "qee6ab600e3",
+      "no": 5,
+      "type": "single",
+      "stem": "a = [0,1,2,3,4,5,6,7,8,9]; a = Tensor (a, dtype=float32); 在 MindSpore 中，执行以上这段代码后，以下描述正确的是哪个选项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "创建一个维度为 (1,10) 的 Tensor"
+        },
+        {
+          "key": "B",
+          "text": "执行错误，无法创建 Tensor"
+        },
+        {
+          "key": "C",
+          "text": "创建一个维度为 (10,10) 的 Tensor"
+        },
+        {
+          "key": "D",
+          "text": "执行错误，a 必须是 numpy 数组，不能是列表"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 16
+      }
+    },
+    {
+      "id": "q448eac2dd0",
+      "no": 6,
+      "type": "single",
+      "stem": "在 AI 模型开发时，以下哪种操作不属于模型定义的步骤？",
+      "options": [
+        {
+          "key": "A",
+          "text": "选择损失函数"
+        },
+        {
+          "key": "B",
+          "text": "确定输入输出"
+        },
+        {
+          "key": "C",
+          "text": "数据清洗"
+        },
+        {
+          "key": "D",
+          "text": "搭建神经网络"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 20
+      }
+    },
+    {
+      "id": "q762e6f44cf",
+      "no": 7,
+      "type": "single",
+      "stem": "智能驾驶的能力越来越强，以下哪一项因素不是支撑它的关键因素？",
+      "options": [
+        {
+          "key": "A",
+          "text": "强大的 AI 算法"
+        },
+        {
+          "key": "B",
+          "text": "高性能的车规芯片"
+        },
+        {
+          "key": "C",
+          "text": "优质的传统交通"
+        },
+        {
+          "key": "D",
+          "text": "精准的地图与定位"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 24
+      }
+    },
+    {
+      "id": "qb20c07731c",
+      "no": 8,
+      "type": "multiple",
+      "stem": "LSTM 网络结构中由哪些模块共同决定了当前细胞状态需要保留的信息？",
+      "options": [
+        {
+          "key": "A",
+          "text": "上一层的隐藏状态"
+        },
+        {
+          "key": "B",
+          "text": "当前的输入信息"
+        },
+        {
+          "key": "C",
+          "text": "当前层的隐藏状态"
+        },
+        {
+          "key": "D",
+          "text": "上一层的细胞状态"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,D",
+        "answerKind": "letters",
+        "lineNo": 28
+      }
+    },
+    {
+      "id": "q63b5bff2e2",
+      "no": 9,
+      "type": "single",
+      "stem": "在梯度下降训练过程中，使用以下哪个激活函数不容易产生梯度消失问题？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sigmoid 函数"
+        },
+        {
+          "key": "B",
+          "text": "ReLU 函数"
+        },
+        {
+          "key": "C",
+          "text": "tanh 函数"
+        },
+        {
+          "key": "D",
+          "text": "Softmax 函数"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "B",
+        "answerKind": "letters",
+        "lineNo": 32
+      }
+    },
+    {
+      "id": "q5dc9956bab",
+      "no": 10,
+      "type": "multiple",
+      "stem": "John 在使用 AI 框架实现并行训练时，选择了通过梯度累积的方式进行，以下关于他操作的描述中，错误的是哪几项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "为了保证训练结果与原批量训练可以进行对比，梯度累积一般不使用优化器参考"
+        },
+        {
+          "key": "B",
+          "text": "梯度累积的实现，不需要进行任何代码的调整"
+        },
+        {
+          "key": "C",
+          "text": "PyTorch、MindSpore 等框架实现方式大致相同，都可以直接使用，不需要进行调整"
+        },
+        {
+          "key": "D",
+          "text": "对于输入不稳定计算（如动态 batch size）的场景，不适合使用梯度累积"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,C",
+        "answerKind": "letters",
+        "lineNo": 36
+      }
+    },
+    {
+      "id": "qa57530c4fb",
+      "no": 11,
+      "type": "multiple",
+      "stem": "以下哪些选项属于终端设备上所使用的 AI 芯片特征？",
+      "options": [
+        {
+          "key": "A",
+          "text": "低成本"
+        },
+        {
+          "key": "B",
+          "text": "高功耗"
+        },
+        {
+          "key": "C",
+          "text": "高性能"
+        },
+        {
+          "key": "D",
+          "text": "低延迟"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,D",
+        "answerKind": "letters",
+        "lineNo": 43
+      }
+    },
+    {
+      "id": "qea095f2f91",
+      "no": 12,
+      "type": "multiple",
+      "stem": "与 ASIC 芯片相比，以下哪些选项是 FPGA 芯片的特征？",
+      "options": [
+        {
+          "key": "A",
+          "text": "实现相同功能时，需要的芯片面积更大"
+        },
+        {
+          "key": "B",
+          "text": "相同工艺条件下，功耗更小"
+        },
+        {
+          "key": "C",
+          "text": "运行时无需加载配置，可立即运行"
+        },
+        {
+          "key": "D",
+          "text": "研发风险较低"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,D",
+        "answerKind": "letters",
+        "lineNo": 47
+      }
+    },
+    {
+      "id": "q0707d8b9da",
+      "no": 13,
+      "type": "judge",
+      "stem": "DeepSeek V3 是一个基于 GPT 结构的多模态模型，较 V2 版本相比，其训练成本和推理速度都有很大的提升。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 51
+      }
+    },
+    {
+      "id": "q96bfb10b2d",
+      "no": 14,
+      "type": "judge",
+      "stem": "在随机森林中，基学习器所使用的特征衡量指标需要是基尼系数。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 54
+      }
+    },
+    {
+      "id": "q5529edf5e3",
+      "no": 15,
+      "type": "judge",
+      "stem": "损失函数与激活函数是一类函数。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 57
+      }
+    },
+    {
+      "id": "qd2c874c01e",
+      "no": 16,
+      "type": "judge",
+      "stem": "Self-Attention 机制无法捕捉到序列的位置信息，因此在 Transformer 模型中需要添加位置编码。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "answerKind": "judge-true",
+        "lineNo": 60
+      }
+    },
+    {
+      "id": "qcb357a9396",
+      "no": 17,
+      "type": "judge",
+      "stem": "MoE 是一种混合专家模型，这种方案可以有效增强模型的容量和能力，同时在推理时能够动态决定哪些专家模型工作。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "answerKind": "judge-true",
+        "lineNo": 63
+      }
+    },
+    {
+      "id": "q1e535a9adc",
+      "no": 18,
+      "type": "judge",
+      "stem": "在 RNN 中，每一时刻隐藏状态的权重都保持一致，这样可以减少网络的参数量。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "answerKind": "judge-true",
+        "lineNo": 66
+      }
+    },
+    {
+      "id": "qb40d571ee1",
+      "no": 19,
+      "type": "judge",
+      "stem": "AI 开发框架的功能是对开发者提供网络模型接口，模型训练过程中的前向传播和反向传播需要开发者自己完成。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 69
+      }
+    },
+    {
+      "id": "qddf74a04b1",
+      "no": 20,
+      "type": "judge",
+      "stem": "MindSpore 在构建神经网络时，可以通过继承 Cell 类，并复写 init 方法和 construct 方法实现。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "answerKind": "judge-true",
+        "lineNo": 72
+      }
+    },
+    {
+      "id": "qe74f553005",
+      "no": 21,
+      "type": "judge",
+      "stem": "CPU 可以通过提高频率的方式提升 AI 计算性能。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "answerKind": "judge-true",
+        "lineNo": 74
+      }
+    },
+    {
+      "id": "q9ea8a552d4",
+      "no": 22,
+      "type": "judge",
+      "stem": "与 FPGA 相比，相同工艺下，基于 ASIC 的 AI 芯片功耗更大，因此不适合用于手机等终端设备上。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 78
+      }
+    },
+    {
+      "id": "q3bd6601575",
+      "no": 23,
+      "type": "judge",
+      "stem": "CPU 主要提供通用计算，适合复杂逻辑运算，70% 以上的晶体管用于构建算数逻辑单元、缓存 Cache 和控制单元。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "answerKind": "judge-true",
+        "lineNo": 82
+      }
+    },
+    {
+      "id": "q38d3363fa0",
+      "no": 24,
+      "type": "judge",
+      "stem": "随着大模型技术发展，大语言模型已经赋能机器人领域，它使机器人不仅能听懂人类指令，还能认识三维世界中的物体。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "answerKind": "judge-true",
+        "lineNo": 86
+      }
+    },
+    {
+      "id": "qc56f86c05d",
+      "no": 25,
+      "type": "judge",
+      "stem": "理论上，训练时的精度会随着模型复杂度的上升和训练时间的增加不断减小。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 90
+      }
+    },
+    {
+      "id": "qd50382088c",
+      "no": 26,
+      "type": "single",
+      "stem": "在信用卡欺诈检测场景和动植物物种分类场景中，分别对模型的哪个评估指标要求较高？",
+      "options": [
+        {
+          "key": "A",
+          "text": "精准、召回"
+        },
+        {
+          "key": "B",
+          "text": "召回率、召回率"
+        },
+        {
+          "key": "C",
+          "text": "召回率、精准"
+        },
+        {
+          "key": "D",
+          "text": "精准、召回率"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 94
+      }
+    },
+    {
+      "id": "q753bb8e14a",
+      "no": 27,
+      "type": "single",
+      "stem": "某工程师在学习了图学习的知识后，对 DeepSeek V2 的模型结构有了以下认知，其中错误的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "位置编码的作用是为模型提供序列信息"
+        },
+        {
+          "key": "B",
+          "text": "Moe 结构可以提升模型效果"
+        },
+        {
+          "key": "C",
+          "text": "图学习模型可以分析人类知识"
+        },
+        {
+          "key": "D",
+          "text": "transformer block 可以直接堆叠使用"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 102
+      }
+    },
+    {
+      "id": "q1634acee4e",
+      "no": 28,
+      "type": "multiple",
+      "stem": "以下哪些选项属于图像识别技术应用场景？",
+      "options": [
+        {
+          "key": "A",
+          "text": "无人驾驶"
+        },
+        {
+          "key": "B",
+          "text": "安防监控"
+        },
+        {
+          "key": "C",
+          "text": "智能机器人"
+        },
+        {
+          "key": "D",
+          "text": "机器狗"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,C,D",
+        "answerKind": "letters",
+        "lineNo": 110
+      }
+    },
+    {
+      "id": "q9de200047f",
+      "no": 29,
+      "type": "multiple",
+      "stem": "智能家居已经走入我们的生活，AI 可以赋能哪些日常应用？",
+      "options": [
+        {
+          "key": "A",
+          "text": "室内监控"
+        },
+        {
+          "key": "B",
+          "text": "语音控制家电"
+        },
+        {
+          "key": "C",
+          "text": "门锁"
+        },
+        {
+          "key": "D",
+          "text": "室内灯光控制"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,C,D",
+        "answerKind": "letters",
+        "lineNo": 118
+      }
+    },
+    {
+      "id": "q0472c04f93",
+      "no": 30,
+      "type": "single",
+      "stem": "以下哪一种算法使 AI 在自然语言处理领域获得了重大突破",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transformer 架构"
+        },
+        {
+          "key": "B",
+          "text": "卷积神经网络"
+        },
+        {
+          "key": "C",
+          "text": "循环神经网络"
+        },
+        {
+          "key": "D",
+          "text": "信号去噪技术"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "A",
+        "answerKind": "letters",
+        "lineNo": 126
+      }
+    },
+    {
+      "id": "q0329b9a0b9",
+      "no": 31,
+      "type": "single",
+      "stem": "某工程师希望通过 AI 模型实现水果图像分类，以下哪项是训练模型时需要使用的数据？",
+      "options": [
+        {
+          "key": "A",
+          "text": "水果颜色值"
+        },
+        {
+          "key": "B",
+          "text": "水果甜度"
+        },
+        {
+          "key": "C",
+          "text": "敲击水果声音数据"
+        },
+        {
+          "key": "D",
+          "text": "水果图片"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "D",
+        "answerKind": "letters",
+        "lineNo": 134
+      }
+    },
+    {
+      "id": "qc45faa6e4f",
+      "no": 32,
+      "type": "multiple",
+      "stem": "以下哪些芯片可以用来训练 AI 模型",
+      "options": [
+        {
+          "key": "A",
+          "text": "CPU"
+        },
+        {
+          "key": "B",
+          "text": "GPU"
+        },
+        {
+          "key": "C",
+          "text": "XPU"
+        },
+        {
+          "key": "D",
+          "text": "NPU"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,D",
+        "answerKind": "letters",
+        "lineNo": 141
+      }
+    },
+    {
+      "id": "qeb745cfbdc",
+      "no": 33,
+      "type": "judge",
+      "stem": "John 在使用 PyTorch 框架实现 AI 模型训练时，他应该先通过 set_context 设置模型训练相关参数，如设备 ID、计算图模式等",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 148
+      }
+    },
+    {
+      "id": "qb088c5df69",
+      "no": 34,
+      "type": "single",
+      "stem": "以下哪个选项不属于 AI 开发框架?",
+      "options": [
+        {
+          "key": "A",
+          "text": "PyTorch"
+        },
+        {
+          "key": "B",
+          "text": "TensorFlow"
+        },
+        {
+          "key": "C",
+          "text": "MindSpore"
+        },
+        {
+          "key": "D",
+          "text": "Python"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "D",
+        "answerKind": "letters",
+        "lineNo": 151
+      }
+    },
+    {
+      "id": "qe478bb2f1a",
+      "no": 35,
+      "type": "single",
+      "stem": "以下哪项任务特性最适合采用 AI Agent 架构来实现?",
+      "options": [
+        {
+          "key": "A",
+          "text": "仅涉及简单的数值计算，无需外部接口"
+        },
+        {
+          "key": "B",
+          "text": "完全依赖于人类的即时创意和直觉"
+        },
+        {
+          "key": "C",
+          "text": "流程固定且决策路径完全可预定义"
+        },
+        {
+          "key": "D",
+          "text": "需要频繁执行相同或类似的操作序列"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "D",
+        "answerKind": "letters",
+        "lineNo": 158
+      }
+    },
+    {
+      "id": "q959324f5a2",
+      "no": 36,
+      "type": "single",
+      "stem": "某工程师想要部署一个大语言模型的应用，可以通过以下哪个选项获取模型?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ModelZoo"
+        },
+        {
+          "key": "B",
+          "text": "MindSpeed-LLM"
+        },
+        {
+          "key": "C",
+          "text": "ModelArts"
+        },
+        {
+          "key": "D",
+          "text": "MindSDK"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "A",
+        "answerKind": "letters",
+        "lineNo": 165
+      }
+    },
+    {
+      "id": "q39ed9d9310",
+      "no": 37,
+      "type": "single",
+      "stem": "关于 AI 技术，以下哪项描述是错误的?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AI 框架可以提高工程师实现 AI 模型的效率"
+        },
+        {
+          "key": "B",
+          "text": "训练 AI 模型可以不使用数据和 AI 计算芯片"
+        },
+        {
+          "key": "C",
+          "text": "训练 AI 模型使用的数据类别可以是图片、文字或者语音"
+        },
+        {
+          "key": "D",
+          "text": "AI 模型是从数据中学习，不同类型的任务需要的训练数据也不完全相同"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "B",
+        "answerKind": "letters",
+        "lineNo": 172
+      }
+    },
+    {
+      "id": "qbadf5ca0d5",
+      "no": 38,
+      "type": "single",
+      "stem": "Agent 的长期记忆通常不包含哪项内容?",
+      "options": [
+        {
+          "key": "A",
+          "text": "关键事实与结论的摘要"
+        },
+        {
+          "key": "B",
+          "text": "当前会话的全部对话历史"
+        },
+        {
+          "key": "C",
+          "text": "稳定用户画像及行为偏好"
+        },
+        {
+          "key": "D",
+          "text": "被验证有效的成功规划经验"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "B",
+        "answerKind": "letters",
+        "lineNo": 179
+      }
+    },
+    {
+      "id": "q69ab2dbc7b",
+      "no": 39,
+      "type": "single",
+      "stem": "某工程师在训练模型时，可以通过以下哪个工具管理团队的 NPU 算力集群？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mind Edge"
+        },
+        {
+          "key": "B",
+          "text": "MindSpeed-LLM"
+        },
+        {
+          "key": "C",
+          "text": "MindSpore"
+        },
+        {
+          "key": "D",
+          "text": "MindCluster"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "D",
+        "answerKind": "letters",
+        "lineNo": 186
+      }
+    },
+    {
+      "id": "qbecaa12efc",
+      "no": 40,
+      "type": "single",
+      "stem": "DeepSeek-R1 是效果最为出众的模型之一，它属于以下哪个范畴的人工智能？",
+      "options": [
+        {
+          "key": "A",
+          "text": "通用人工智能"
+        },
+        {
+          "key": "B",
+          "text": "超人工智能"
+        },
+        {
+          "key": "C",
+          "text": "弱人工智能"
+        },
+        {
+          "key": "D",
+          "text": "强人工智能"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 193
+      }
+    },
+    {
+      "id": "qa877f66b82",
+      "no": 41,
+      "type": "single",
+      "stem": "以下哪一项是 Transformer 相对于 RNN 的优势？",
+      "options": [
+        {
+          "key": "A",
+          "text": "能够实现中英翻译"
+        },
+        {
+          "key": "B",
+          "text": "可以理解语音信息"
+        },
+        {
+          "key": "C",
+          "text": "能够识别垃圾邮件"
+        },
+        {
+          "key": "D",
+          "text": "能够有效地理解更长的文本信息"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "D",
+        "answerKind": "letters",
+        "lineNo": 201
+      }
+    },
+    {
+      "id": "q2b16dff344",
+      "no": 42,
+      "type": "single",
+      "stem": "在昇腾 AI 软件栈中，MindStudio 属于以下哪一类别？",
+      "options": [
+        {
+          "key": "A",
+          "text": "深度学习框架"
+        },
+        {
+          "key": "B",
+          "text": "管理运维工具"
+        },
+        {
+          "key": "C",
+          "text": "异构计算架构"
+        },
+        {
+          "key": "D",
+          "text": "全流程开发工具链"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "D",
+        "answerKind": "letters",
+        "lineNo": 209
+      }
+    },
+    {
+      "id": "q6b4ce0cc50",
+      "no": 43,
+      "type": "single",
+      "stem": "以下关于聚类算法的描述，错误的是哪项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "层次聚类可采用“自下向上”的混合策略，也可以采用“自面向下”的分析策略"
+        },
+        {
+          "key": "B",
+          "text": "DBSCAN 可以处理不同大小或形状的图，并且不太受噪声和离群点的影响"
+        },
+        {
+          "key": "C",
+          "text": "k-means 需要指定聚类簇数 k，并且初始聚类中心对聚类效果影响很大"
+        },
+        {
+          "key": "D",
+          "text": "k-means 和 DBSCAM 多次运行都不会产生相同的结果"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "D",
+        "answerKind": "letters",
+        "lineNo": 217
+      }
+    },
+    {
+      "id": "q782b9889c0",
+      "no": 44,
+      "type": "single",
+      "stem": "全局梯度下降算法、随机梯度下降算法和批量梯度下降算法均属于梯度下降算法。关于其优缺点，以下哪项描述是错误的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "全局梯度算法可能无法找到损失函数的最小值"
+        },
+        {
+          "key": "B",
+          "text": "批量梯度算法可以达到局部最优"
+        },
+        {
+          "key": "C",
+          "text": "全局梯度算法单步计算过程比较耗时"
+        },
+        {
+          "key": "D",
+          "text": "随机梯度算法可以找到损失函数的最小值"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "D",
+        "answerKind": "letters",
+        "lineNo": 225
+      }
+    },
+    {
+      "id": "q8efa6f4339",
+      "no": 45,
+      "type": "single",
+      "stem": "在卷积神经网络中，ReLU 函数的作用是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "降低参数量"
+        },
+        {
+          "key": "B",
+          "text": "减少特征图尺寸"
+        },
+        {
+          "key": "C",
+          "text": "引入非线性元素"
+        },
+        {
+          "key": "D",
+          "text": "提取图像边缘"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 233
+      }
+    },
+    {
+      "id": "qf45b1f9b29",
+      "no": 46,
+      "type": "single",
+      "stem": "John 会用 PyTorch 实现了一个包含全连接层和 CNN 层的网络结构，以下关于此网络结构的描述正确的是哪个选项？\n\nconv1 = nn.Conv2d(in_channels=3, out_channels=16, kernel_size=3, stride=1, padding=1)\npool = nn.MaxPool2d(kernel_size=2, stride=2, padding=0)\nfc1 = nn.Linear(32 * 8 * 8,128)\nfc2 = nn.Linear(128, 10)\nx = torch.randn (1, 3, 32, 32)\nx = pool(F.relu(conv1(x)))\nx = F.relu(fc1(x))\nx = fc2(x)",
+      "options": [
+        {
+          "key": "A",
+          "text": "网络不可以运行，需要加入池化层后才可正常执行"
+        },
+        {
+          "key": "B",
+          "text": "网络可以正常运行，可用于多（10）分类任务"
+        },
+        {
+          "key": "C",
+          "text": "网络不可执行，需要改变部分隐藏层输出维度后才可执行"
+        },
+        {
+          "key": "D",
+          "text": "网络可以运行，可以接受四维的图像数据集输入"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 241
+      }
+    },
+    {
+      "id": "qc3961f8921",
+      "no": 47,
+      "type": "single",
+      "stem": "以下哪个特性是动态计算图相比静态计算图的主要优势之一？",
+      "options": [
+        {
+          "key": "A",
+          "text": "更低的内存占用"
+        },
+        {
+          "key": "B",
+          "text": "更好的可移植性"
+        },
+        {
+          "key": "C",
+          "text": "更高的灵活性"
+        },
+        {
+          "key": "D",
+          "text": "更高的执行效率"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 257
+      }
+    },
+    {
+      "id": "qe2a209432c",
+      "no": 48,
+      "type": "single",
+      "stem": "现在训练 LLM 存在很多挑战，其中联算比失衡指的是以下哪个选项跟不上 LLM 运算量发展？",
+      "options": [
+        {
+          "key": "A",
+          "text": "内存容量"
+        },
+        {
+          "key": "B",
+          "text": "内存带宽"
+        },
+        {
+          "key": "C",
+          "text": "服务器内部互联带宽"
+        },
+        {
+          "key": "D",
+          "text": "服务器之间互联带宽"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 265
+      }
+    },
+    {
+      "id": "q4f83a98421",
+      "no": 49,
+      "type": "multiple",
+      "stem": "只有更完善的基础数据服务产业，才是 AI 技术能更好发展的基石。关于数据，以下哪些选项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "数据质量和数量对 AI 发展来说很重要"
+        },
+        {
+          "key": "B",
+          "text": "消除数据孤岛现象对 AI 技术拓展很重要"
+        },
+        {
+          "key": "C",
+          "text": "消除数据壁垒对 AI 技术发展很重要"
+        },
+        {
+          "key": "D",
+          "text": "更安全的数据共享是 AI 技术更好发展的基石之一"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,C,D",
+        "answerKind": "letters",
+        "lineNo": 273
+      }
+    },
+    {
+      "id": "q0f6c05741c",
+      "no": 50,
+      "type": "multiple",
+      "stem": "评判分类模型的 F1 值是以下哪些指标的调和均值？",
+      "options": [
+        {
+          "key": "A",
+          "text": "精确度 (precision)"
+        },
+        {
+          "key": "B",
+          "text": "准确率 (accuracy)"
+        },
+        {
+          "key": "C",
+          "text": "有效率 (validity)"
+        },
+        {
+          "key": "D",
+          "text": "召回率 (recall)"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,D",
+        "answerKind": "letters",
+        "lineNo": 281
+      }
+    },
+    {
+      "id": "q28e6ea38cf",
+      "no": 51,
+      "type": "multiple",
+      "stem": "以下关于决策树的描述中，哪些选项是错误的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "ID3, C4.5, CART 等决策树算法都可以用于分类问题"
+        },
+        {
+          "key": "B",
+          "text": "ID3, C4.5, CART 等决策树算法都可以用于回归问题"
+        },
+        {
+          "key": "C",
+          "text": "纯度的量化指标不包括方差"
+        },
+        {
+          "key": "D",
+          "text": "决策树的构造就是进行属性的选择，确定各个特征属性之间的树结构"
+        }
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "B,C",
+        "answerKind": "letters",
+        "lineNo": 290
+      }
+    },
+    {
+      "id": "q1417ee82f4",
+      "no": 52,
+      "type": "multiple",
+      "stem": "机器学习中模型总会存在误差，误差包括哪些部分？",
+      "options": [
+        {
+          "key": "A",
+          "text": "偏差"
+        },
+        {
+          "key": "B",
+          "text": "数据异常值"
+        },
+        {
+          "key": "C",
+          "text": "协方差"
+        },
+        {
+          "key": "D",
+          "text": "方差"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,D",
+        "answerKind": "letters",
+        "lineNo": 297
+      }
+    },
+    {
+      "id": "q13e2b260e0",
+      "no": 53,
+      "type": "multiple",
+      "stem": "关于卷积神经网络池化层，以下哪些描述是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "池化操作采用扫描窗口实现"
+        },
+        {
+          "key": "B",
+          "text": "常用的池化方法有最大池化和平均池化"
+        },
+        {
+          "key": "C",
+          "text": "池化层可以减小特征图的尺寸"
+        },
+        {
+          "key": "D",
+          "text": "经过池化的特征图一定会变小"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,C",
+        "answerKind": "letters",
+        "lineNo": 304
+      }
+    },
+    {
+      "id": "qa39cfee9dc",
+      "no": 54,
+      "type": "multiple",
+      "stem": "如果深度神经网络出现了梯度消失或梯度爆炸问题，以下哪些选项是常用的缓解方式？",
+      "options": [
+        {
+          "key": "A",
+          "text": "使用 Relu 激活函数"
+        },
+        {
+          "key": "B",
+          "text": "随机欠采样"
+        },
+        {
+          "key": "C",
+          "text": "正则化"
+        },
+        {
+          "key": "D",
+          "text": "梯度剪切"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,D",
+        "answerKind": "letters",
+        "lineNo": 311
+      }
+    },
+    {
+      "id": "q2eaf30e49f",
+      "no": 55,
+      "type": "multiple",
+      "stem": "以下哪些结构属于 LSTM？",
+      "options": [
+        {
+          "key": "A",
+          "text": "记忆门"
+        },
+        {
+          "key": "B",
+          "text": "输出门"
+        },
+        {
+          "key": "C",
+          "text": "输入门"
+        },
+        {
+          "key": "D",
+          "text": "遗忘门"
+        }
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "B,C,D",
+        "answerKind": "letters",
+        "lineNo": 318
+      }
+    },
+    {
+      "id": "qff4cd77d13",
+      "no": 56,
+      "type": "multiple",
+      "stem": "John 在使用 AI 框架构建并训练模型时，选择了通过静态图的方式进行，以下关于他操作的描述中，错误的是哪几项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "模型训练完成以后，可以进行跨平台的应用部署"
+        },
+        {
+          "key": "B",
+          "text": "为了保证网络各层之间的维度可以进行计算，随时输出一些中间结果作为参考"
+        },
+        {
+          "key": "C",
+          "text": "对于输入不确定性高（如动态 batch size）的任务，不适合使用静态图"
+        },
+        {
+          "key": "D",
+          "text": "Pytorch、MindSpore 等框架默认为静态图模式，他可以直接使用，不需要做其他配置"
+        }
+      ],
+      "answer": [
+        "B",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "B,D",
+        "answerKind": "letters",
+        "lineNo": 325
+      }
+    },
+    {
+      "id": "q457e49cd87",
+      "no": 57,
+      "type": "multiple",
+      "stem": "以下对数据的操作中可以增加模型泛化能力的有哪些选项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对图片数据进行裁剪、反转操作"
+        },
+        {
+          "key": "B",
+          "text": "复制当前数据，增加数据量"
+        },
+        {
+          "key": "C",
+          "text": "对文字类数据进行随机删除"
+        },
+        {
+          "key": "D",
+          "text": "对音频类数据添加噪声"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,C,D",
+        "answerKind": "letters",
+        "lineNo": 332
+      }
+    },
+    {
+      "id": "q8088cacb27",
+      "no": 58,
+      "type": "multiple",
+      "stem": "使用 AI 芯片训练模型时，对芯片以下哪些能力要求较高？",
+      "options": [
+        {
+          "key": "A",
+          "text": "可扩展性"
+        },
+        {
+          "key": "B",
+          "text": "芯片面积"
+        },
+        {
+          "key": "C",
+          "text": "算力"
+        },
+        {
+          "key": "D",
+          "text": "精度"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,C,D",
+        "answerKind": "letters",
+        "lineNo": 339
+      }
+    },
+    {
+      "id": "q217d54fd1c",
+      "no": 59,
+      "type": "multiple",
+      "stem": "从数据收集开始全流程开发一个 AI 服务包含以下哪些流程？",
+      "options": [
+        {
+          "key": "A",
+          "text": "数据处理"
+        },
+        {
+          "key": "B",
+          "text": "推理部署"
+        },
+        {
+          "key": "C",
+          "text": "应用评估"
+        },
+        {
+          "key": "D",
+          "text": "模型训练"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,C,D",
+        "answerKind": "letters",
+        "lineNo": 346
+      }
+    },
+    {
+      "id": "q4186948d89",
+      "no": 60,
+      "type": "multiple",
+      "stem": "以下哪些选项是构建知识图谱的主要步骤？",
+      "options": [
+        {
+          "key": "A",
+          "text": "确定领域"
+        },
+        {
+          "key": "B",
+          "text": "信息抽取"
+        },
+        {
+          "key": "C",
+          "text": "获取数据"
+        },
+        {
+          "key": "D",
+          "text": "数据加密"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,C",
+        "answerKind": "letters",
+        "lineNo": 353
+      }
+    },
+    {
+      "id": "q403c227548",
+      "no": 61,
+      "type": "judge",
+      "stem": "异常数据在模型训练过程中不需要删除，大量的异常数据可以提升模型的泛化能力。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 360
+      }
+    },
+    {
+      "id": "q0a439df777",
+      "no": 62,
+      "type": "judge",
+      "stem": "前馈神经网络接收前一层的输出，并输出给下一层。采用一种单向多层结构，每一层包含若干个神经元，同一层的神经元之间没有互相连接，层间信息的传送只沿一个方向进行。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "answerKind": "judge-true",
+        "lineNo": 365
+      }
+    },
+    {
+      "id": "qae25371e81",
+      "no": 63,
+      "type": "judge",
+      "stem": "当前 AI 开发框架动态计算图和静态计算图语法兼容，可以直接进行相互转换。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 370
+      }
+    },
+    {
+      "id": "q4061b638c3",
+      "no": 64,
+      "type": "judge",
+      "stem": "AI 芯片会针对矩阵运算做加速设计。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "answerKind": "judge-true",
+        "lineNo": 375
+      }
+    },
+    {
+      "id": "q85e7481734",
+      "no": 65,
+      "type": "judge",
+      "stem": "AscendCL 可以基于第三方框架开发推理类应用，但是需要通过 ATC 工具先对模型进行转换。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "answerKind": "judge-true",
+        "lineNo": 380
+      }
+    },
+    {
+      "id": "q1a12719aa3",
+      "no": 66,
+      "type": "multiple",
+      "stem": "以下哪个选项是归并排序的基本思想？",
+      "options": [
+        {
+          "key": "A",
+          "text": "找一个较小的数，把所有的数和这个数比较把小的移到小的序列上"
+        },
+        {
+          "key": "B",
+          "text": "把它分成两个个数大致相同的子数组，对这两个子数组分别采用归并排序的方法排序"
+        },
+        {
+          "key": "C",
+          "text": "得到原序列之后，选一个枢轴，把小于这个枢轴的放左边，大于一个枢轴的放右边"
+        },
+        {
+          "key": "D",
+          "text": "把它分成两个个数大致相同的子数组，然后再把这两个子数组合并"
+        }
+      ],
+      "answer": [
+        "B",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "B,D",
+        "answerKind": "letters",
+        "lineNo": 385
+      }
+    },
+    {
+      "id": "q4befc3ff8a",
+      "no": 67,
+      "type": "multiple",
+      "stem": "以下哪些选项不能用于聚类任务？",
+      "options": [
+        {
+          "key": "A",
+          "text": "DNN"
+        },
+        {
+          "key": "B",
+          "text": "k-means"
+        },
+        {
+          "key": "C",
+          "text": "DBSCAN"
+        },
+        {
+          "key": "D",
+          "text": "PCA"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,D",
+        "answerKind": "letters",
+        "lineNo": 394
+      }
+    },
+    {
+      "id": "qd14318338a",
+      "no": 68,
+      "type": "single",
+      "stem": "以下哪个选项是知识蒸馏的基本思想？",
+      "options": [
+        {
+          "key": "A",
+          "text": "构建一个较小的网络，将复杂网络的有用信息提取出来迁移到这个网络上"
+        },
+        {
+          "key": "B",
+          "text": "评估原始模型中每个神经元对输出的贡献量，剔除贡献量较小的神经元"
+        },
+        {
+          "key": "C",
+          "text": "评估原始模型中每个神经元对输出的贡献量，对贡献量较小的神经元采用更低位宽的数据类型表示"
+        },
+        {
+          "key": "D",
+          "text": "模型训练完成之后，设置一个阈值，删除低于这个阈值的权重参数，得到一个参数量较小的新网络"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "A",
+        "answerKind": "letters",
+        "lineNo": 403
+      }
+    },
+    {
+      "id": "qf2d014ad4d",
+      "no": 69,
+      "type": "single",
+      "stem": "以下关于 CPU 低时延设计的描述，错误的是哪一个选项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "有很多 ALU 和很少 Cache，缓存合并访问 DRAM，降低时延"
+        },
+        {
+          "key": "B",
+          "text": "高时钟频率降低时延"
+        },
+        {
+          "key": "C",
+          "text": "强大的 ALU 单元，可在很短时钟周期完成计算"
+        },
+        {
+          "key": "D",
+          "text": "复杂逻辑控制单元，多分支程序可通过分支预测能力降低时延"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "A",
+        "answerKind": "letters",
+        "lineNo": 412
+      }
+    },
+    {
+      "id": "q7bacfef42a",
+      "no": 70,
+      "type": "single",
+      "stem": "DeepSeek V3 是主流的大语言模型，它所用到的基础结构是以下哪个选项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "transformer block"
+        },
+        {
+          "key": "B",
+          "text": "seq2seq"
+        },
+        {
+          "key": "C",
+          "text": "CNN"
+        },
+        {
+          "key": "D",
+          "text": "LSTM"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "A",
+        "answerKind": "letters",
+        "lineNo": 421
+      }
+    },
+    {
+      "id": "q9a6ccbe971",
+      "no": 71,
+      "type": "single",
+      "stem": "Seq2Seq 结构的神经网络一般由编码器和解码器两部分组成，关于该结构描述错误的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "解码器可以使用 LSTM"
+        },
+        {
+          "key": "B",
+          "text": "基于 RNN 的 Seq2Seq 模型并行度较低"
+        },
+        {
+          "key": "C",
+          "text": "编码器可以使用 RNN"
+        },
+        {
+          "key": "D",
+          "text": "编码器编码得到的中间向量长度不固定，计算复杂"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "D",
+        "answerKind": "letters",
+        "lineNo": 429
+      }
+    },
+    {
+      "id": "q24216680b2",
+      "no": 72,
+      "type": "single",
+      "stem": "某工程师在学习了深度学习知识后，对 DeepSeek V3 的模型结构有以下认知，其中错误的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "MoE 结构可以提升推理速度"
+        },
+        {
+          "key": "B",
+          "text": "transformer block 可以提取数据特征"
+        },
+        {
+          "key": "C",
+          "text": "强化学习微调可以对齐人类偏好"
+        },
+        {
+          "key": "D",
+          "text": "位置编码的作用是限制输出序列长度"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "D",
+        "answerKind": "letters",
+        "lineNo": 438
+      }
+    },
+    {
+      "id": "qa2e2a1a512",
+      "no": 73,
+      "type": "single",
+      "stem": "以下哪个选项不是 FPGA 架构芯片的特点？",
+      "options": [
+        {
+          "key": "A",
+          "text": "开发周期较短"
+        },
+        {
+          "key": "B",
+          "text": "峰值计算能力较低"
+        },
+        {
+          "key": "C",
+          "text": "可通过编程灵活配置芯片架构"
+        },
+        {
+          "key": "D",
+          "text": "量产后成本低"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "D",
+        "answerKind": "letters",
+        "lineNo": 447
+      }
+    },
+    {
+      "id": "q29cb46e18f",
+      "no": 74,
+      "type": "multiple",
+      "stem": "以下哪些选项不是决策树用于划分节点的依据？",
+      "options": [
+        {
+          "key": "A",
+          "text": "信息增益率"
+        },
+        {
+          "key": "B",
+          "text": "频率"
+        },
+        {
+          "key": "C",
+          "text": "方差"
+        },
+        {
+          "key": "D",
+          "text": "期望"
+        }
+      ],
+      "answer": [
+        "B",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "B,D",
+        "answerKind": "letters",
+        "lineNo": 456
+      }
+    },
+    {
+      "id": "q7ec6f8b05b",
+      "no": 75,
+      "type": "multiple",
+      "stem": "以下关于大模型和小模型的对比描述正确的有哪些选项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "小模型在部署和使用上更加灵活"
+        },
+        {
+          "key": "B",
+          "text": "行业大模型通常使用微调的方式训练"
+        },
+        {
+          "key": "C",
+          "text": "使用大模型的数据集训练小模型，小模型也会产生涌现"
+        },
+        {
+          "key": "D",
+          "text": "小模型可以使用思维链技术来提升准确度"
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B",
+        "answerKind": "letters",
+        "lineNo": 465
+      }
+    },
+    {
+      "id": "qd4916bac51",
+      "no": 76,
+      "type": "multiple",
+      "stem": "在昇腾 AI 处理器中，AI Core 的存储控制单元可以完成以下哪些操作？",
+      "options": [
+        {
+          "key": "A",
+          "text": "转置"
+        },
+        {
+          "key": "B",
+          "text": "补零"
+        },
+        {
+          "key": "C",
+          "text": "解压缩"
+        },
+        {
+          "key": "D",
+          "text": "Img2Col"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,C,D",
+        "answerKind": "letters",
+        "lineNo": 474
+      }
+    },
+    {
+      "id": "q4e668b2aa8",
+      "no": 77,
+      "type": "multiple",
+      "stem": "昇腾 AI 处理器包含 AI Core 模块，这个模块包含以下哪些选项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "矩阵计算单元"
+        },
+        {
+          "key": "B",
+          "text": "存储控制单元"
+        },
+        {
+          "key": "C",
+          "text": "指令发射模块"
+        },
+        {
+          "key": "D",
+          "text": "寄存器"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,C,D",
+        "answerKind": "letters",
+        "lineNo": 483
+      }
+    },
+    {
+      "id": "q3cbc2c98f8",
+      "no": 78,
+      "type": "multiple",
+      "stem": "某工程师想要部署 DeepSeek V3 模型进行推理，他需要考虑以下哪些问题？",
+      "options": [
+        {
+          "key": "A",
+          "text": "微调数据"
+        },
+        {
+          "key": "B",
+          "text": "是否使用量化 / 量化方式"
+        },
+        {
+          "key": "C",
+          "text": "模型结构"
+        },
+        {
+          "key": "D",
+          "text": "设备显存 / 内存容量"
+        }
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "B,C,D",
+        "answerKind": "letters",
+        "lineNo": 492
+      }
+    },
+    {
+      "id": "q5c381d41e1",
+      "no": 79,
+      "type": "multiple",
+      "stem": "当使用机器学习建立模型的过程中，以下哪些属于必备的操作？",
+      "options": [
+        {
+          "key": "A",
+          "text": "特征选择"
+        },
+        {
+          "key": "B",
+          "text": "数据获取"
+        },
+        {
+          "key": "C",
+          "text": "超参数调节"
+        },
+        {
+          "key": "D",
+          "text": "模型构建"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,C,D",
+        "answerKind": "letters",
+        "lineNo": 501
+      }
+    },
+    {
+      "id": "q55abe628e8",
+      "no": 80,
+      "type": "multiple",
+      "stem": "深度学习中，数据增强是一种有效防止过拟合的方法。以下关于数据增强的描述中，正确的有哪几项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在图像分类任务中对图片进行旋转、缩放"
+        },
+        {
+          "key": "B",
+          "text": "语音识别任务中对输入数据添加随机噪声"
+        },
+        {
+          "key": "C",
+          "text": "NLP 中复制同一个词多次进行训练"
+        },
+        {
+          "key": "D",
+          "text": "在图像分类任务中调节图片亮度或对比度"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,D",
+        "answerKind": "letters",
+        "lineNo": 510
+      }
+    },
+    {
+      "id": "qe93594aa60",
+      "no": 81,
+      "type": "judge",
+      "stem": "昇腾 AI 处理器只提供了 DDR 接口，可以外接 DDR4 内存。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 520
+      }
+    },
+    {
+      "id": "q40626644ac",
+      "no": 82,
+      "type": "judge",
+      "stem": "SVM、k-NN 和 k-means 都属于非参数模型。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 525
+      }
+    },
+    {
+      "id": "q37b14dbff3",
+      "no": 83,
+      "type": "judge",
+      "stem": "数据降维的目的是减少数据量，增加模型的准确度。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 530
+      }
+    },
+    {
+      "id": "qb34b980640",
+      "no": 84,
+      "type": "judge",
+      "stem": "Sigmoid、tanh 和 Softsign 这些激活函数在网络层数加深时，都不能避免梯度消失的问题。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "answerKind": "judge-true",
+        "lineNo": 535
+      }
+    },
+    {
+      "id": "qc6f948acbb",
+      "no": 85,
+      "type": "judge",
+      "stem": "机器学习是深度学习的一部分，人工智能也是深度学习的一部分。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 540
+      }
+    },
+    {
+      "id": "q038f99c42d",
+      "no": 86,
+      "type": "single",
+      "stem": "AI 的发展取决于诸多因素，其中 AI 学习能力的提升得益于以下哪个选项的发展？",
+      "options": [
+        {
+          "key": "A",
+          "text": "传感器"
+        },
+        {
+          "key": "B",
+          "text": "算法"
+        },
+        {
+          "key": "C",
+          "text": "芯片"
+        },
+        {
+          "key": "D",
+          "text": "数据"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "B",
+        "answerKind": "letters",
+        "lineNo": 545
+      }
+    },
+    {
+      "id": "q50c207f359",
+      "no": 87,
+      "type": "single",
+      "stem": "自然语言处理的应用场景不包括以下哪一个选项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "图像识别"
+        },
+        {
+          "key": "B",
+          "text": "机器翻译"
+        },
+        {
+          "key": "C",
+          "text": "文本分类"
+        },
+        {
+          "key": "D",
+          "text": "舆情分析"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "A",
+        "answerKind": "letters",
+        "lineNo": 554
+      }
+    },
+    {
+      "id": "qf79327ae66",
+      "no": 88,
+      "type": "single",
+      "stem": "以下关于数据预处理的描述中，哪个选项是错误的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "数据清理包含填充缺失值，发现并消除噪声数据及异常点"
+        },
+        {
+          "key": "B",
+          "text": "数据降维简化数据属性，避免维度爆炸"
+        },
+        {
+          "key": "C",
+          "text": "通过主成分分析来增强数据特征的可解释性"
+        },
+        {
+          "key": "D",
+          "text": "数据标准化通过标准化数据来减少噪声，并提高模型准确性"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 563
+      }
+    },
+    {
+      "id": "q95f911a191",
+      "no": 89,
+      "type": "single",
+      "stem": "模型构建流程的正确步骤是以下哪个选项？①.验证模型 ②.分割数据 ③.用户反馈数据优化模型 ④.训练模型 ⑤.部署模型 ⑥.测试模型",
+      "options": [
+        {
+          "key": "A",
+          "text": "2->4->1->3->6->5"
+        },
+        {
+          "key": "B",
+          "text": "2->4->3->1->5->6"
+        },
+        {
+          "key": "C",
+          "text": "2->4->3->1->6->5"
+        },
+        {
+          "key": "D",
+          "text": "2->4->1->6->5->3"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "D",
+        "answerKind": "letters",
+        "lineNo": 572
+      }
+    },
+    {
+      "id": "q39a6d5f00e",
+      "no": 90,
+      "type": "single",
+      "stem": "关于反向传播，以下描述错误的是哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "反向传播可以结合梯度下降算法更新网络权重"
+        },
+        {
+          "key": "B",
+          "text": "反向传播指的是误差通过网络反向传播"
+        },
+        {
+          "key": "C",
+          "text": "反向传播只能在前馈神经网络中运用"
+        },
+        {
+          "key": "D",
+          "text": "反向传播会使用激活函数的梯度"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 581
+      }
+    },
+    {
+      "id": "q4d2728472e",
+      "no": 91,
+      "type": "single",
+      "stem": "输入一个 32×32 的图像，用大小为 5×5 的卷积核进行步长为 1 的卷积计算，输出的图像尺寸为以下哪个选项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "23×23"
+        },
+        {
+          "key": "B",
+          "text": "28×23"
+        },
+        {
+          "key": "C",
+          "text": "28×28"
+        },
+        {
+          "key": "D",
+          "text": "29×29"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 589
+      }
+    },
+    {
+      "id": "q69ad6876c9",
+      "no": 92,
+      "type": "single",
+      "stem": "以下哪一项是张量 [[[1,2],[3,4]],[[5,6],[7,8]],[[9,10],[11,12]]] 的正确形状？",
+      "options": [
+        {
+          "key": "A",
+          "text": "[3,2,2]"
+        },
+        {
+          "key": "B",
+          "text": "[3,2,3]"
+        },
+        {
+          "key": "C",
+          "text": "[2,3,2]"
+        },
+        {
+          "key": "D",
+          "text": "[2,2,3]"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "A",
+        "answerKind": "letters",
+        "lineNo": 598
+      }
+    },
+    {
+      "id": "q0cdb0886e8",
+      "no": 93,
+      "type": "single",
+      "stem": "昇腾大模型解决方案提供了全流程的工具，以下哪个工具可用于性能调优？",
+      "options": [
+        {
+          "key": "A",
+          "text": "MindIE"
+        },
+        {
+          "key": "B",
+          "text": "MindSpore"
+        },
+        {
+          "key": "C",
+          "text": "MindStudio"
+        },
+        {
+          "key": "D",
+          "text": "MindSpeed"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 607
+      }
+    },
+    {
+      "id": "q0ea6ab4b38",
+      "no": 94,
+      "type": "single",
+      "stem": "在神经网络训练过程中，使用以下哪些激活函数不容易产生梯度消失的现象？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Swish 函数"
+        },
+        {
+          "key": "B",
+          "text": "Tanh 函数"
+        },
+        {
+          "key": "C",
+          "text": "ReLU 函数"
+        },
+        {
+          "key": "D",
+          "text": "Sign 函数"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "answerKind": "letters",
+        "lineNo": 616
+      }
+    },
+    {
+      "id": "q48e8007c18",
+      "no": 95,
+      "type": "multiple",
+      "stem": "某工程师使用一个全连接神经网络实现了 10 分类任务，此网络有 2 层隐藏层，每层均有 32 个神经元，输出层有 10 个神经元，输入层有 20 个神经元。现在需要修改此网络结构以实现 2 分类任务，以下哪些修改不能实现该功能？",
+      "options": [
+        {
+          "key": "A",
+          "text": "增加一层隐藏层，神经元数为 16，并将输出层神经元数量修改为 2"
+        },
+        {
+          "key": "B",
+          "text": "将隐藏层和输出层神经元数量减半"
+        },
+        {
+          "key": "C",
+          "text": "减少输入层神经元数量"
+        },
+        {
+          "key": "D",
+          "text": "减少一层隐藏层，将剩下的隐藏层神经元数量减半"
+        }
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "B,C,D",
+        "answerKind": "letters",
+        "lineNo": 625
+      }
+    },
+    {
+      "id": "q8ed73e789c",
+      "no": 96,
+      "type": "multiple",
+      "stem": "John 想要使用 PyTorch 实现一个用于机器翻译的模型，以下关于他操作描述正确的有哪些选项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "重载__init__方法用于模型初始化"
+        },
+        {
+          "key": "B",
+          "text": "重载 backward 方法用于定义自动微分过程"
+        },
+        {
+          "key": "C",
+          "text": "重载 construct 方法用于定义前向计算过程"
+        },
+        {
+          "key": "D",
+          "text": "构建的模型类应该继承 nn.Module"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,D",
+        "answerKind": "letters",
+        "lineNo": 634
+      }
+    },
+    {
+      "id": "q513710d486",
+      "no": 97,
+      "type": "judge",
+      "stem": "大的模型在工业应用时会有运行效率的问题，所以为了保证效率，模型越小越好。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 643
+      }
+    },
+    {
+      "id": "q0d5eaff932",
+      "no": 98,
+      "type": "judge",
+      "stem": "朴素贝叶斯算法假设样本特征之间相互独立，且对于样本缺失值较为敏感。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "answerKind": "judge-false",
+        "lineNo": 648
+      }
+    },
+    {
+      "id": "q25e1911555",
+      "no": 99,
+      "type": "judge",
+      "stem": "同一个模型，训练比推理要求的硬件性能更高。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "answerKind": "judge-true",
+        "lineNo": 653
+      }
+    },
+    {
+      "id": "q468e3e2abf",
+      "no": 100,
+      "type": "judge",
+      "stem": "CANN 中提供了 DVPP 和 AIPP，前者使用昇腾 AI 处理器中的 DVPP 模块对图像进行处理，后者使用 AICore 对图像进行处理。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "source": "HCIA一号题库1-100",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "answerKind": "judge-true",
+        "lineNo": 658
+      }
+    }
+  ]
+}

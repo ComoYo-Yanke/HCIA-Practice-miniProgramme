@@ -1,0 +1,82 @@
+[
+  {
+    "id": "qa3c3fb8754",
+    "analysis": "MindSpore 按抽象程度提供 High-Level、Medium-Level、Low-Level 三个层次的 API：高层 API 封装训练与推理全流程，中层 API 提供网络构建、损失函数、优化器等模块，低层 API 暴露张量、算子等底层能力供自由组合。选项中的 Base-Level API 并非 MindSpore 官方分层，属于干扰项。",
+    "tags": ["MindSpore", "High-Level API", "Low-Level API", "AI开发框架"],
+    "chapter": "AI 开发框架",
+    "difficulty": 4,
+    "reviewNote": ""
+  },
+  {
+    "id": "qd6cec8c8e4",
+    "analysis": "tanh 的值域为 (-1,1) 且关于原点对称，输出均值为 0，梯度方向在各层间更一致，避免了 Sigmoid 输出恒正造成的之字形更新，因此通常收敛更快；但二者在饱和区都存在梯度消失问题。命题的对称性与收敛性表述均正确。",
+    "tags": ["tanh", "Sigmoid", "激活函数", "梯度消失"],
+    "chapter": "深度学习与神经网络",
+    "difficulty": 2,
+    "reviewNote": ""
+  },
+  {
+    "id": "qafba904542",
+    "analysis": "Ascend Extension for PyTorch（torch_npu）采用算子粒度的适配方式，把 PyTorch 的算子映射或重写为昇腾 NPU 的自定义算子实现，昇腾尚未支持的算子则回退到 CPU 执行。它并非以整层或整图为单位替换后端，图模式编译只是可选的加速手段，因此层粒度、图粒度均不准确。",
+    "tags": ["Ascend Extension for PyTorch", "torch_npu", "算子适配", "昇腾NPU"],
+    "chapter": "昇腾 AI 软硬件栈",
+    "difficulty": 4,
+    "reviewNote": ""
+  },
+  {
+    "id": "q49f92652fb",
+    "analysis": "机器翻译的输入是源语言句子、输出是目标语言句子，本质是序列到序列的文本生成任务，应选择文本生成类算法，如基于 Transformer 的 Seq2Seq 模型。文本分类输出的是离散类别标签；字符识别属于 OCR、面向图像中的文字；语义分割是对图像逐像素分类，三者的任务形态都与机器翻译不符。",
+    "tags": ["机器翻译", "文本生成", "Seq2Seq", "Transformer"],
+    "chapter": "自然语言处理与大模型",
+    "difficulty": 2,
+    "reviewNote": ""
+  },
+  {
+    "id": "qaf4b403349",
+    "analysis": "DeepSeek-R1-Zero 完全跳过了监督微调（SFT）冷启动，直接在基础模型上做纯强化学习，其核心算法是 GRPO（Group Relative Policy Optimization），通过组内相对得分估计优势，省去了价值网络。SFT 依赖人工标注数据，RLHF 与 DPO 依赖人类偏好数据，都与 R1-Zero 的无 SFT 路线不同。",
+    "tags": ["DeepSeek-R1-Zero", "GRPO", "强化学习", "大语言模型"],
+    "chapter": "自然语言处理与大模型",
+    "difficulty": 3,
+    "reviewNote": ""
+  },
+  {
+    "id": "qff192033af",
+    "analysis": "错误项是 C：CPU 的职责是指令解释（取指、译码、执行）与运算控制，长期保存数据由内存、硬盘等存储部件承担，CPU 内部只有少量寄存器和缓存，并不负责存储硬件中的数据。其余描述成立：FPGA 是可编程的半定制芯片，ASIC 是全定制专用集成电路，GPU 定位于图像与大规模并行运算。",
+    "tags": ["CPU", "FPGA", "ASIC", "GPU"],
+    "chapter": "AI 芯片与算力",
+    "difficulty": 3,
+    "reviewNote": ""
+  },
+  {
+    "id": "q971fa7c106",
+    "analysis": "三者的包含关系是人工智能 ⊃ 机器学习 ⊃ 深度学习：人工智能是最大的范畴，机器学习是实现人工智能的一类方法，深度学习则是机器学习中以多层神经网络为特征的子集。其余选项都颠倒了层级，例如把深度学习或机器学习当成最大的概念。",
+    "tags": ["人工智能", "机器学习", "深度学习"],
+    "chapter": "AI 概览与发展",
+    "difficulty": 1,
+    "reviewNote": ""
+  },
+  {
+    "id": "q164ddf846d",
+    "analysis": "同时利用大量未标记数据和少量已标记数据进行训练，正是半监督学习的定义，它借助无标注样本刻画数据分布，缓解标注成本高、标注样本稀缺的问题。监督学习只使用有标签样本，无监督学习完全没有标签，自监督学习通过构造代理任务生成伪标签，仍不属于使用人工标记数据的设定。",
+    "tags": ["半监督学习", "监督学习", "无监督学习", "自监督学习"],
+    "chapter": "机器学习基础",
+    "difficulty": 1,
+    "reviewNote": ""
+  },
+  {
+    "id": "qe949b66627",
+    "analysis": "DeepSeek-R1 是推理型大语言模型，核心能力是自然语言的理解与生成，因此可用于代码生成、文本创作和智能问答等文本任务，其强化学习训练还增强了复杂推理与对齐能力。3 维模型渲染属于计算机图形学的建模与渲染管线范畴，依赖几何变换、光照和光栅化计算，不在语言模型的能力范围内。",
+    "tags": ["DeepSeek-R1", "代码生成", "智能问答", "大语言模型"],
+    "chapter": "自然语言处理与大模型",
+    "difficulty": 1,
+    "reviewNote": ""
+  },
+  {
+    "id": "qcf024c660b",
+    "analysis": "昇腾 AI 处理器采用 SoC 架构，主要硬件包括芯片系统控制 CPU、AI 计算引擎（AI Core）、数字视觉预处理模块（DVPP）以及多层级片上缓存或缓冲区，分别负责控制调度、矩阵与向量计算、图像视频预处理和数据搬运。四个选项均属于其硬件组成部分。",
+    "tags": ["昇腾AI处理器", "AI Core", "DVPP", "片上缓存"],
+    "chapter": "昇腾 AI 软硬件栈",
+    "difficulty": 3,
+    "reviewNote": ""
+  }
+]

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "qf89252e559",
+    "no": 301,
+    "type": "judge",
+    "stem": "人工智能和深度学习是两个互不相关的技术。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ]
+  },
+  {
+    "id": "q753f6981c2",
+    "no": 302,
+    "type": "judge",
+    "stem": "智能座舱是 AI 赋能汽车的一项重要应用，它不仅使用了语音识别功能，还使用了计算机视觉技术。同时，大模型技术的加入，使得车机系统更加智能，不仅能执行基本操作，还能智能的回答问题。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ]
+  },
+  {
+    "id": "q1852d9db7d",
+    "no": 303,
+    "type": "judge",
+    "stem": "在当今快速发展的科技时代，人工智能已经成为我们生活中不可或缺的一部分。例如语音助手就是使用了计算机视觉技术和自然语言处理技术来识别是谁发出了什么样的指令。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ]
+  },
+  {
+    "id": "qd85cfb6764",
+    "no": 304,
+    "type": "judge",
+    "stem": "MindSpore 中的损失函数可以分为内置的损失函数和自定义损失函数，其中自定义损失函数需要通过继承 nn.Cell 或者 nn.LossBase 来实现。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ]
+  },
+  {
+    "id": "q66f1cccceb",
+    "no": 305,
+    "type": "judge",
+    "stem": "多层感知机具备非线性分类的能力，这种能力来自类似 f(x)=ax 这样的激活函数和多层网络结构。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ]
+  },
+  {
+    "id": "q62d367aea4",
+    "no": 306,
+    "type": "judge",
+    "stem": "L1 正则化添加的成本与权重系数的平方成正比。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ]
+  },
+  {
+    "id": "q3898bffd4f",
+    "no": 307,
+    "type": "judge",
+    "stem": "K – 折交叉验证中，k 一般大于等于 2，实际操作时一般从 3 开始取，只有在原始数据集数据量小的时候才会尝试取 2。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ]
+  },
+  {
+    "id": "qe37a0818b0",
+    "no": 308,
+    "type": "judge",
+    "stem": "使用 MindSpore 构建神经网络时，应继承 Module 类，并重写__init__方法与 forward 方法。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ]
+  },
+  {
+    "id": "q2c963a0c66",
+    "no": 309,
+    "type": "judge",
+    "stem": "MindSpore 中构建神经网络类，需要继承 nn.Module。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ]
+  },
+  {
+    "id": "q8be2e36e26",
+    "no": 310,
+    "type": "judge",
+    "stem": "RNN 中不同时刻的权重参数是共享的。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ]
+  }
+]

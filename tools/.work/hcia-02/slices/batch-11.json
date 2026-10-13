@@ -1,0 +1,272 @@
+[
+  {
+    "id": "qc8864b78d3",
+    "no": 201,
+    "type": "single",
+    "stem": "在信用卡欺诈检测场景和垃圾邮件分类场景中，分别对模型的哪个评估指标要求较高?",
+    "options": [
+      {
+        "key": "A",
+        "text": "精度、召回率"
+      },
+      {
+        "key": "B",
+        "text": "召回率、精度"
+      },
+      {
+        "key": "C",
+        "text": "召回率、召回率"
+      },
+      {
+        "key": "D",
+        "text": "精度、精度"
+      }
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "q105c03a600",
+    "no": 202,
+    "type": "single",
+    "stem": "以下关于模型训练中“学习率”的描述，错误的是哪一项?",
+    "options": [
+      {
+        "key": "A",
+        "text": "学习率过大可能导致模型震荡不收敛"
+      },
+      {
+        "key": "B",
+        "text": "学习率过小会使训练速度过慢"
+      },
+      {
+        "key": "C",
+        "text": "学习率在训练过程中必须保持固定"
+      },
+      {
+        "key": "D",
+        "text": "自适应优化器会动态调整学习率"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "q63d839d2db",
+    "no": 203,
+    "type": "single",
+    "stem": "MindSpore 中，用于定义神经网络层的核心模块是?",
+    "options": [
+      {
+        "key": "A",
+        "text": "mindspore.dataset"
+      },
+      {
+        "key": "B",
+        "text": "mindspore.nn"
+      },
+      {
+        "key": "C",
+        "text": "mindspore.train"
+      },
+      {
+        "key": "D",
+        "text": "mindspore.common"
+      }
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "q3d92e68aaf",
+    "no": 204,
+    "type": "single",
+    "stem": "昇腾 AI 软件栈中，负责异构计算资源调度的是?",
+    "options": [
+      {
+        "key": "A",
+        "text": "CANN"
+      },
+      {
+        "key": "B",
+        "text": "MindSpore"
+      },
+      {
+        "key": "C",
+        "text": "MindStudio"
+      },
+      {
+        "key": "D",
+        "text": "ModelZoo"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "qb1003f7882",
+    "no": 205,
+    "type": "single",
+    "stem": "以下关于过拟合和欠拟合的描述，正确的是哪一项?",
+    "options": [
+      {
+        "key": "A",
+        "text": "过拟合是模型在训练集上表现差，测试集上表现好"
+      },
+      {
+        "key": "B",
+        "text": "欠拟合是模型复杂度过高导致的"
+      },
+      {
+        "key": "C",
+        "text": "增加训练数据可以缓解过拟合"
+      },
+      {
+        "key": "D",
+        "text": "减少模型参数量可以缓解欠拟合"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "q21c68da531",
+    "no": 206,
+    "type": "single",
+    "stem": "以下哪种技术不属于数据增强的方式?",
+    "options": [
+      {
+        "key": "A",
+        "text": "图像翻转"
+      },
+      {
+        "key": "B",
+        "text": "文本随机替换同义词"
+      },
+      {
+        "key": "C",
+        "text": "数据归一化"
+      },
+      {
+        "key": "D",
+        "text": "音频添加背景噪声"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "q02b2b7e9fa",
+    "no": 207,
+    "type": "single",
+    "stem": "Transformer 模型中，Multi-Head Attention 的作用是?",
+    "options": [
+      {
+        "key": "A",
+        "text": "降低计算成本"
+      },
+      {
+        "key": "B",
+        "text": "捕捉不同维度的语义信息"
+      },
+      {
+        "key": "C",
+        "text": "减少参数数量"
+      },
+      {
+        "key": "D",
+        "text": "替代位置编码"
+      }
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "q715f7fdbea",
+    "no": 208,
+    "type": "single",
+    "stem": "以下关于 AI 芯片的描述，正确的是哪一项?",
+    "options": [
+      {
+        "key": "A",
+        "text": "GPU 仅适用于模型推理，不适用于训练"
+      },
+      {
+        "key": "B",
+        "text": "NPU 是专门为 AI 计算设计的芯片"
+      },
+      {
+        "key": "C",
+        "text": "CPU 的 AI 计算性能远高于 GPU"
+      },
+      {
+        "key": "D",
+        "text": "FPGA 的功耗比 ASIC 高"
+      }
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "qe5d92a4f97",
+    "no": 209,
+    "type": "single",
+    "stem": "机器学习中，“特征工程”的核心目的是?",
+    "options": [
+      {
+        "key": "A",
+        "text": "减少数据量"
+      },
+      {
+        "key": "B",
+        "text": "提升模型的泛化能力和预测精度"
+      },
+      {
+        "key": "C",
+        "text": "降低模型复杂度"
+      },
+      {
+        "key": "D",
+        "text": "加快模型训练速度"
+      }
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "q4522196ffa",
+    "no": 210,
+    "type": "single",
+    "stem": "以下关于 MindSpore 动态图和静态图的描述，错误的是哪一项?",
+    "options": [
+      {
+        "key": "A",
+        "text": "动态图支持即时执行和调试"
+      },
+      {
+        "key": "B",
+        "text": "静态图需要先编译再执行"
+      },
+      {
+        "key": "C",
+        "text": "动态图的执行效率高于静态图"
+      },
+      {
+        "key": "D",
+        "text": "MindSpore 支持动态图和静态图切换"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  }
+]

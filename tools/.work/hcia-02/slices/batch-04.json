@@ -1,0 +1,271 @@
+[
+  {
+    "id": "qa3c3fb8754",
+    "no": 131,
+    "type": "multiple",
+    "stem": "MindSpore向用户提供了多个不同层次的API，支撑用户进行AI应用（算法模型）开发，包括以下哪些选项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "Medium-Level API"
+      },
+      {
+        "key": "B",
+        "text": "Base-Level API"
+      },
+      {
+        "key": "C",
+        "text": "High-Level API"
+      },
+      {
+        "key": "D",
+        "text": "Low-Level API"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "qd6cec8c8e4",
+    "no": 132,
+    "type": "judge",
+    "stem": "tanh激活函数输出关于0点对称，相比于Sigmoid函数可以加快模型的收敛。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ]
+  },
+  {
+    "id": "qafba904542",
+    "no": 133,
+    "type": "single",
+    "stem": "Ascend Extension for PyTorch插件是基于昇腾的深度学习适配框架，使昇腾NPU可以支持PyTorch框架，这种实现方式粒度为以下哪个选项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "层粒度"
+      },
+      {
+        "key": "B",
+        "text": "图粒度"
+      },
+      {
+        "key": "C",
+        "text": "算子粒度"
+      },
+      {
+        "key": "D",
+        "text": "动态选择"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "q49f92652fb",
+    "no": 134,
+    "type": "single",
+    "stem": "John想要实现一个机器翻译的应用，他可以选择以下哪个类别的算法？",
+    "options": [
+      {
+        "key": "A",
+        "text": "文本分类"
+      },
+      {
+        "key": "B",
+        "text": "字符识别"
+      },
+      {
+        "key": "C",
+        "text": "语义分割"
+      },
+      {
+        "key": "D",
+        "text": "文本生成"
+      }
+    ],
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "qaf4b403349",
+    "no": 135,
+    "type": "single",
+    "stem": "DeepSeek-R1-Zero使用了以下哪项技术？",
+    "options": [
+      {
+        "key": "A",
+        "text": "GRPO"
+      },
+      {
+        "key": "B",
+        "text": "DPO"
+      },
+      {
+        "key": "C",
+        "text": "SFT"
+      },
+      {
+        "key": "D",
+        "text": "RLHF"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "qff192033af",
+    "no": 136,
+    "type": "single",
+    "stem": "从技术架构角度，关于AI芯片的描述，错误的是哪一个选项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "FPGA实现了半定制芯片的功能"
+      },
+      {
+        "key": "B",
+        "text": "ASIC属于专用集成电路"
+      },
+      {
+        "key": "C",
+        "text": "CPU的功能主要是解释计算机指令以及储存计算机硬件中的数据"
+      },
+      {
+        "key": "D",
+        "text": "GPU是一种专门在个人电脑、工作站、游戏和一些移动设备上进行图像运算工作的微处理器"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "q971fa7c106",
+    "no": 137,
+    "type": "single",
+    "stem": "以下哪一个选项正确描述了AI、机器学习、深度学习之间从大到小的包含关系？",
+    "options": [
+      {
+        "key": "A",
+        "text": "AI、机器学习、深度学习"
+      },
+      {
+        "key": "B",
+        "text": "深度学习、AI、机器学习"
+      },
+      {
+        "key": "C",
+        "text": "深度学习、机器学习、AI"
+      },
+      {
+        "key": "D",
+        "text": "AI、深度学习、机器学习"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "q164ddf846d",
+    "no": 138,
+    "type": "single",
+    "stem": "在一个任务中，让模型利用大量未标记数据以及少量有标记数据进行训练，这样的算法属于以下哪一类学习？",
+    "options": [
+      {
+        "key": "A",
+        "text": "自监督学习"
+      },
+      {
+        "key": "B",
+        "text": "监督学习"
+      },
+      {
+        "key": "C",
+        "text": "无监督学习"
+      },
+      {
+        "key": "D",
+        "text": "半监督学习"
+      }
+    ],
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "qe949b66627",
+    "no": 139,
+    "type": "multiple",
+    "stem": "DeepSeek-R1可以用于以下哪些场景中？",
+    "options": [
+      {
+        "key": "A",
+        "text": "代码生成"
+      },
+      {
+        "key": "B",
+        "text": "文本创作"
+      },
+      {
+        "key": "C",
+        "text": "智能问答"
+      },
+      {
+        "key": "D",
+        "text": "3维模型渲染"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "qcf024c660b",
+    "no": 140,
+    "type": "multiple",
+    "stem": "昇腾AI处理器主要的硬件架构包括以下哪些选项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "芯片系统控制CPU"
+      },
+      {
+        "key": "B",
+        "text": "数字视觉预处理模块"
+      },
+      {
+        "key": "C",
+        "text": "AI计算引擎"
+      },
+      {
+        "key": "D",
+        "text": "多层级的片上系统缓存或缓冲区"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  }
+]

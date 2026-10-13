@@ -1,0 +1,277 @@
+[
+  {
+    "id": "q2a1c9004f9",
+    "no": 121,
+    "type": "multiple",
+    "stem": "以下关于 AI 应用开发流程的描述，错误的有哪些选项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "构建网络模型时需要结合具体需求，考虑损失函数、各层数神经元数量"
+      },
+      {
+        "key": "B",
+        "text": "模型训练过程中，为保证拟合效果要尽可能的增加训练时长"
+      },
+      {
+        "key": "C",
+        "text": "模型训练完成后，只将超参数保存为模型文件方便后续调用"
+      },
+      {
+        "key": "D",
+        "text": "数据收集阶段要尽量获取更多的数据，数据的数量比质量更重要"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "qa7e1de84fc",
+    "no": 122,
+    "type": "single",
+    "stem": "某工程师在使用MindSDK构建视频分析AI应用时，可以选择工具中的哪个模块？",
+    "options": [
+      {
+        "key": "A",
+        "text": "Index SDK"
+      },
+      {
+        "key": "B",
+        "text": "RAG ADK"
+      },
+      {
+        "key": "C",
+        "text": "Rec SDK"
+      },
+      {
+        "key": "D",
+        "text": "Vision SDK"
+      }
+    ],
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "qf1c3f523b3",
+    "no": 123,
+    "type": "single",
+    "stem": "AskO3-X 语音助手基于以下哪种技术实现全双工的通信？",
+    "options": [
+      {
+        "key": "A",
+        "text": "5G 通信技术"
+      },
+      {
+        "key": "B",
+        "text": "AI 语音架构"
+      },
+      {
+        "key": "C",
+        "text": "云计算技术"
+      },
+      {
+        "key": "D",
+        "text": "物联网技术"
+      }
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "q819fa589e2",
+    "no": 124,
+    "type": "single",
+    "stem": "在项目交付后的运维阶段，AskO3 如何帮助客户理解现场复杂的故障日志？",
+    "options": [
+      {
+        "key": "A",
+        "text": "通过电话支持"
+      },
+      {
+        "key": "B",
+        "text": "通过多模态图文问答"
+      },
+      {
+        "key": "C",
+        "text": "通过在线论坛"
+      },
+      {
+        "key": "D",
+        "text": "通过邮件咨询"
+      }
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "q0a913d6636",
+    "no": 125,
+    "type": "single",
+    "stem": "以下哪个选项是智算的特点？",
+    "options": [
+      {
+        "key": "A",
+        "text": "高精度"
+      },
+      {
+        "key": "B",
+        "text": "低功耗"
+      },
+      {
+        "key": "C",
+        "text": "大集群"
+      },
+      {
+        "key": "D",
+        "text": "串行计算"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "q3a60f21529",
+    "no": 126,
+    "type": "single",
+    "stem": "关于智算中心和云数据中心，以下哪个选项说法是错误的？",
+    "options": [
+      {
+        "key": "A",
+        "text": "智算中心芯片以 CPU 为主"
+      },
+      {
+        "key": "B",
+        "text": "智算中心面向 AI 典型应用场景，如智能制造、智慧农业等"
+      },
+      {
+        "key": "C",
+        "text": "云数据中心提供混合精度的通用算力"
+      },
+      {
+        "key": "D",
+        "text": "云数据中心架构统一标准，互联互通互操作方便"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "qdc0b2d78fa",
+    "no": 127,
+    "type": "single",
+    "stem": "以下哪个选项不是智算设备大内存（显存）的作用",
+    "options": [
+      {
+        "key": "A",
+        "text": "减少模型训练时间"
+      },
+      {
+        "key": "B",
+        "text": "降低模型对算力卡数量的要求"
+      },
+      {
+        "key": "C",
+        "text": "提高模型的准确率"
+      },
+      {
+        "key": "D",
+        "text": "增加模型吞吐量"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "q68b6ae1a33",
+    "no": 128,
+    "type": "multiple",
+    "stem": "以下哪些选项属于 ModelZoo 一站式模型开发与体验工具？",
+    "options": [
+      {
+        "key": "A",
+        "text": "昇腾镜像仓库"
+      },
+      {
+        "key": "B",
+        "text": "自动迁移工具"
+      },
+      {
+        "key": "C",
+        "text": "精度对比工具"
+      },
+      {
+        "key": "D",
+        "text": "ModelShow"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "q229e1fcbdf",
+    "no": 129,
+    "type": "single",
+    "stem": "John在使用PyTorch+GPU进行模型训练时，发现资源利用率低且损失函数震荡难以收敛，他可以通过以下哪个选项来尝试解决问题？",
+    "options": [
+      {
+        "key": "A",
+        "text": "减少训练集数据量"
+      },
+      {
+        "key": "B",
+        "text": "增大学习率"
+      },
+      {
+        "key": "C",
+        "text": "增大batch_size"
+      },
+      {
+        "key": "D",
+        "text": "增加神经网络的深度"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "qd4d7f511a6",
+    "no": 130,
+    "type": "single",
+    "stem": "MindSpore中，以下哪个接口可以用来构建全连接层？",
+    "options": [
+      {
+        "key": "A",
+        "text": "FCO()"
+      },
+      {
+        "key": "B",
+        "text": "Conv2d()"
+      },
+      {
+        "key": "C",
+        "text": "Dense()"
+      },
+      {
+        "key": "D",
+        "text": "ReLU()"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  }
+]

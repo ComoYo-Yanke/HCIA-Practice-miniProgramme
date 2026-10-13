@@ -1,0 +1,290 @@
+[
+  {
+    "id": "qccc70dfd84",
+    "no": 251,
+    "type": "multiple",
+    "stem": "以下关于朴素贝叶斯算法的描述中，错误的是哪些选项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "朴素贝叶斯算法属于生成式模型"
+      },
+      {
+        "key": "B",
+        "text": "现实中大多数数据符合朴素贝叶斯对于特征之间独立性的假设"
+      },
+      {
+        "key": "C",
+        "text": "朴素贝叶斯算法对于数据缺失值较为敏感"
+      },
+      {
+        "key": "D",
+        "text": "贝叶斯分类器具有较高的准确性，但计算速度较慢"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "qf29e43597a",
+    "no": 252,
+    "type": "multiple",
+    "stem": "昇腾 AI 处理器中的 AI Core 包含存储控制单元，这个单元可以完成以下哪些操作？",
+    "options": [
+      {
+        "key": "A",
+        "text": "补零"
+      },
+      {
+        "key": "B",
+        "text": "图片解码"
+      },
+      {
+        "key": "C",
+        "text": "分支判断"
+      },
+      {
+        "key": "D",
+        "text": "解压缩"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ]
+  },
+  {
+    "id": "qf250afffa8",
+    "no": 253,
+    "type": "multiple",
+    "stem": "以下哪些框架支持动态计算图模式？",
+    "options": [
+      {
+        "key": "A",
+        "text": "PaddlePaddle"
+      },
+      {
+        "key": "B",
+        "text": "MindSpore"
+      },
+      {
+        "key": "C",
+        "text": "PyTorch"
+      },
+      {
+        "key": "D",
+        "text": "TensorFlow"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "qbee6d69b1e",
+    "no": 254,
+    "type": "multiple",
+    "stem": "以下哪些步骤在卷积神经网络中由模型自动完成？",
+    "options": [
+      {
+        "key": "A",
+        "text": "特征选择"
+      },
+      {
+        "key": "B",
+        "text": "模型训练"
+      },
+      {
+        "key": "C",
+        "text": "分析定位任务"
+      },
+      {
+        "key": "D",
+        "text": "特征提取"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ]
+  },
+  {
+    "id": "q4043fc3f1d",
+    "no": 255,
+    "type": "multiple",
+    "stem": "特征选择的必要性体现在以下哪些选项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "减少训练的时间"
+      },
+      {
+        "key": "B",
+        "text": "提升模型泛化能力，避免过拟合"
+      },
+      {
+        "key": "C",
+        "text": "避免维度爆炸问题"
+      },
+      {
+        "key": "D",
+        "text": "简化模型，使之容易被解释"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "q1634acee4e",
+    "no": 256,
+    "type": "multiple",
+    "stem": "以下哪些选项属于图像识别技术应用场景？",
+    "options": [
+      {
+        "key": "A",
+        "text": "无人驾驶"
+      },
+      {
+        "key": "B",
+        "text": "安防监控"
+      },
+      {
+        "key": "C",
+        "text": "智能机器人"
+      },
+      {
+        "key": "D",
+        "text": "机器狗"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "qddd5c347df",
+    "no": 257,
+    "type": "multiple",
+    "stem": "以下哪些选项属于无监督学习算法？",
+    "options": [
+      {
+        "key": "A",
+        "text": "k-means"
+      },
+      {
+        "key": "B",
+        "text": "DBSCAN"
+      },
+      {
+        "key": "C",
+        "text": "线性回归"
+      },
+      {
+        "key": "D",
+        "text": "决策树"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "id": "q4d0674f594",
+    "no": 258,
+    "type": "multiple",
+    "stem": "在深度学习中，以下哪种优化器可以自适应调整学习率？",
+    "options": [
+      {
+        "key": "A",
+        "text": "SGD"
+      },
+      {
+        "key": "B",
+        "text": "Momentum"
+      },
+      {
+        "key": "C",
+        "text": "Adam"
+      },
+      {
+        "key": "D",
+        "text": "RMSprop"
+      }
+    ],
+    "answer": [
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "q84a2be3808",
+    "no": 259,
+    "type": "multiple",
+    "stem": "大模型训练中，“梯度累积”的主要目的是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "加快训练速度"
+      },
+      {
+        "key": "B",
+        "text": "模拟更大的批次大小（Batch Size）"
+      },
+      {
+        "key": "C",
+        "text": "减少显存占用"
+      },
+      {
+        "key": "D",
+        "text": "提升模型泛化能力"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "q2e2f84507f",
+    "no": 260,
+    "type": "multiple",
+    "stem": "以下哪种技术可以用于缓解大模型的过拟合问题？",
+    "options": [
+      {
+        "key": "A",
+        "text": "数据增强"
+      },
+      {
+        "key": "B",
+        "text": "正则化(L1/L2)"
+      },
+      {
+        "key": "C",
+        "text": "Dropout"
+      },
+      {
+        "key": "D",
+        "text": "增加模型参数量"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  }
+]

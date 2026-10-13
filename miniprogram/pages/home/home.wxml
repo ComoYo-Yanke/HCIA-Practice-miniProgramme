@@ -1,0 +1,84 @@
+<view class="container">
+  <view class="card err" wx:if="{{fatal}}">
+    <view class="err-title">首页加载出错</view>
+    <view class="err-body">{{fatal}}</view>
+  </view>
+
+  <block wx:if="{{!fatal}}">
+    <block wx:if="{{hasBank}}">
+      <view class="card hero">
+        <view class="row between">
+          <view class="grow">
+            <view class="tiny dim nowrap">{{bankName}}</view>
+            <view class="big">{{accuracy}}<text class="unit">%</text></view>
+            <view class="tiny muted">总正确率 · 已练 {{answered}} / {{total}} 题</view>
+          </view>
+          <view class="hero-side">
+            <view class="tiny dim">掌握度</view>
+            <view class="hero-side-num">{{masteryRate}}%</view>
+          </view>
+        </view>
+        <view class="bar hero-bar">
+          <view class="bar-fill ok" style="width:{{masteryRate}}%"></view>
+        </view>
+        <view class="tiny dim">「连续答对 2 次」记为掌握</view>
+      </view>
+
+      <view class="stat-grid">
+        <view class="stat-cell">
+          <view class="stat-box">
+            <view class="stat-num">{{todayDone}}</view>
+            <view class="stat-label">今日已练</view>
+          </view>
+        </view>
+        <view class="stat-cell">
+          <view class="stat-box">
+            <view class="stat-num">{{todayAccuracy}}%</view>
+            <view class="stat-label">今日正确率</view>
+          </view>
+        </view>
+        <view class="stat-cell">
+          <view class="stat-box">
+            <view class="stat-num num-bad">{{wrongCount}}</view>
+            <view class="stat-label">错题待复习</view>
+          </view>
+        </view>
+        <view class="stat-cell">
+          <view class="stat-box">
+            <view class="stat-num">{{favCount}}</view>
+            <view class="stat-label">收藏题目</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-title">开始练习</view>
+      <view class="card due-banner" wx:if="{{dueCount > 0}}">
+        <text class="due-icon">⏰</text>
+        <view class="due-copy">
+          <view class="due-title">有 {{dueCount}} 道题到复习时间了</view>
+          <view class="tiny dim">按艾宾浩斯曲线排的，现在做记得最牢；答错的题会当场插回来重练。</view>
+        </view>
+      </view>
+      <view class="btn btn-primary btn-block" bindtap="goPractice">{{dueCount > 0 ? '开始复习并刷题' : '继续刷题'}}</view>
+      <view class="btn-group">
+        <view class="btn btn-ghost" wx:if="{{wrongCount > 0}}" bindtap="startWrong">错题强化 {{wrongCount}}</view>
+        <view class="btn btn-ghost" bindtap="goStats">看数据分析</view>
+      </view>
+
+      <view class="section-title">今日建议</view>
+      <view class="card advice" wx:for="{{advice}}" wx:key="title">
+        <view class="advice-title tone-{{item.tone}}">{{item.title}}</view>
+        <view class="small muted">{{item.detail}}</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="card empty">
+        <view class="empty-icon">📚</view>
+        <view>还没有可用的题库</view>
+        <view class="tiny">去「题库」页导入 JSON 题库，或启用内置题库</view>
+      </view>
+      <view class="btn btn-primary btn-block" bindtap="goBank">去题库管理</view>
+    </block>
+  </block>
+</view>

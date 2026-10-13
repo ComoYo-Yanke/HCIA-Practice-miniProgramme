@@ -1,0 +1,84 @@
+{
+  "bankId": "hcia-03",
+  "total": 80,
+  "batchSize": 10,
+  "batches": [
+    {
+      "n": "01",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\slices\\batch-01.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\analysis\\analysis-01.json",
+      "count": 10,
+      "from": 221,
+      "to": 230
+    },
+    {
+      "n": "02",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\slices\\batch-02.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\analysis\\analysis-02.json",
+      "count": 10,
+      "from": 231,
+      "to": 240
+    },
+    {
+      "n": "03",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\slices\\batch-03.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\analysis\\analysis-03.json",
+      "count": 10,
+      "from": 241,
+      "to": 250
+    },
+    {
+      "n": "04",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\slices\\batch-04.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\analysis\\analysis-04.json",
+      "count": 10,
+      "from": 251,
+      "to": 260
+    },
+    {
+      "n": "05",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\slices\\batch-05.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\analysis\\analysis-05.json",
+      "count": 10,
+      "from": 261,
+      "to": 270
+    },
+    {
+      "n": "06",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\slices\\batch-06.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\analysis\\analysis-06.json",
+      "count": 10,
+      "from": 271,
+      "to": 280
+    },
+    {
+      "n": "07",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\slices\\batch-07.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\analysis\\analysis-07.json",
+      "count": 10,
+      "from": 281,
+      "to": 290
+    },
+    {
+      "n": "08",
+      "file": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\slices\\batch-08.json",
+      "out": "F:\\DPwork_station\\hcia-prep\\HCIA-Practice-miniProgramme\\tools\\.work\\hcia-03\\analysis\\analysis-08.json",
+      "count": 10,
+      "from": 291,
+      "to": 300
+    }
+  ],
+  "chapters": [
+    "AI 概览与发展",
+    "机器学习基础",
+    "深度学习与神经网络",
+    "计算机视觉",
+    "自然语言处理与大模型",
+    "AI 开发框架",
+    "AI 芯片与算力",
+    "昇腾 AI 软硬件栈",
+    "数据工程与数据处理",
+    "算法与数据结构",
+    "AI 应用与行业场景"
+  ]
+}

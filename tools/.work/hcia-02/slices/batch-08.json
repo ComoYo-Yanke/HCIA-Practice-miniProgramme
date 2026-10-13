@@ -1,0 +1,259 @@
+[
+  {
+    "id": "q1852d9db7d",
+    "no": 171,
+    "type": "judge",
+    "stem": "在当今快速发展的科技时代，人工智能已经成为我们生活中不可或缺的一部分。例如语音助手就是使用了计算机视觉技术和自然语言处理技术来识别是谁发出了什么样的指令。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ]
+  },
+  {
+    "id": "qd1bd3af103",
+    "no": 172,
+    "type": "judge",
+    "stem": "DeepSeek-R1-Zero 的参数量仅为 660B，不属于大模型的范畴。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ]
+  },
+  {
+    "id": "qa51406ab11",
+    "no": 173,
+    "type": "multiple",
+    "stem": "小艺是华为手机上的智慧助手，它的强大功能得益于以下哪些因素？",
+    "options": [
+      {
+        "key": "A",
+        "text": "手机生产工艺的发展"
+      },
+      {
+        "key": "B",
+        "text": "手机芯片的发展"
+      },
+      {
+        "key": "C",
+        "text": "AI算法的发展"
+      },
+      {
+        "key": "D",
+        "text": "通信技术的发展"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "q5cf4dec5a0",
+    "no": 174,
+    "type": "multiple",
+    "stem": "John想要实现一个用于语音识别的深度学习模型，他可以选择以下哪些框架实现？",
+    "options": [
+      {
+        "key": "A",
+        "text": "Scikit-learn"
+      },
+      {
+        "key": "B",
+        "text": "TensorFlow"
+      },
+      {
+        "key": "C",
+        "text": "MindSpore"
+      },
+      {
+        "key": "D",
+        "text": "PyTorch"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "q2de5fb9f0e",
+    "no": 175,
+    "type": "multiple",
+    "stem": "John使用PyTorch实现一个两层全连接结构的网络：\nfc1 = nn.Linear(input_size, hidden_size)\nfc2 = nn.Linear(hidden_size, output_size)\n现在他将MNIST数据集（28*28*1，共10个类别）放入到网络中进行训练，以下关于他赋值操作正确的有哪些选项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "input_size = 784，output_size = 10"
+      },
+      {
+        "key": "B",
+        "text": "input_size = [28,28]，hidden_size = 128"
+      },
+      {
+        "key": "C",
+        "text": "output_size = 10，hidden_size = 784"
+      },
+      {
+        "key": "D",
+        "text": "input_size = [28,28]，output_size = 10"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ]
+  },
+  {
+    "id": "qc04863f89f",
+    "no": 176,
+    "type": "multiple",
+    "stem": "John在学习MindSpore框架时，学习了Callback的使用并准备用于AI模型训练中，以下他可以使用Callback的场景有哪些？",
+    "options": [
+      {
+        "key": "A",
+        "text": "监控训练过程中的Loss"
+      },
+      {
+        "key": "B",
+        "text": "调整激活函数"
+      },
+      {
+        "key": "C",
+        "text": "提前终止训练"
+      },
+      {
+        "key": "D",
+        "text": "保存模型参数"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "q79748bd032",
+    "no": 177,
+    "type": "multiple",
+    "stem": "以下关于ReLU激活函数优点的描述，正确的是哪些项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "输出有界，训练不易发散"
+      },
+      {
+        "key": "B",
+        "text": "一定程度上缓解欠拟合的产生"
+      },
+      {
+        "key": "C",
+        "text": "一定程度上缓解了梯度消失的问题"
+      },
+      {
+        "key": "D",
+        "text": "相对Sigmoid激活函数，计算简单"
+      }
+    ],
+    "answer": [
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "q2d5381b4db",
+    "no": 178,
+    "type": "multiple",
+    "stem": "MindSpore中，mindspore.nn.Conv2d()构建卷积层时，可能会使用到以下哪几项参数？",
+    "options": [
+      {
+        "key": "A",
+        "text": "filters"
+      },
+      {
+        "key": "B",
+        "text": "kernel_size"
+      },
+      {
+        "key": "C",
+        "text": "padding"
+      },
+      {
+        "key": "D",
+        "text": "has_bias"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "qc64fdaf953",
+    "no": 179,
+    "type": "multiple",
+    "stem": "以下哪些场景更需要AI计算而不是通用计算？",
+    "options": [
+      {
+        "key": "A",
+        "text": "自然语言处理"
+      },
+      {
+        "key": "B",
+        "text": "图像识别"
+      },
+      {
+        "key": "C",
+        "text": "流体仿真"
+      },
+      {
+        "key": "D",
+        "text": "数据库"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "id": "q2fb5b07eda",
+    "no": 180,
+    "type": "judge",
+    "stem": "RNN中不同时刻的权重参数是共享的。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ]
+  }
+]

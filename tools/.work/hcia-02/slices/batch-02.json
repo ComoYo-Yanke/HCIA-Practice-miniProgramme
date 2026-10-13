@@ -1,0 +1,254 @@
+[
+  {
+    "id": "q0f8914b657",
+    "no": 111,
+    "type": "judge",
+    "stem": "张量无法进行加减乘除等算术运算。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ]
+  },
+  {
+    "id": "q7eab60ea46",
+    "no": 112,
+    "type": "single",
+    "stem": "以下关于机器学习整体流程描述正确的是哪一项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "数据收集 -> 数据清洗 -> 模型训练 -> 特征提取与选择 -> 模型评估测试 -> 模型部署与整合"
+      },
+      {
+        "key": "B",
+        "text": "数据收集 -> 特征提取与选择 -> 数据清洗 -> 模型训练 -> 模型评估测试 -> 模型部署与整合"
+      },
+      {
+        "key": "C",
+        "text": "数据收集 -> 数据清洗 -> 特征提取与选择 -> 模型训练 -> 模型评估测试 -> 模型部署与整合"
+      },
+      {
+        "key": "D",
+        "text": "数据收集 -> 数据清洗 -> 特征提取与选择 -> 模型训练 -> 模型部署与整合 -> 模型评估测试"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "qd0a53779f9",
+    "no": 113,
+    "type": "single",
+    "stem": "一张图片依次经过了以下网络结构：conv1= nn.Conv2d (in_channels=3, out_channels=16, kernel_size=3, stride=1,padding=1) pool= nn.MaxPool2d (kernel_size=2, stride=2, padding=0) flatten = nn.Flatten() fc1 = nn.Linear (n, 10) 假设输入图片的大小为 32×32×3，n 的值应该设置为以下哪个选项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "4624"
+      },
+      {
+        "key": "B",
+        "text": "3136"
+      },
+      {
+        "key": "C",
+        "text": "4096"
+      },
+      {
+        "key": "D",
+        "text": "3600"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "q212f46d742",
+    "no": 114,
+    "type": "multiple",
+    "stem": "深度学习是比较火热的人工智能技术，但是在做深度学习任务时常常会遇到各种各样的问题，以下哪些问题会在深度学习任务中出现？",
+    "options": [
+      {
+        "key": "A",
+        "text": "梯度爆炸问题"
+      },
+      {
+        "key": "B",
+        "text": "梯度消失问题"
+      },
+      {
+        "key": "C",
+        "text": "过拟合问题"
+      },
+      {
+        "key": "D",
+        "text": "数据不平衡问题"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "q1916f7bfe3",
+    "no": 115,
+    "type": "judge",
+    "stem": "DeepSeek-R1-Zero 是 DeepSeek 系列模型中体积最大的，它不需要通过强化学习训练，也能和人类偏好对齐。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ]
+  },
+  {
+    "id": "q1f69e1d0e6",
+    "no": 116,
+    "type": "judge",
+    "stem": "AI 开发框架可以帮助开发者快速构建自己的模型，并且可以实现跨平台和跨硬件的分布式训练。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "T"
+    ]
+  },
+  {
+    "id": "q09e9b88996",
+    "no": 117,
+    "type": "single",
+    "stem": "“从有标签的历史数据中来预测下季度的商铺营收额”，这是一个什么问题？",
+    "options": [
+      {
+        "key": "A",
+        "text": "回归问题"
+      },
+      {
+        "key": "B",
+        "text": "规则问题"
+      },
+      {
+        "key": "C",
+        "text": "聚类问题"
+      },
+      {
+        "key": "D",
+        "text": "分类问题"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "q0ea6ab4b38",
+    "no": 118,
+    "type": "single",
+    "stem": "在神经网络训练过程中，使用以下哪些激活函数不容易产生梯度消失的现象？",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sigmoid 函数"
+      },
+      {
+        "key": "B",
+        "text": "Sign 函数"
+      },
+      {
+        "key": "C",
+        "text": "Tanh 函数"
+      },
+      {
+        "key": "D",
+        "text": "ReLU 函数"
+      }
+    ],
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "q14c3880917",
+    "no": 119,
+    "type": "multiple",
+    "stem": "John 使用 AI 框架创建了一个 tensor A，A 具备以下哪些属性？",
+    "options": [
+      {
+        "key": "A",
+        "text": "数据类型"
+      },
+      {
+        "key": "B",
+        "text": "维数"
+      },
+      {
+        "key": "C",
+        "text": "形状"
+      },
+      {
+        "key": "D",
+        "text": "存储位置"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "qcec9ce5867",
+    "no": 120,
+    "type": "single",
+    "stem": "机器学习算法中，以下哪一项不属于集成学习策略？",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bagging"
+      },
+      {
+        "key": "B",
+        "text": "Marking"
+      },
+      {
+        "key": "C",
+        "text": "Boosting"
+      },
+      {
+        "key": "D",
+        "text": "Stacking"
+      }
+    ],
+    "answer": [
+      "B"
+    ]
+  }
+]

@@ -1,0 +1,160 @@
+<view class="container">
+  <view class="card err" wx:if="{{fatal}}">
+    <view class="err-title">统计页加载出错</view>
+    <view class="err-body">{{fatal}}</view>
+  </view>
+
+  <block wx:if="{{!fatal}}">
+    <block wx:if="{{hasBank}}">
+      <view class="stat-grid">
+        <view class="stat-cell">
+          <view class="stat-box">
+            <view class="stat-num">{{accuracy}}%</view>
+            <view class="stat-label">总正确率</view>
+          </view>
+        </view>
+        <view class="stat-cell">
+          <view class="stat-box">
+            <view class="stat-num">{{masteryRate}}%</view>
+            <view class="stat-label">掌握度</view>
+          </view>
+        </view>
+        <view class="stat-cell">
+          <view class="stat-box">
+            <view class="stat-num">{{answered}}<text class="tiny dim">/{{total}}</text></view>
+            <view class="stat-label">已练题目</view>
+          </view>
+        </view>
+        <view class="stat-cell">
+          <view class="stat-box">
+            <view class="stat-num">{{firstTryAccuracy}}%</view>
+            <view class="stat-label">首次作答正确率</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="card due-line" wx:if="{{answered > 0 && dueCount > 0}}">
+        ⏰ 按记忆曲线，现在有 <text class="due-num">{{dueCount}}</text> 道题到了该复习的时间，趁热刷一遍记得最牢。
+      </view>
+      <view class="card due-line due-ok" wx:elif="{{answered > 0}}">
+        ✅ 暂时没有到期的复习题。继续刷新题，到期的题会自动插回练习里。
+      </view>
+
+      <view class="card empty" wx:if="{{answered === 0}}">
+        <view class="empty-icon">📊</view>
+        <view>还没有做题数据</view>
+        <view class="tiny">先去刷几道题，这里就会出分析和建议</view>
+        <view class="btn btn-primary btn-block empty-btn" bindtap="goPractice">去刷题</view>
+      </view>
+
+      <block wx:else>
+        <view class="section-title">提升方向</view>
+        <view class="card advice" wx:for="{{advice}}" wx:key="title">
+          <view class="advice-title tone-{{item.tone}}">{{item.title}}</view>
+          <view class="small muted">{{item.detail}}</view>
+        </view>
+
+        <view class="section-title">AI 策略建议</view>
+        <block wx:if="{{aiText}}">
+          <view class="card">
+            <view class="row between">
+              <text class="tiny dim">基于已练的 {{answered}} 题 · {{aiAt}}</text>
+              <text class="tiny dim">{{aiCached ? '来自缓存' : '刚刚生成'}}</text>
+            </view>
+            <view class="ai-body">{{aiText}}</view>
+            <view class="row ai-ops">
+              <view class="mini-btn" bindtap="regenStrategy">重新生成</view>
+              <view class="mini-btn" bindtap="copyStrategy">复制</view>
+            </view>
+          </view>
+        </block>
+        <block wx:elif="{{aiBusy}}">
+          <view class="card small muted">正在让本机模型读你的做题数据…</view>
+        </block>
+        <block wx:elif="{{aiEnabled}}">
+          <view class="card">
+            <view class="small muted">让本机模型看一遍你的正确率、最弱章节和错因自评，给出接下来该怎么练。数据没变时不会重复调用。</view>
+            <view class="row ai-ops">
+              <view class="mini-btn mini-primary" bindtap="genStrategy">生成策略建议</view>
+            </view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="card small muted">未开启。到「题库」页填写模型服务地址后即可使用。</view>
+        </block>
+        <view class="card ai-warn" wx:if="{{aiError}}">{{aiError}}</view>
+
+        <view class="section-title">分题型正确率</view>
+        <view class="card">
+          <view class="bar-row" wx:for="{{typeBars}}" wx:key="label">
+            <view class="bar-label">{{item.label}}</view>
+            <view class="bar grow">
+              <view class="bar-fill {{item.tone}}" style="width:{{item.accuracy}}%"></view>
+            </view>
+            <view class="bar-value">{{item.accuracy}}%</view>
+          </view>
+          <view class="tiny dim" wx:if="{{typeBars.length === 0}}">暂无足够样本</view>
+        </view>
+
+        <view class="section-title">章节正确率（低 → 高）</view>
+        <view class="card">
+          <view class="chap-row" wx:for="{{chapterBars}}" wx:key="label">
+            <view class="chap-head">
+              <text class="chap-name">{{item.label}}</text>
+              <text class="tiny dim">{{item.sample}} 题 · {{item.accuracy}}%</text>
+            </view>
+            <view class="bar">
+              <view class="bar-fill {{item.tone}}" style="width:{{item.accuracy}}%"></view>
+            </view>
+          </view>
+          <view class="tiny dim" wx:if="{{chapterBars.length === 0}}">暂无足够样本</view>
+        </view>
+
+        <view class="section-title">最近 7 天正确率</view>
+        <view class="card">
+          <view class="bar-row" wx:for="{{trendBars}}" wx:key="label">
+            <view class="bar-label small">{{item.label}}</view>
+            <view class="bar grow">
+              <view class="bar-fill {{item.tone}}" style="width:{{item.accuracy}}%"></view>
+            </view>
+            <view class="bar-value tiny">{{item.sample}} 题</view>
+          </view>
+        </view>
+
+        <view class="section-title">反复选错的干扰项</view>
+        <view class="card" wx:if="{{confusion.length > 0}}">
+          <view class="conf-row" wx:for="{{confusion}}" wx:key="qid">
+            <view class="small">
+              <text class="tag tag-primary">第 {{item.no}} 题</text>
+              <text class="tag tag-warn">{{item.count}} 次</text>
+            </view>
+            <view class="small conf-text">
+              正确答案「<text class="bold">{{item.answerText}}</text>」，你选了「<text class="bold conf-bad">{{item.chosenText}}</text>」
+            </view>
+          </view>
+        </view>
+        <view class="card tiny dim" wx:else>暂时还没有重复选错的选项</view>
+
+        <view class="section-title">错得最多的题</view>
+        <view class="card" wx:if="{{topWrong.length > 0}}">
+          <view class="top-row" wx:for="{{topWrong}}" wx:key="no">
+            <view class="row between">
+              <text class="tag tag-primary">第 {{item.no}} 题</text>
+              <text class="tag tag-bad">错 {{item.wrong}} 次</text>
+            </view>
+            <view class="tiny muted top-stem">{{item.stem}}</view>
+          </view>
+        </view>
+
+        <view class="tiny dim meta">平均每题用时 {{avgDurationSec}} 秒 · 首次作答样本 {{firstTryTotal}} 题 · {{bankName}}</view>
+      </block>
+    </block>
+
+    <block wx:else>
+      <view class="card empty">
+        <view class="empty-icon">📚</view>
+        <view>还没有可用的题库</view>
+      </view>
+    </block>
+  </block>
+</view>

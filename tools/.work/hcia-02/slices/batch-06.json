@@ -1,0 +1,255 @@
+[
+  {
+    "id": "qf9983e2611",
+    "no": 151,
+    "type": "multiple",
+    "stem": "CPU可以通过以下哪些方式提升AI性能?",
+    "options": [
+      {
+        "key": "A",
+        "text": "增加专用AI计算单元"
+      },
+      {
+        "key": "B",
+        "text": "增加核数"
+      },
+      {
+        "key": "C",
+        "text": "增加指令集"
+      },
+      {
+        "key": "D",
+        "text": "提升频率"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "q3729c0a315",
+    "no": 152,
+    "type": "multiple",
+    "stem": "John想要创建一个AI应用服务团队，为保证团队盈利，他应该考虑以下哪些问题?",
+    "options": [
+      {
+        "key": "A",
+        "text": "训练数据成本"
+      },
+      {
+        "key": "B",
+        "text": "应用场景"
+      },
+      {
+        "key": "C",
+        "text": "算力平台价格"
+      },
+      {
+        "key": "D",
+        "text": "算法研发难度"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "q2e37497aa9",
+    "no": 153,
+    "type": "multiple",
+    "stem": "John在使用AI开发框架训练完成模型后，想要只保存完整模型，他可以将模型保存为以下哪些格式?",
+    "options": [
+      {
+        "key": "A",
+        "text": "onnx"
+      },
+      {
+        "key": "B",
+        "text": "pth"
+      },
+      {
+        "key": "C",
+        "text": "checkpoint"
+      },
+      {
+        "key": "D",
+        "text": "Bin"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "id": "qfb6ef34b95",
+    "no": 154,
+    "type": "judge",
+    "stem": "多层感知机具备非线性分类的能力，这种能力来自类似f(x)=ax这样的激活函数和多层网络结构。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ]
+  },
+  {
+    "id": "q47594829c4",
+    "no": 155,
+    "type": "judge",
+    "stem": "对于AI业务应用来说，训练环节不会对模型进行压缩，而推理部署环节则需要。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ]
+  },
+  {
+    "id": "qb57aca6c3e",
+    "no": 156,
+    "type": "single",
+    "stem": "以下哪个选项是昇腾AI处理中AI Core数据通路的特点?",
+    "options": [
+      {
+        "key": "A",
+        "text": "单进单出"
+      },
+      {
+        "key": "B",
+        "text": "单进多出"
+      },
+      {
+        "key": "C",
+        "text": "多进多出"
+      },
+      {
+        "key": "D",
+        "text": "多进单出"
+      }
+    ],
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "q98c6d575c2",
+    "no": 157,
+    "type": "judge",
+    "stem": "AIGC会针对殡葬业增加连接设计。",
+    "options": [
+      {
+        "key": "T",
+        "text": "正确"
+      },
+      {
+        "key": "F",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "F"
+    ]
+  },
+  {
+    "id": "q17b2978481",
+    "no": 158,
+    "type": "single",
+    "stem": "以下不属于华为应用使能套件的是哪个选项?",
+    "options": [
+      {
+        "key": "A",
+        "text": "CANN"
+      },
+      {
+        "key": "B",
+        "text": "MindIE"
+      },
+      {
+        "key": "C",
+        "text": "MindSDK"
+      },
+      {
+        "key": "D",
+        "text": "ModelZoo"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "qf6a0908fb6",
+    "no": 159,
+    "type": "single",
+    "stem": "GBDT 算法相比于随机森林算法，以下哪种表述是错误的?",
+    "options": [
+      {
+        "key": "A",
+        "text": "GBDT 算法比随机森林容易欠拟合"
+      },
+      {
+        "key": "B",
+        "text": "随机森林的并行计算效率高于 GBDT"
+      },
+      {
+        "key": "C",
+        "text": "GBDT 算法中弱学习器单个效果可能很差"
+      },
+      {
+        "key": "D",
+        "text": "GBDT 与随机森林都可以建立在 CART 树的基础之上的"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "qc540e31140",
+    "no": 160,
+    "type": "single",
+    "stem": "John 在 AI 应用开发过程中操作正确的是以下哪个选项?",
+    "options": [
+      {
+        "key": "A",
+        "text": "适当增大 batch size 来增加 GPU 的利用率"
+      },
+      {
+        "key": "B",
+        "text": "确保模型训练完成后才保存参数"
+      },
+      {
+        "key": "C",
+        "text": "尽可能设置较大的 epoch 保证训练精度"
+      },
+      {
+        "key": "D",
+        "text": "为加快训练速度可以适当删除一部分训练数据"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  }
+]

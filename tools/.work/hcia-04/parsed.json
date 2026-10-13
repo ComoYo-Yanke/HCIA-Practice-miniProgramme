@@ -1,0 +1,1131 @@
+{
+  "schemaVersion": "1.0",
+  "bank": {
+    "id": "hcia-04",
+    "name": "HCIA 四号题库",
+    "subject": "HCIA-AI",
+    "version": "1.0.0",
+    "description": "由「HCIA四号题库301-333.txt」转换而来",
+    "sourceFile": "HCIA四号题库301-333.txt",
+    "questionCount": 33,
+    "convertedAt": "2026-10-13T10:47:41.048Z"
+  },
+  "questions": [
+    {
+      "id": "qf89252e559",
+      "no": 301,
+      "type": "judge",
+      "stem": "人工智能和深度学习是两个互不相关的技术。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "lineNo": 1
+      }
+    },
+    {
+      "id": "q753f6981c2",
+      "no": 302,
+      "type": "judge",
+      "stem": "智能座舱是 AI 赋能汽车的一项重要应用，它不仅使用了语音识别功能，还使用了计算机视觉技术。同时，大模型技术的加入，使得车机系统更加智能，不仅能执行基本操作，还能智能的回答问题。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "lineNo": 5
+      }
+    },
+    {
+      "id": "q1852d9db7d",
+      "no": 303,
+      "type": "judge",
+      "stem": "在当今快速发展的科技时代，人工智能已经成为我们生活中不可或缺的一部分。例如语音助手就是使用了计算机视觉技术和自然语言处理技术来识别是谁发出了什么样的指令。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "lineNo": 9
+      }
+    },
+    {
+      "id": "qd85cfb6764",
+      "no": 304,
+      "type": "judge",
+      "stem": "MindSpore 中的损失函数可以分为内置的损失函数和自定义损失函数，其中自定义损失函数需要通过继承 nn.Cell 或者 nn.LossBase 来实现。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "lineNo": 13
+      }
+    },
+    {
+      "id": "q66f1cccceb",
+      "no": 305,
+      "type": "judge",
+      "stem": "多层感知机具备非线性分类的能力，这种能力来自类似 f(x)=ax 这样的激活函数和多层网络结构。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "lineNo": 17
+      }
+    },
+    {
+      "id": "q62d367aea4",
+      "no": 306,
+      "type": "judge",
+      "stem": "L1 正则化添加的成本与权重系数的平方成正比。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "lineNo": 21
+      }
+    },
+    {
+      "id": "q3898bffd4f",
+      "no": 307,
+      "type": "judge",
+      "stem": "K – 折交叉验证中，k 一般大于等于 2，实际操作时一般从 3 开始取，只有在原始数据集数据量小的时候才会尝试取 2。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "lineNo": 25
+      }
+    },
+    {
+      "id": "qe37a0818b0",
+      "no": 308,
+      "type": "judge",
+      "stem": "使用 MindSpore 构建神经网络时，应继承 Module 类，并重写__init__方法与 forward 方法。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "lineNo": 29
+      }
+    },
+    {
+      "id": "q2c963a0c66",
+      "no": 309,
+      "type": "judge",
+      "stem": "MindSpore 中构建神经网络类，需要继承 nn.Module。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "lineNo": 33
+      }
+    },
+    {
+      "id": "q8be2e36e26",
+      "no": 310,
+      "type": "judge",
+      "stem": "RNN 中不同时刻的权重参数是共享的。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "lineNo": 37
+      }
+    },
+    {
+      "id": "qeba8d6441e",
+      "no": 311,
+      "type": "judge",
+      "stem": "性能更优的模型往往有着更大的参数量，所以为了性能最优，参数量越多越好。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "lineNo": 41
+      }
+    },
+    {
+      "id": "q6efbc53fe9",
+      "no": 312,
+      "type": "single",
+      "stem": "\"从有标签的历史数据中来预测下季度的商铺营业额\"，这是一个什么问题?",
+      "options": [
+        {
+          "key": "A",
+          "text": "回归问题"
+        },
+        {
+          "key": "B",
+          "text": "规则问题"
+        },
+        {
+          "key": "C",
+          "text": "聚类问题"
+        },
+        {
+          "key": "D",
+          "text": "分类问题"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "A",
+        "lineNo": 45
+      }
+    },
+    {
+      "id": "q71729dc48f",
+      "no": 313,
+      "type": "single",
+      "stem": "在达芬奇架构中关于矩阵计算，以下哪个选项和矩阵计算单元主要完成矩阵相关运算?",
+      "options": [
+        {
+          "key": "A",
+          "text": "累加器"
+        },
+        {
+          "key": "B",
+          "text": "控制器"
+        },
+        {
+          "key": "C",
+          "text": "寄存器"
+        },
+        {
+          "key": "D",
+          "text": "运算器"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "D",
+        "lineNo": 53
+      }
+    },
+    {
+      "id": "q1fc470ad84",
+      "no": 314,
+      "type": "single",
+      "stem": "前馈神经网络是一种简单的神经网络，各神经元分层排列，是目前应用较为广泛的人工神经网络之一。以下哪项关于前馈神经网络的描述是错误的?",
+      "options": [
+        {
+          "key": "A",
+          "text": "其输入节点不具备计算能力"
+        },
+        {
+          "key": "B",
+          "text": "同一层神经元相互不连接"
+        },
+        {
+          "key": "C",
+          "text": "同一层神经元的权重参数相同"
+        },
+        {
+          "key": "D",
+          "text": "层间信息只沿一个方向传递"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "lineNo": 61
+      }
+    },
+    {
+      "id": "q82aee25685",
+      "no": 315,
+      "type": "single",
+      "stem": "以下关于卷积神经网络(CNN)的描述，正确的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "卷积层的感受野是指该层神经元能感知到的输入图像区域"
+        },
+        {
+          "key": "B",
+          "text": "池化层的主要作用是增加特征图的维度"
+        },
+        {
+          "key": "C",
+          "text": "全连接层可以保留图像的空间结构信息"
+        },
+        {
+          "key": "D",
+          "text": "激活函数必须放在卷积层之后"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "A",
+        "lineNo": 69
+      }
+    },
+    {
+      "id": "qbe44055d67",
+      "no": 316,
+      "type": "single",
+      "stem": "以下关于Sigmoid激活函数描述正确的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "sigmoid激活函数将神经元输出值全部压缩到正值区间，在训练神经网络时，这有助于模型损失值快速减小"
+        },
+        {
+          "key": "B",
+          "text": "sigmoid激活函数是一种非线性激活函数，因此单层感知机使用它作为激活函数也可以实现非线性功能"
+        },
+        {
+          "key": "C",
+          "text": "由于sigmoid激活函数本身特性，因此在训练神经网络过程中容易出现梯度消失的现象"
+        },
+        {
+          "key": "D",
+          "text": "sigmoid激活函数可以将神经元的输出值压缩到[0,1]之间"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "D",
+        "lineNo": 77
+      }
+    },
+    {
+      "id": "q99d04dc7d0",
+      "no": 317,
+      "type": "single",
+      "stem": "以下哪种框架默认使用动态计算图？",
+      "options": [
+        {
+          "key": "A",
+          "text": "TensorFlow"
+        },
+        {
+          "key": "B",
+          "text": "PyTorch"
+        },
+        {
+          "key": "C",
+          "text": "Caffe"
+        },
+        {
+          "key": "D",
+          "text": "MXNet"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "B",
+        "lineNo": 85
+      }
+    },
+    {
+      "id": "q331d898132",
+      "no": 318,
+      "type": "multiple",
+      "stem": "在神经网络训练过程中，使用以下哪些激活函数不容易产生梯度消失的现象？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Swish函数"
+        },
+        {
+          "key": "B",
+          "text": "Tanh函数"
+        },
+        {
+          "key": "C",
+          "text": "ReLU函数"
+        },
+        {
+          "key": "D",
+          "text": "Sign函数"
+        }
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,C",
+        "lineNo": 93
+      }
+    },
+    {
+      "id": "q6889ac70c0",
+      "no": 319,
+      "type": "multiple",
+      "stem": "在神经网络中常有权重共享现象，以下哪些神经网络会发生权重共享？",
+      "options": [
+        {
+          "key": "A",
+          "text": "卷积神经网络"
+        },
+        {
+          "key": "B",
+          "text": "感知器"
+        },
+        {
+          "key": "C",
+          "text": "全连接神经网络"
+        },
+        {
+          "key": "D",
+          "text": "循环神经网络"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,D",
+        "lineNo": 101
+      }
+    },
+    {
+      "id": "q98450be35d",
+      "no": 320,
+      "type": "multiple",
+      "stem": "昇腾AI处理器支持接入以下哪些种类的内存?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SSD"
+        },
+        {
+          "key": "B",
+          "text": "DDR"
+        },
+        {
+          "key": "C",
+          "text": "HBM"
+        },
+        {
+          "key": "D",
+          "text": "SATA"
+        }
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "B,C",
+        "lineNo": 109
+      }
+    },
+    {
+      "id": "q5fcfea6fae",
+      "no": 321,
+      "type": "multiple",
+      "stem": "有大量销售数据，但没有标签的情况下，企业想甄别出VIP客户，以下哪些选项可以完成此任务？",
+      "options": [
+        {
+          "key": "A",
+          "text": "K-means"
+        },
+        {
+          "key": "B",
+          "text": "逻辑回归"
+        },
+        {
+          "key": "C",
+          "text": "SVM"
+        },
+        {
+          "key": "D",
+          "text": "层次聚类"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,D",
+        "lineNo": 117
+      }
+    },
+    {
+      "id": "q3e43f7943d",
+      "no": 322,
+      "type": "multiple",
+      "stem": "卷积神经网络在图像检测中具有平移不变性，以下哪些层共同作用实现了该功能？",
+      "options": [
+        {
+          "key": "A",
+          "text": "输出层"
+        },
+        {
+          "key": "B",
+          "text": "全连接层"
+        },
+        {
+          "key": "C",
+          "text": "卷积层"
+        },
+        {
+          "key": "D",
+          "text": "池化层"
+        }
+      ],
+      "answer": [
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "C,D",
+        "lineNo": 125
+      }
+    },
+    {
+      "id": "q4acbb2ebb5",
+      "no": 323,
+      "type": "judge",
+      "stem": "量化是一种模型压缩技术，可以减少模型存储占用和推理延迟。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "lineNo": 133
+      }
+    },
+    {
+      "id": "q455c78f7bf",
+      "no": 324,
+      "type": "judge",
+      "stem": "LSTM的遗忘门决定了从细胞状态中丢弃哪些信息，丢弃的信息将其系数置为0，保留的信息系数置为1。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "lineNo": 137
+      }
+    },
+    {
+      "id": "q3d34eb9e28",
+      "no": 325,
+      "type": "judge",
+      "stem": "华为的AI全场景包括公有云、私有云、各种边缘计算、物联网行业终端以及消费类终端等端、边、云的部署环境。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "T"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "对",
+        "lineNo": 141
+      }
+    },
+    {
+      "id": "q3567382e24",
+      "no": 326,
+      "type": "multiple",
+      "stem": "在RAG系统中，以下哪些选项是对文档进行预处理的步骤？",
+      "options": [
+        {
+          "key": "A",
+          "text": "语法检查"
+        },
+        {
+          "key": "B",
+          "text": "去除噪声数据"
+        },
+        {
+          "key": "C",
+          "text": "向量化"
+        },
+        {
+          "key": "D",
+          "text": "文本分词"
+        }
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "B,C,D",
+        "lineNo": 145
+      }
+    },
+    {
+      "id": "qd5f9042614",
+      "no": 327,
+      "type": "judge",
+      "stem": "Prompt Template对LLM生成答案没有影响。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "F"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "判断",
+        "answerRaw": "错",
+        "lineNo": 153
+      }
+    },
+    {
+      "id": "q6d205401d7",
+      "no": 328,
+      "type": "multiple",
+      "stem": "根据AI终端白皮书，以下哪些选项是AI达到L3级以后人类需要做的事情？",
+      "options": [
+        {
+          "key": "A",
+          "text": "人与AI协作，人类监督"
+        },
+        {
+          "key": "B",
+          "text": "人类授权"
+        },
+        {
+          "key": "C",
+          "text": "人类拆解及分配任务"
+        },
+        {
+          "key": "D",
+          "text": "人类参与"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,D",
+        "lineNo": 157
+      }
+    },
+    {
+      "id": "q43223be5a7",
+      "no": 329,
+      "type": "single",
+      "stem": "在RAG的核心流程中，以下哪项操作不包括索引阶段？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对文档进行格式清洗和结构化预处理"
+        },
+        {
+          "key": "B",
+          "text": "对领域知识库进行数据预处理"
+        },
+        {
+          "key": "C",
+          "text": "使用嵌入模型将文本块转化为向量表示"
+        },
+        {
+          "key": "D",
+          "text": "使用嵌入模型将文本块转化为向量表示"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "A",
+        "lineNo": 165
+      }
+    },
+    {
+      "id": "qfbdd8e778b",
+      "no": 330,
+      "type": "multiple",
+      "stem": "在构建RAG应用的Prompt模板设计中，以下哪些措施可以减少幻觉风险？",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接使用用户提问的问题"
+        },
+        {
+          "key": "B",
+          "text": "明确系统指令，要求模型仅基于提供的资料回答"
+        },
+        {
+          "key": "C",
+          "text": "动态插入检索到的相关文档片段"
+        },
+        {
+          "key": "D",
+          "text": "使用随机生成的Prompt"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,C",
+        "lineNo": 173
+      }
+    },
+    {
+      "id": "qce4d957b38",
+      "no": 331,
+      "type": "multiple",
+      "stem": "以下哪些选项属于RAG系统的数据来源？",
+      "options": [
+        {
+          "key": "A",
+          "text": "学术期刊论文"
+        },
+        {
+          "key": "B",
+          "text": "企业内部文档"
+        },
+        {
+          "key": "C",
+          "text": "公开网页数据"
+        },
+        {
+          "key": "D",
+          "text": "数据库表数据"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B,C,D",
+        "lineNo": 181
+      }
+    },
+    {
+      "id": "q88654ce3b9",
+      "no": 332,
+      "type": "multiple",
+      "stem": "某工程师在Atlas系列硬件上训练模型时，想要提升模型的训练速度，可以选择CANN的以下哪些组件？",
+      "options": [
+        {
+          "key": "A",
+          "text": "GE"
+        },
+        {
+          "key": "B",
+          "text": "AOL"
+        },
+        {
+          "key": "C",
+          "text": "MindSDK"
+        },
+        {
+          "key": "D",
+          "text": "AscendCL"
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "多选",
+        "answerRaw": "A,B",
+        "lineNo": 189
+      }
+    },
+    {
+      "id": "qf961df692b",
+      "no": 333,
+      "type": "single",
+      "stem": "以下描述中属于包装法(Wrapper)局限性的是哪些选项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "其特征选择的方法通常为特定类型的模型提供了性能最好的特征集"
+        },
+        {
+          "key": "B",
+          "text": "倾向于选择冗余的变量因为没有考虑特征之间的关系"
+        },
+        {
+          "key": "C",
+          "text": "因为包装法为每个子集训练一个新模型，所以它们的计算量非常大"
+        },
+        {
+          "key": "D",
+          "text": "包装法是预测模型用于评估特征组合的工具，根据模型的准确性进行评分"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "tags": [],
+      "chapter": "",
+      "difficulty": null,
+      "source": "HCIA四号题库301-333",
+      "_debug": {
+        "typeCn": "单选",
+        "answerRaw": "C",
+        "lineNo": 197
+      }
+    }
+  ]
+}

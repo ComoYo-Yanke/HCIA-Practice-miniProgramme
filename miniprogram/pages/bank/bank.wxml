@@ -1,0 +1,157 @@
+<view class="container">
+  <view class="card err" wx:if="{{fatal}}">
+    <view class="err-title">题库页加载出错</view>
+    <view class="err-body">{{fatal}}</view>
+  </view>
+
+  <block wx:if="{{!fatal}}">
+    <view class="card active" wx:if="{{hasActive}}">
+      <view class="tiny dim">当前参与刷题的题库</view>
+      <view class="h1 active-name">{{activeName}}</view>
+      <view class="tiny muted">共 {{activeCount}} 题 · 已启用题库合并计算</view>
+    </view>
+    <view class="card empty" wx:else>
+      <view class="empty-icon">📚</view>
+      <view>还没有可用的题库</view>
+      <view class="tiny">点下面的「导入 JSON 题库」开始</view>
+    </view>
+
+    <view class="btn btn-primary btn-block" bindtap="importBank">导入 JSON 题库</view>
+
+    <view class="section-title">题库列表</view>
+    <view class="tiny dim list-tip">可以同时启用多个题库：刷题顺序、错题回流、错题本和统计都会合并成一份数据。</view>
+    <view class="card bank-item" wx:for="{{banks}}" wx:key="id">
+      <view class="row wrap">
+        <text class="bank-name">{{item.name}}</text>
+        <text class="tag tag-ok" wx:if="{{item.active}}">已启用</text>
+        <text class="tag" wx:if="{{item.builtin}}">内置</text>
+      </view>
+      <view class="tiny dim">{{item.subject}} · {{item.count}} 题<text wx:if="{{item.coverage}}"> · 解析 {{item.coverage}}</text></view>
+
+      <view class="row between bank-switch">
+        <text class="small">{{item.active ? '参与刷题' : '未启用'}}</text>
+        <switch checked="{{item.active}}" color="#2f6fed" data-id="{{item.id}}" bindchange="toggleEnable" />
+      </view>
+
+      <view class="btn btn-danger bank-del" wx:if="{{!item.builtin}}" data-id="{{item.id}}" bindtap="removeBank">删除这个题库</view>
+    </view>
+
+    <view class="card" wx:if="{{issueTitle}}">
+      <view class="row between">
+        <text class="bold">{{issueTitle}}</text>
+        <text class="tiny dim" bindtap="clearIssues">收起</text>
+      </view>
+      <view class="tiny issue" wx:for="{{issues}}" wx:key="text">{{item.text}}</view>
+      <view class="tiny dim" wx:if="{{issues.length === 0}}">没有格式问题。</view>
+    </view>
+
+    <view class="btn btn-ghost btn-block more-btn" bindtap="goMoreBanks">获取更多题库</view>
+
+    <view class="section-title">练习设置</view>
+    <view class="card">
+      <view class="row between set-row">
+        <text>错题回流强度</text>
+        <view class="row">
+          <view
+            wx:for="{{intensities}}"
+            wx:key="key"
+            class="seg {{intensity === item.key ? 'seg-on' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="pickIntensity"
+          >{{item.label}}</view>
+        </view>
+      </view>
+      <view class="tiny dim set-tip">错题越多，插回越频繁；强化档会明显更偏向错题。</view>
+
+      <view class="divider"></view>
+
+      <view class="row between set-row">
+        <text>出题顺序</text>
+        <view class="row">
+          <view
+            wx:for="{{orders}}"
+            wx:key="key"
+            class="seg {{order === item.key ? 'seg-on' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="pickOrder"
+          >{{item.label}}</view>
+        </view>
+      </view>
+      <view class="tiny dim set-tip">顺序便于系统学习；随机能检验真实水平，避免顺序记忆。</view>
+
+      <view class="divider"></view>
+
+      <view class="row between set-row">
+        <text>打乱选项顺序</text>
+        <switch checked="{{shuffleOptions}}" color="#2f6fed" bindchange="toggleShuffleOptions" />
+      </view>
+      <view class="tiny dim set-tip">每次出题都重排选项并重新编号，防止靠背「答案是 B」蒙对；解析正文里的字母会同步改写。判断题不受影响。</view>
+
+      <view class="divider"></view>
+
+      <view class="row between set-row">
+        <text>答对后自动下一题</text>
+        <switch checked="{{autoNext}}" color="#2f6fed" bindchange="toggleAutoNext" />
+      </view>
+      <view class="tiny dim set-tip">答错时始终停留，方便看解析。</view>
+    </view>
+
+    <view class="section-title">AI 助手</view>
+    <view class="card">
+      <view class="row between set-row">
+        <text>启用 AI 功能</text>
+        <switch checked="{{aiEnabled}}" color="#2f6fed" bindchange="toggleAi" />
+      </view>
+      <view class="tiny dim set-tip">开启后，刷题页可以「让 AI 讲一遍」，统计页可以生成策略建议。题目和作答记录只会发到你填的这个地址，不会经过第三方服务。</view>
+
+      <view class="divider"></view>
+
+      <view class="set-row">
+        <text>模型服务地址</text>
+        <input
+          class="ai-input"
+          value="{{aiBaseUrl}}"
+          placeholder="http://172.20.10.2:11434"
+          disabled="{{!aiEnabled}}"
+          bindinput="onAiUrlInput"
+          bindblur="onAiUrlBlur"
+        />
+      </view>
+      <view class="tiny dim set-tip">目前仅支持ollama，请确保地址和模型准确有效，请避免在不安全的网络环境下使用</view>
+
+      <view class="divider"></view>
+
+      <view class="set-row">
+        <text>模型名称</text>
+        <input
+          class="ai-input"
+          value="{{aiModel}}"
+          placeholder="qwen3:8b"
+          disabled="{{!aiEnabled}}"
+          bindinput="onAiModelInput"
+          bindblur="onAiModelBlur"
+        />
+      </view>
+      <view class="tiny dim set-tip">填电脑上已经下载好的模型名，例如 qwen3:8b。</view>
+
+      <view class="btn-group">
+        <view class="btn btn-ghost" bindtap="testAi">测试连接</view>
+        <view class="btn btn-ghost" bindtap="resetAi">恢复默认</view>
+      </view>
+      <view class="tiny {{aiOk ? 'ai-ok' : 'ai-bad'}}" wx:if="{{aiMsg}}">{{aiBusy ? '正在连接…' : aiMsg}}</view>
+
+      <!-- <view class="tiny dim set-tip ai-help">
+        连不上时依次检查：① 手机与电脑在同一 Wi-Fi；② 电脑上以 OLLAMA_HOST=0.0.0.0:11434 启动 Ollama；③ Windows 防火墙放行 11434 端口；
+        ④ 微信开发者工具在「详情 → 本地设置」勾选「不校验合法域名」，真机则在右上角菜单打开「调试」后重进。
+      </view> -->
+    </view>
+
+    <view class="section-title">备份与重置</view>
+    <view class="btn-group">
+      <view class="btn btn-ghost" bindtap="doExport">导出备份</view>
+      <view class="btn btn-ghost" bindtap="doRestore">从剪贴板恢复</view>
+    </view>
+    <view class="btn btn-danger btn-block reset-btn" bindtap="doReset">清空做题记录</view>
+    <view class="tiny dim foot">备份内容会复制到剪贴板，换设备时粘贴回来即可恢复进度与导入的题库。</view>
+  </block>
+</view>

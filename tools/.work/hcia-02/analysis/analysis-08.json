@@ -1,0 +1,129 @@
+[
+  {
+    "id": "q1852d9db7d",
+    "analysis": "语音助手处理的是声音信号，其核心技术链路是语音识别（ASR）把语音转成文本，再由自然语言理解解析指令语义，整条路径不涉及对图像的分析。计算机视觉负责的是图像与视频内容的理解，语音助手并不依赖它，因此该说法错误。声纹识别虽可判断\"是谁在说\"，但也属于语音信号处理而非计算机视觉。",
+    "tags": [
+      "语音识别",
+      "自然语言处理",
+      "计算机视觉"
+    ],
+    "chapter": "自然语言处理与大模型",
+    "difficulty": 1,
+    "reviewNote": ""
+  },
+  {
+    "id": "qd1bd3af103",
+    "analysis": "判断是否属于大模型看的是参数量级和训练数据规模，业界通常把参数量在十亿（B）级别以上的模型视为大模型。DeepSeek-R1-Zero 的 660B 已达千亿级，远超这一门槛，参数量的绝对值本身就说明它属于大模型范畴，因此题干结论错误。该模型采用强化学习直接训练推理能力，这正是大模型研究的方向。",
+    "tags": [
+      "DeepSeek-R1",
+      "大模型",
+      "参数量"
+    ],
+    "chapter": "自然语言处理与大模型",
+    "difficulty": 2,
+    "reviewNote": ""
+  },
+  {
+    "id": "qa51406ab11",
+    "analysis": "智慧助手要完成唤醒、语音识别与语义理解，必须依靠手机芯片（如带 NPU 的 SoC）提供的端侧算力、AI 算法（语音识别与自然语言理解）的能力，以及通信技术支撑的云端协同推理，三者缺一不可。手机生产工艺的发展只影响机身制造与装配精度，与助手是否\"智能\"没有直接因果关系。",
+    "tags": [
+      "端侧 AI",
+      "智慧助手",
+      "NPU",
+      "语音识别"
+    ],
+    "chapter": "AI 应用与行业场景",
+    "difficulty": 2,
+    "reviewNote": ""
+  },
+  {
+    "id": "q5cf4dec5a0",
+    "analysis": "语音识别使用深度神经网络建模声学特征与序列关系，需要具备自动求导、张量运算和 GPU 加速能力的深度学习框架，TensorFlow、MindSpore、PyTorch 都能胜任该任务。Scikit-learn 定位是经典机器学习工具库，只提供 SVM、决策树、聚类等传统算法，不具备搭建与训练深层网络的完整能力。",
+    "tags": [
+      "TensorFlow",
+      "PyTorch",
+      "MindSpore",
+      "Scikit-learn"
+    ],
+    "chapter": "AI 开发框架",
+    "difficulty": 2,
+    "reviewNote": ""
+  },
+  {
+    "id": "q2de5fb9f0e",
+    "analysis": "nn.Linear 的 in_features 与 out_features 必须是整数，即输入输出维度。MNIST 为 28×28 单通道，展平后是 784 维，10 个类别决定输出为 10，故 A 对；C 把 hidden_size 设为 784 也只是隐层与输入同宽。B、D 把 input_size 写成列表，但 nn.Linear 只收整数，会报错。",
+    "tags": [
+      "PyTorch",
+      "nn.Linear",
+      "MNIST",
+      "全连接网络"
+    ],
+    "chapter": "AI 开发框架",
+    "difficulty": 3,
+    "reviewNote": ""
+  },
+  {
+    "id": "qc04863f89f",
+    "analysis": "MindSpore 的 Callback 是在训练循环的固定时机被回调的钩子，用于监控过程与干预训练流程，因此打印每个 epoch 的 Loss、根据指标提前终止训练、定期保存模型参数都属于典型用法。激活函数是网络结构的一部分，在定义模型时就已确定，Callback 无法修改网络结构，故调整激活函数不属于其适用场景。",
+    "tags": [
+      "MindSpore",
+      "Callback",
+      "模型训练",
+      "提前终止"
+    ],
+    "chapter": "AI 开发框架",
+    "difficulty": 2,
+    "reviewNote": ""
+  },
+  {
+    "id": "q79748bd032",
+    "analysis": "ReLU 在正区间导数恒为 1，反向传播时梯度可以稳定回传，因此能缓解深层网络的梯度消失问题，同时它只做一次阈值比较，比需要指数运算的 Sigmoid 计算更简单。A 说 ReLU 输出有界恰好说反了——它在正区间没有上界；B 的表述不准确，ReLU 改善的是梯度传播（对应的是梯度消失），而神经元死亡和过拟合才是它的典型问题，官方答案也未采纳该项。",
+    "tags": [
+      "ReLU",
+      "激活函数",
+      "梯度消失",
+      "Sigmoid"
+    ],
+    "chapter": "深度学习与神经网络",
+    "difficulty": 2,
+    "reviewNote": "B 项缓解欠拟合的说法本身可成立，但官方答案未采纳，存在争议"
+  },
+  {
+    "id": "q2d5381b4db",
+    "analysis": "mindspore.nn.Conv2d 常用 kernel_size 指定卷积核尺寸、padding 指定边缘填充、has_bias 决定是否加偏置项，它们直接影响卷积计算与输出形状。filters 是 TensorFlow/Keras 中表示输出通道数的参数名，MindSpore 对应的名字是 out_channels，故它不属于 Conv2d 参数。",
+    "tags": [
+      "MindSpore",
+      "Conv2d",
+      "卷积神经网络",
+      "kernel_size"
+    ],
+    "chapter": "AI 开发框架",
+    "difficulty": 3,
+    "reviewNote": ""
+  },
+  {
+    "id": "qc64fdaf953",
+    "analysis": "自然语言处理和图像识别都以神经网络推理为核心，包含大量可并行的矩阵乘加运算，用 NPU、GPU 等 AI 加速器远比 CPU 的通用串行计算高效。流体仿真是科学计算，依赖高精度浮点与迭代求解这类数值计算能力；数据库则是典型 I/O 密集型的事务处理，二者都更适合通用计算而非 AI 计算。",
+    "tags": [
+      "AI 计算",
+      "NPU",
+      "图像识别",
+      "自然语言处理"
+    ],
+    "chapter": "AI 芯片与算力",
+    "difficulty": 2,
+    "reviewNote": ""
+  },
+  {
+    "id": "q2fb5b07eda",
+    "analysis": "RNN 采用参数共享的设计，同一层在不同时刻复用同一组权重矩阵，因此参数数量不会随序列长度增加，这也是它能处理任意长度序列的原因。正因为各时刻使用相同权重，梯度才能沿时间步累积回传，从而捕捉序列中的时序依赖，题干的表述是正确的。",
+    "tags": [
+      "RNN",
+      "权重共享",
+      "时序建模"
+    ],
+    "chapter": "深度学习与神经网络",
+    "difficulty": 2,
+    "reviewNote": ""
+  }
+]

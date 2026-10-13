@@ -1,0 +1,272 @@
+[
+  {
+    "id": "qc74074eeed",
+    "no": 221,
+    "type": "single",
+    "stem": "以下哪一项激活函数经常用作多分类任务的输出层？",
+    "options": [
+      {
+        "key": "A",
+        "text": "Softmax"
+      },
+      {
+        "key": "B",
+        "text": "Sigmoid"
+      },
+      {
+        "key": "C",
+        "text": "ReLU"
+      },
+      {
+        "key": "D",
+        "text": "Softplus"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "q9d1698af6e",
+    "no": 222,
+    "type": "single",
+    "stem": "知识图谱的应用不包含以下哪一个选项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "推荐系统"
+      },
+      {
+        "key": "B",
+        "text": "智能问答"
+      },
+      {
+        "key": "C",
+        "text": "搜索引擎"
+      },
+      {
+        "key": "D",
+        "text": "智能驾驶路径规划"
+      }
+    ],
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "q8ef1fac8b5",
+    "no": 223,
+    "type": "single",
+    "stem": "以下哪一项不属于智能驾驶系统的感知设备？",
+    "options": [
+      {
+        "key": "A",
+        "text": "激光雷达"
+      },
+      {
+        "key": "B",
+        "text": "摄像头"
+      },
+      {
+        "key": "C",
+        "text": "高精地图"
+      },
+      {
+        "key": "D",
+        "text": "毫米波雷达"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "q9b35bace58",
+    "no": 224,
+    "type": "single",
+    "stem": "以下关于达芬奇架构的描述，错误的是哪一选项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "控制单元负责整个 AI Core 的运行"
+      },
+      {
+        "key": "B",
+        "text": "计算单元包含四种基础计算资源"
+      },
+      {
+        "key": "C",
+        "text": "AI Core 的片上存储单元和相应的数据通路构成了存储系统"
+      },
+      {
+        "key": "D",
+        "text": "通过总线接口单元，将数据搬到输入缓冲区"
+      }
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "qb4a7830a46",
+    "no": 225,
+    "type": "single",
+    "stem": "以下哪一项属于 PyTorch 的特点？",
+    "options": [
+      {
+        "key": "A",
+        "text": "支持跨平台分布式训练"
+      },
+      {
+        "key": "B",
+        "text": "易于 Debug"
+      },
+      {
+        "key": "C",
+        "text": "标量计算"
+      },
+      {
+        "key": "D",
+        "text": "静态神经网络"
+      }
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "q413b7ddd22",
+    "no": 226,
+    "type": "single",
+    "stem": "深度学习中如果神经网络的层数较多容易出现梯度消失问题，梯度消失问题出现在以下哪个环节？",
+    "options": [
+      {
+        "key": "A",
+        "text": "正向传播更新参数"
+      },
+      {
+        "key": "B",
+        "text": "反向传播更新参数"
+      },
+      {
+        "key": "C",
+        "text": "反向传播计算结果"
+      },
+      {
+        "key": "D",
+        "text": "正向传播计算结果"
+      }
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "qfb675e4564",
+    "no": 227,
+    "type": "single",
+    "stem": "在经典 Attention 结构中，Query 和 Key 计算完成后，经过了以下哪一种激活函数？",
+    "options": [
+      {
+        "key": "A",
+        "text": "Softmax 函数"
+      },
+      {
+        "key": "B",
+        "text": "Sigmoid 函数"
+      },
+      {
+        "key": "C",
+        "text": "Tanh 函数"
+      },
+      {
+        "key": "D",
+        "text": "ReLu 函数"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "qfbd861eaf8",
+    "no": 228,
+    "type": "single",
+    "stem": "以下哪个关于监督式学习的描述是正确的？",
+    "options": [
+      {
+        "key": "A",
+        "text": "决策树是一种监督式学习"
+      },
+      {
+        "key": "B",
+        "text": "监督式学习不需要标签就可以训练"
+      },
+      {
+        "key": "C",
+        "text": "监督式学习不可以使用交叉验证进行训练"
+      },
+      {
+        "key": "D",
+        "text": "监督式学习是一种基于规则的算法"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "q23473609f9",
+    "no": 229,
+    "type": "single",
+    "stem": "以下哪个选项是昇腾 AI 处理器中 AI Core 的标量计算单元可以完成的操作？",
+    "options": [
+      {
+        "key": "A",
+        "text": "完成向量和标量之间的计算"
+      },
+      {
+        "key": "B",
+        "text": "控制 AI Core 的运行"
+      },
+      {
+        "key": "C",
+        "text": "完成双向量之间的计算"
+      },
+      {
+        "key": "D",
+        "text": "完成标量之间的计算"
+      }
+    ],
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "qcbce36ffab",
+    "no": 230,
+    "type": "single",
+    "stem": "在模型训练中，为了保存训练过程中的网络模型和参数，进行了以下操作：1. 通过 Checkpoint Config 设置每500 步保存网络模型及参数，最多保存10 个 checkpoint 文件；2. 通过 load_checkpoint 实例化接口，同时定义保存路径和文件前缀；3. 开始训练，并加载实例化后的接口：这种可以观察训练过程中网络内部状态和相关信息，并且在特定时期执行特定动作的操作，对应以下 MindSpore 的哪一种能力？",
+    "options": [
+      {
+        "key": "A",
+        "text": "评价指标 Metrics"
+      },
+      {
+        "key": "B",
+        "text": "优化器 Optimizer"
+      },
+      {
+        "key": "C",
+        "text": "回调函数 Callback"
+      },
+      {
+        "key": "D",
+        "text": "高效数据格式 MindRecord"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  }
+]

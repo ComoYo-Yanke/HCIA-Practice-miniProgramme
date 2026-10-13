@@ -1,0 +1,62 @@
+<view class="container">
+  <view class="card err" wx:if="{{fatal}}">
+    <view class="err-title">页面加载出错</view>
+    <view class="err-body">{{fatal}}</view>
+  </view>
+
+  <block wx:if="{{!fatal}}">
+    <view class="card intro">
+      <view class="h1">题库从哪来</view>
+      <view class="small muted">
+        现在内置的四个题库是官方导出整理出来的。想继续扩充，最靠得住的思路是
+        <text class="bold">让题目跟着考试大纲走</text>：大纲要求什么，就出什么题，不超纲也不漏项。
+      </view>
+    </view>
+
+    <view class="section-title">几种扩库方式</view>
+    <view class="card item" wx:for="{{items}}" wx:key="title">
+      <view class="item-head" data-i="{{index}}" bindtap="toggle">
+        <text class="item-icon">{{item.icon}}</text>
+        <view class="item-title-wrap">
+          <view class="item-title">{{item.title}}</view>
+          <view class="tiny dim item-desc">{{item.desc}}</view>
+        </view>
+        <text class="item-arrow">{{item.open ? '▾' : '▸'}}</text>
+      </view>
+
+      <view class="steps" wx:if="{{item.open}}">
+        <view class="step" wx:for="{{item.steps}}" wx:for-item="s" wx:key="*this">
+          <text class="step-no">{{index + 1}}</text>
+          <text class="step-text">{{s}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-title">可以直接改的模板</view>
+    <view class="card">
+      <view class="small muted">
+        下面是一份完整可用的题库 JSON，三种题型都覆盖了。复制出去，把题目换成你自己的，就是一份新题库。
+      </view>
+      <view class="btn btn-ghost btn-block tmpl-btn" bindtap="toggleTemplate">{{showTemplate ? '收起模板' : '查看模板'}}</view>
+      <view class="code" wx:if="{{showTemplate}}">{{template}}</view>
+      <view class="btn btn-primary btn-block tmpl-btn" bindtap="copyTemplate">复制模板</view>
+    </view>
+
+    <view class="section-title">填字段的要点</view>
+    <view class="card">
+      <view class="tip" wx:for="{{tips}}" wx:key="*this">
+        <text class="tip-dot">•</text>
+        <text class="tip-text">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="section-title">导进去</view>
+    <view class="card">
+      <view class="small muted">
+        把整理好的 JSON 文件用微信发给自己（或存到手机里），到「题库」页点「导入 JSON 题库」选它即可。
+        导入时会逐条校验，哪一条格式不对会列出来，不影响其它题目入库。
+      </view>
+      <view class="btn btn-primary btn-block tmpl-btn" bindtap="goBank">去题库页导入</view>
+    </view>
+  </block>
+</view>

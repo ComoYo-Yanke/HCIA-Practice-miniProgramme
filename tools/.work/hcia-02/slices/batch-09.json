@@ -1,0 +1,272 @@
+[
+  {
+    "id": "q544eab2c47",
+    "no": 181,
+    "type": "single",
+    "stem": "以下哪一个大模型使用了 encoder-only 的结构？",
+    "options": [
+      {
+        "key": "A",
+        "text": "BERT"
+      },
+      {
+        "key": "B",
+        "text": "GPT-1"
+      },
+      {
+        "key": "C",
+        "text": "Llama3.2"
+      },
+      {
+        "key": "D",
+        "text": "GLN-4"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "qe5e6f45a1d",
+    "no": 182,
+    "type": "single",
+    "stem": "神经网络中，损失函数的作用是？",
+    "options": [
+      {
+        "key": "A",
+        "text": "衡量模型预测值与真实值的差距"
+      },
+      {
+        "key": "B",
+        "text": "加速模型训练"
+      },
+      {
+        "key": "C",
+        "text": "减少模型参数"
+      },
+      {
+        "key": "D",
+        "text": "提升模型泛化能力"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "qb06ddd60b6",
+    "no": 183,
+    "type": "single",
+    "stem": "以下哪种池化方法可以保留特征图中的关键信息？",
+    "options": [
+      {
+        "key": "A",
+        "text": "最大池化"
+      },
+      {
+        "key": "B",
+        "text": "平均池化"
+      },
+      {
+        "key": "C",
+        "text": "全局池化"
+      },
+      {
+        "key": "D",
+        "text": "随机池化"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "q6c1d78a06b",
+    "no": 184,
+    "type": "single",
+    "stem": "知识图谱中，节点和边分别代表什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "实体、关系"
+      },
+      {
+        "key": "B",
+        "text": "特征、权重"
+      },
+      {
+        "key": "C",
+        "text": "样本、标签"
+      },
+      {
+        "key": "D",
+        "text": "输入、输出"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "qbadb7aa510",
+    "no": 185,
+    "type": "single",
+    "stem": "模型过拟合时，以下哪种方法不能缓解？",
+    "options": [
+      {
+        "key": "A",
+        "text": "增加训练数据"
+      },
+      {
+        "key": "B",
+        "text": "正则化"
+      },
+      {
+        "key": "C",
+        "text": "增加模型复杂度"
+      },
+      {
+        "key": "D",
+        "text": "早停"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "q2f168f9292",
+    "no": 186,
+    "type": "single",
+    "stem": "以下哪一项属于一阶张量？",
+    "options": [
+      {
+        "key": "A",
+        "text": "标量"
+      },
+      {
+        "key": "B",
+        "text": "实数"
+      },
+      {
+        "key": "C",
+        "text": "向量"
+      },
+      {
+        "key": "D",
+        "text": "矩阵"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "q41e1b02d5d",
+    "no": 187,
+    "type": "single",
+    "stem": "以下哪个选项属于二阶张量？",
+    "options": [
+      {
+        "key": "A",
+        "text": "图片数据 [H,T,C]"
+      },
+      {
+        "key": "B",
+        "text": "矩阵 M"
+      },
+      {
+        "key": "C",
+        "text": "实数 a"
+      },
+      {
+        "key": "D",
+        "text": "向量 v"
+      }
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "qacd8068122",
+    "no": 188,
+    "type": "single",
+    "stem": "SGD 是传统机器学习和深度学习中重要的算法之一，以下关于其描述哪项是正确的？",
+    "options": [
+      {
+        "key": "A",
+        "text": "SGD 可以完全避免局部极值问题"
+      },
+      {
+        "key": "B",
+        "text": "使用 SGD，损失函数容易收敛到极值"
+      },
+      {
+        "key": "C",
+        "text": "SGD 容易受到异常数据影响"
+      },
+      {
+        "key": "D",
+        "text": "SGD 参数更新频率慢"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "qce5d6ea41e",
+    "no": 189,
+    "type": "single",
+    "stem": "以下哪一项不是多层感知机产生非线性能力的因素？",
+    "options": [
+      {
+        "key": "A",
+        "text": "可以使用 f(x)=ax 作为激活函数"
+      },
+      {
+        "key": "B",
+        "text": "可以使用 sign(x) 作为激活函数"
+      },
+      {
+        "key": "C",
+        "text": "可以增加感知机的层数"
+      },
+      {
+        "key": "D",
+        "text": "可以使用 Sigmoid(x) 激活函数"
+      }
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "q3dd508484a",
+    "no": 190,
+    "type": "single",
+    "stem": "在神经网络训练过程中，反向传播算法用于寻求最优参数，该过程需要对哪些参数进行求导？",
+    "options": [
+      {
+        "key": "A",
+        "text": "权重和每轮训练的样本数量"
+      },
+      {
+        "key": "B",
+        "text": "偏置和学习率"
+      },
+      {
+        "key": "C",
+        "text": "权重和偏置"
+      },
+      {
+        "key": "D",
+        "text": "权重和学习率"
+      }
+    ],
+    "answer": [
+      "C"
+    ]
+  }
+]
