@@ -17,9 +17,16 @@
           <text class="tiny dim nowrap">本轮 {{sessionDone}} 题 · 正确率 {{sessionAccuracy}}%</text>
         </view>
         <view class="bar hud-bar">
-          <view class="bar-fill" style="width:{{masteryPercent}}%"></view>
+          <view class="bar-fill" style="width:{{masteryRate}}%"></view>
         </view>
-        <view class="tiny dim">题库 {{total}} 题 · 已掌握 {{masteryPercent}}% · 主干剩余 {{mainlineRemaining}} · 到期待复习 {{dueCount}}</view>
+        <!-- 全局：与首页、统计页同一个口径 -->
+        <view class="tiny dim">
+          全库 {{total}} 题 · 已练 {{answeredTotal}} · 已掌握 {{masteryRate}}% · 到期待复习 {{dueCount}}
+        </view>
+        <!-- 本轮：只说这一场队列里还排着多少，和上面的全局数不是一回事 -->
+        <view class="tiny dim">
+          本轮还排着 {{roundRemaining}} 题（其中到期 {{roundDue}} 题）· 未做过 {{freshCount}} 题
+        </view>
       </view>
 
       <view class="card q-card">

@@ -146,7 +146,7 @@
           </view>
         </view>
 
-        <view class="tiny dim meta">平均每题用时 {{avgDurationSec}} 秒 · 首次作答样本 {{firstTryTotal}} 题 · {{bankName}}</view>
+        <view class="tiny dim meta">平均每题用时 {{avgDurationSec}} 秒 · 首次作答样本 {{firstTryTotal}} 题 · 待复习 {{dueCount}} 题 · {{bankName}}</view>
       </block>
     </block>
 

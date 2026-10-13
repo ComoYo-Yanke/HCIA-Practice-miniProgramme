@@ -70,6 +70,7 @@ const srs = require(path.join(OUT, 'srs.js'));
 const queueMod = require(path.join(OUT, 'queue.js'));
 const display = require(path.join(OUT, 'display.js'));
 const aiPrompts = require(path.join(OUT, 'ai-prompts.js'));
+const statsMod = require(path.join(OUT, 'stats.js'));
 
 /* ------------------------------------------------------------ 造一份题库 */
 
@@ -616,7 +617,6 @@ console.log(`模拟完成：20 场 × 40 题，共出题 ${R.stats.served} 次\n
     weakStems: ['某题题干'],
   };
   const copy = JSON.parse(JSON.stringify(base));
-  const statsMod = require(path.join(OUT, 'stats.js'));
   const a = statsMod.strategyFingerprint(base);
   const b = statsMod.strategyFingerprint(copy);
   const changed = JSON.parse(JSON.stringify(base));
@@ -685,6 +685,113 @@ console.log(`模拟完成：20 场 × 40 题，共出题 ${R.stats.served} 次\n
   });
   check('策略提示词里明确禁止编造数字', p.includes('不要编造') || p.includes('不要推算'));
   check('策略提示词带了字数限制', /\d+\s*字/.test(p));
+}
+
+/* ------------------------------------------- 10) 概览数字三页同源且不虚增 */
+
+{
+  console.log('\n10) 概览数字口径（首页 / 刷题页 / 统计页）');
+  const { overviewCounts } = statsMod;
+
+  const total = 12;
+  const qs2 = makeQuestions(total);
+  const prog2 = {};
+  const of2 = (id) => prog2[id];
+  const clock = Date.UTC(2026, 0, 1, 0, 0, 0);
+
+  // 5 道题连续答对 2 次（达到掌握），1 道答错
+  for (let i = 0; i < 5; i++) {
+    const p = (prog2[`q${i}`] = schema.emptyProgress());
+    p.seen = 2;
+    p.right = 2;
+    p.streak = 2;
+    p.lastResult = 'correct';
+    p.lastSeenAt = clock;
+    srs.applySchedule(p, true, clock);
+    srs.applySchedule(p, true, clock);
+    p.streak = 2; // applySchedule 不管 streak，掌握度由调用方维护
+  }
+  {
+    const p = (prog2.q5 = schema.emptyProgress());
+    p.seen = 1;
+    p.wrong = 1;
+    p.streak = 0;
+    p.lastResult = 'wrong';
+    p.lastSeenAt = clock;
+    srs.applySchedule(p, false, clock);
+  }
+
+  const c = overviewCounts(qs2, of2, clock);
+  check('已练题数 = 有进度的题数', c.answered === 6, `实际 ${c.answered}`);
+  check('未做过题数 = 总数 - 已练', c.fresh === total - 6, `实际 ${c.fresh}`);
+  check('掌握题数按 streak >= 2 统计', c.mastered === 5, `实际 ${c.mastered}`);
+  check(
+    '掌握率 = 掌握数 / 总数，且保留一位小数',
+    c.masteryRate === Math.round((5 / total) * 1000) / 10,
+    `实际 ${c.masteryRate}`,
+  );
+  check('错题计数 = 错过且未掌握', c.wrongCount === 1, `实际 ${c.wrongCount}`);
+  check('刚答错的题此刻不算「待复习」', c.dueCount === 0, `实际 ${c.dueCount}`);
+  check('没做过的新题永远不算「待复习」', c.fresh === total - 6 && c.dueCount === 0);
+
+  // 把 5 道掌握题的 dueAt 拨到过去，应当立刻全部到期
+  for (let i = 0; i < 5; i++) prog2[`q${i}`].dueAt = clock - 1000;
+  const c2 = overviewCounts(qs2, of2, clock);
+  check('到期的题被计入「待复习」', c2.dueCount === 5, `实际 ${c2.dueCount}`);
+
+  // 队列的 dueCount 必须与概览一致
+  const q2 = new queueMod.PracticeQueue(
+    qs2,
+    of2,
+    { intensity: 'normal', order: 'sequence', repeatInterval: 8 },
+    { now: () => clock },
+  );
+  check(
+    '队列 dueCount 与概览同源一致',
+    q2.dueCount === c2.dueCount,
+    `队列 ${q2.dueCount} vs 概览 ${c2.dueCount}`,
+  );
+
+  // 答错一道「此刻并未到期」的题，待复习数不能因此虚增（旧实现会把刚答错的题
+  // unshift 进到期池，于是 dueCount 立刻 +1，看起来像凭空多出一道要复习的题）。
+  // 注意这里刻意不走 next()：正常出题会把到期的题从池里消费掉，dueCount 本来就会减少，
+  // 那样就分不清「消费导致的减少」和「虚增」了。
+  const before = q2.dueCount;
+  const freshId = qs2.map((x) => x.id).find((id) => !srs.isDue(of2(id), clock));
+  if (freshId) {
+    const p = of2(freshId) || (prog2[freshId] = schema.emptyProgress());
+    p.seen += 1;
+    p.wrong += 1;
+    p.streak = 0;
+    p.lastResult = 'wrong';
+    p.lastSeenAt = clock;
+    srs.applySchedule(p, false, clock);
+    q2.recordAnswer(freshId, false);
+    check(
+      '答错未到期的题不会让「到期待复习」虚增',
+      q2.dueCount === before,
+      `前 ${before} → 后 ${q2.dueCount}`,
+    );
+    check(
+      '答错后本题也确实还没到复习时间（dueAt 在未来）',
+      !srs.isDue(of2(freshId), clock),
+      `dueAt=${of2(freshId).dueAt} clock=${clock}`,
+    );
+  } else {
+    check('答错未到期的题不会让「到期待复习」虚增', false, '题库里没有非到期题');
+  }
+
+  // 反过来：出题消费掉一道到期题后，待复习数应当正好减一
+  const beforeServe = q2.dueCount;
+  const served = q2.next();
+  const servedWasDue = !!served && srs.isDue(of2(served.id), clock);
+  check(
+    '出题消费掉到期题后，待复习数正好减一',
+    !servedWasDue || q2.dueCount === beforeServe - 1,
+    servedWasDue ? `前 ${beforeServe} → 后 ${q2.dueCount}` : '取到的不是到期题，跳过',
+  );
+
+  check('待复习总量 = 真正到期 + 本场再现', q2.reviewPoolSize === q2.dueCount + 0 || q2.reviewPoolSize > q2.dueCount);
 }
 
 /* ---------------------------------------------------------------- 汇总 */

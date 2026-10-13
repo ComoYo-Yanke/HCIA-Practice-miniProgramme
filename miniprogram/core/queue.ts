@@ -121,6 +121,8 @@ export class PracticeQueue {
     const merged: string[] = [];
     for (const id of this.due) {
       if (!this.byId.has(id)) continue;
+      // 顺手丢掉「已经复习过、还没到下次时间」的条目，别让到期池越滚越虚
+      if (!isDue(this.progressOf(id), now)) continue;
       merged.push(id);
     }
     for (const id of this.buildDue(now)) {
@@ -257,10 +259,10 @@ export class PracticeQueue {
     if (correct) {
       const i = this.due.indexOf(qid);
       if (i >= 0) this.due.splice(i, 1);
-    } else if (this.due.indexOf(qid) < 0) {
-      // 刚答错：也挂进到期池，下一场开头就会优先复习
-      this.due.unshift(qid);
     }
+    // 答错的题不往 due 池里塞：它的 dueAt 是「1 分钟后」，塞进去会让
+    // 「到期待复习」立刻多出一道其实还没到点的题。本场重练由上面的
+    // schedule() 负责；跨场复习由 dueAt 到期后自然进入（主干走空时 refreshDue 会盘点）。
   }
 
   /* ------------------------------------------------------------ 状态 */
@@ -270,13 +272,24 @@ export class PracticeQueue {
     return this.mainline.length;
   }
 
-  /** 待复习总量：跨会话到期 + 本场已排定的再现 */
-  get reviewPoolSize(): number {
-    return this.due.length + this.slots.length;
+  /**
+   * 当前真正到期的题数。
+   * 池子里可能残留「已经复习过、还没到下次时间」的条目（takeDue 会顺手清掉，
+   * 但在被扫到之前它们还在数组里），所以这里必须按 isDue 实际过滤，
+   * 否则「到期待复习」会比首页多算几道并不在期的题。
+   */
+  get dueCount(): number {
+    const now = this.now();
+    let n = 0;
+    for (const id of this.due) {
+      if (isDue(this.progressOf(id), now)) n += 1;
+    }
+    return n;
   }
 
-  get dueCount(): number {
-    return this.due.length;
+  /** 待复习总量：真正到期的 + 本场已排定的再现 */
+  get reviewPoolSize(): number {
+    return this.dueCount + this.slots.length;
   }
 
   get sessionPlanned(): number {

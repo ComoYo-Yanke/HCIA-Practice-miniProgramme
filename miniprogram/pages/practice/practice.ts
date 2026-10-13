@@ -1,8 +1,9 @@
 import { ANALYSIS_MAX_CHARS, buildAnalysisPrompt, cleanAiText } from '../../core/ai-prompts';
 import { DisplayQuestion, buildDisplay, displayAnswerText, displayChosenText, isDisplayCorrect, remapLetters } from '../../core/display';
 import { PracticeQueue } from '../../core/queue';
-import { Question, SelfTag, typeLabel } from '../../core/schema';
+import { Question, QProgress, SelfTag, typeLabel } from '../../core/schema';
 import { dueText, stageText } from '../../core/srs';
+import { overviewCounts } from '../../core/stats';
 import { askAi, getAiSettings } from '../../services/ai';
 import {
   MergedView,
@@ -111,10 +112,18 @@ Page({
     sessionDone: 0,
     sessionRight: 0,
     sessionAccuracy: 0,
-    masteryPercent: 0,
-    mainlineRemaining: 0,
-    reviewPoolSize: 0,
+    /** 掌握率：与首页同源（overviewCounts），保留一位小数 */
+    masteryRate: 0,
+    /** 全局：已练过至少一次的题数 */
+    answeredTotal: 0,
+    /** 全局：一次都没做过的题数 */
+    freshCount: 0,
+    /** 全局：此刻到复习时间的题数（与首页一致） */
     dueCount: 0,
+    /** 本轮：队列里还排着的题数（主干 + 到期 + 本场再现） */
+    roundRemaining: 0,
+    /** 本轮：其中属于「到期待复习」的题数 */
+    roundDue: 0,
     /* 回看上一题 */
     peeking: false,
     canPeek: false,
@@ -130,6 +139,8 @@ Page({
   /** 页面实例私有状态（不进 data，避免无谓的渲染开销） */
   view: null as MergedView | null,
   queue: null as PracticeQueue | null,
+  /** 取某题最新进度的统一入口（合并 id -> 真实题库进度），队列与概览数字共用 */
+  progressOf: null as ((id: string) => QProgress | undefined) | null,
   /** 本次出题的显示形态（选项顺序 + 字母映射），每次出题都会重建 */
   display: null as DisplayQuestion | null,
   startedAt: 0,
@@ -170,18 +181,22 @@ Page({
     }
     const settings = getSettings();
 
+    // 取最新进度的统一入口：队列和页面上的概览数字都走它，避免两处口径不一致
+    const progressOf = (id: string): QProgress | undefined => {
+      const { bankId, qid } = splitKey(id);
+      return bankId ? getProgress(bankId)[qid] : undefined;
+    };
+
     const queue = new PracticeQueue(
       view.questions,
-      (id: string) => {
-        const { bankId, qid } = splitKey(id);
-        return bankId ? getProgress(bankId)[qid] : undefined;
-      },
+      progressOf,
       { intensity: settings.intensity, order: settings.order, repeatInterval: settings.repeatInterval },
       { onlyWrong: mode === 'wrong' },
     );
 
     this.view = view;
     this.queue = queue;
+    this.progressOf = progressOf;
     // 换模式/换题库就重新开始，上一题回看也随之清空
     this.last = null;
 
@@ -203,6 +218,8 @@ Page({
       canPeek: false,
       peeking: false,
       aiEnabled: !!getAiSettings().enabled,
+      // 新一场开始时先把概览数字刷成当前真实值，避免上一次会话的旧数字停留
+      ...this.hudNumbers(),
     });
     this.next();
   },
@@ -266,7 +283,6 @@ Page({
 
   /** 把某道题的展示状态刷进 data */
   showSnapshot(s: QSnapshot, peeking: boolean) {
-    const queue = this.queue;
     this.setData({
       peeking,
       canPeek: !!this.last,
@@ -295,10 +311,8 @@ Page({
         { key: 'unknown', label: '不会', on: false },
         { key: 'guess', label: '蒙的', on: false },
       ],
-      mainlineRemaining: queue ? queue.mainlineRemaining : 0,
-      reviewPoolSize: queue ? queue.reviewPoolSize : 0,
-      dueCount: queue ? queue.dueCount : 0,
-      masteryPercent: this.computeMastery(),
+      // HUD 数字统一从 hudNumbers 取，保证与首页、统计页同源
+      ...this.hudNumbers(),
     });
   },
 
@@ -320,16 +334,31 @@ Page({
 
   /* ------------------------------------------------------------ 统计 */
 
-  computeMastery(): number {
+  /**
+   * HUD 上要显示的全部数字。
+   *
+   * 全局部分（已练 / 已掌握 / 待复习）统一走 overviewCounts，与首页、统计页同源；
+   * 本轮部分来自当前队列，是「这一场还排着多少」，与全局数不是一个口径，
+   * 所以页面上必须分开标注，不能混在一行里让人以为对不上。
+   */
+  hudNumbers(): Record<string, number> {
     const view = this.view;
-    if (!view || !view.questions.length) return 0;
-    let mastered = 0;
-    for (const q of view.questions) {
-      const { bankId, qid } = splitKey(q.id);
-      const p = bankId ? getProgress(bankId)[qid] : undefined;
-      if (p && p.streak >= 2) mastered += 1;
+    const of = this.progressOf;
+    const queue = this.queue;
+    if (!view || !of || !view.questions.length) {
+      return { masteryRate: 0, answeredTotal: 0, freshCount: 0, dueCount: 0, roundRemaining: 0, roundDue: 0 };
     }
-    return Math.round((mastered / view.questions.length) * 100);
+    const c = overviewCounts(view.questions, of, Date.now());
+    const roundDue = queue ? queue.dueCount : 0;
+    const roundRemaining = queue ? queue.mainlineRemaining + roundDue + queue.sessionPlanned : 0;
+    return {
+      masteryRate: c.masteryRate,
+      answeredTotal: c.answered,
+      freshCount: c.fresh,
+      dueCount: c.dueCount,
+      roundRemaining,
+      roundDue,
+    };
   },
 
   /* ------------------------------------------------------------ 作答 */
@@ -421,10 +450,7 @@ Page({
       sessionDone: done,
       sessionRight: right,
       sessionAccuracy: Math.round((right / done) * 100),
-      masteryPercent: this.computeMastery(),
-      mainlineRemaining: this.queue ? this.queue.mainlineRemaining : 0,
-      reviewPoolSize: this.queue ? this.queue.reviewPoolSize : 0,
-      dueCount: this.queue ? this.queue.dueCount : 0,
+      ...this.hudNumbers(),
     });
 
     if (correct && getSettings().autoNext) {

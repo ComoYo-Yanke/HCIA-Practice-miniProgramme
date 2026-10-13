@@ -1,6 +1,5 @@
-import { buildAdvice, computeStats } from '../../core/stats';
-import { isDue } from '../../core/srs';
-import { isMastered, percent } from '../../core/schema';
+import { buildAdvice, computeStats, overviewCounts } from '../../core/stats';
+import { percent } from '../../core/schema';
 import { getMergedView } from '../../services/db';
 
 interface AdviceVM {
@@ -56,32 +55,22 @@ Page({
       }
     }
 
-    let wrongCount = 0;
-    let favCount = 0;
-    let dueCount = 0;
-    const now = Date.now();
-    for (const key of Object.keys(view.progress)) {
-      const p = view.progress[key];
-      if (p.wrong > 0 && !isMastered(p)) wrongCount += 1;
-      if (p.fav) favCount += 1;
-    }
-    // 到复习时间的题按题目算，不是按进度条目（没有进度的新题不算到期）
-    for (const q of view.questions) {
-      if (isDue(view.progress[q.id], now)) dueCount += 1;
-    }
+    // 概览数字统一走 overviewCounts：刷题页、统计页取的是同一份口径，
+    // 不能在这里再自己写一套循环，否则三个页面的「已掌握/待复习」又会对不上
+    const counts = overviewCounts(view.questions, (id) => view.progress[id], Date.now());
 
     this.setData({
       hasBank: true,
       bankName: view.banks.map((b) => b.bank.name).join(' + '),
-      total: s.total,
-      answered: s.answered,
+      total: counts.total,
+      answered: counts.answered,
       accuracy: s.accuracy,
-      masteryRate: s.masteryRate,
+      masteryRate: counts.masteryRate,
       todayDone,
       todayAccuracy: percent(todayRight, todayDone),
-      wrongCount,
-      favCount,
-      dueCount,
+      wrongCount: counts.wrongCount,
+      favCount: counts.favCount,
+      dueCount: counts.dueCount,
       advice: buildAdvice(s).slice(0, 2) as AdviceVM[],
     });
   },

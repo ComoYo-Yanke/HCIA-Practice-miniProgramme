@@ -1,6 +1,5 @@
 import { STRATEGY_MAX_CHARS, StrategyInput, buildStrategyPrompt, cleanAiText } from '../../core/ai-prompts';
-import { isDue } from '../../core/srs';
-import { buildAdvice, computeStats, strategyFingerprint, strategyInputOf } from '../../core/stats';
+import { buildAdvice, computeStats, overviewCounts, strategyFingerprint, strategyInputOf } from '../../core/stats';
 import { askAi, getAiSettings } from '../../services/ai';
 import { getAiStrategy, getMergedView, setAiStrategy } from '../../services/db';
 
@@ -108,11 +107,9 @@ Page({
       stem: x.q.stem.length > 42 ? `${x.q.stem.slice(0, 42)}…` : x.q.stem,
     }));
 
-    const now = Date.now();
-    let dueCount = 0;
-    for (const q of view.questions) {
-      if (isDue(view.progress[q.id], now)) dueCount += 1;
-    }
+    // 与首页、刷题页同源，避免三处各算一遍导致「待复习」数字对不上
+    const counts = overviewCounts(view.questions, (id) => view.progress[id], Date.now());
+    const dueCount = counts.dueCount;
     const bankName = view.banks.map((b) => b.bank.name).join(' + ');
     const facts = strategyInputOf(s, bankName, dueCount, view.attempts);
     const fingerprint = strategyFingerprint(facts);
@@ -124,10 +121,10 @@ Page({
     this.setData({
       hasBank: true,
       bankName,
-      answered: s.answered,
-      total: s.total,
+      answered: counts.answered,
+      total: counts.total,
       accuracy: s.accuracy,
-      masteryRate: s.masteryRate,
+      masteryRate: counts.masteryRate,
       avgDurationSec: s.avgDurationSec,
       firstTryAccuracy: s.firstTryAccuracy,
       firstTryTotal: s.firstTryTotal,

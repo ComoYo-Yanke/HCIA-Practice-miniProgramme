@@ -3,6 +3,7 @@ import { StrategyInput } from './ai-prompts';
 import {
   Attempt,
   ProgressMap,
+  QProgress,
   Question,
   QuestionType,
   SelfTag,
@@ -11,6 +12,7 @@ import {
   selfTagLabel,
   typeLabel,
 } from './schema';
+import { isDue } from './srs';
 
 export interface TypeStat {
   type: QuestionType;
@@ -88,6 +90,69 @@ function dayKey(ts: number): string {
   const m = `${d.getMonth() + 1}`.padStart(2, '0');
   const day = `${d.getDate()}`.padStart(2, '0');
   return `${d.getFullYear()}-${m}-${day}`;
+}
+
+/* ------------------------------------------------------- 概览数字（唯一口径） */
+
+/**
+ * 首页 / 刷题页 / 统计页共用的「概览数字」。
+ *
+ * 这三个页面显示的「已掌握」「待复习」必须是同一时刻的同一个值，所以统一从这里取，
+ * 不允许各页面自己再算一遍——曾经就因为刷题页用整数四舍五入、首页保留一位小数，
+ * 同一个 36.1% 在一处显示 36%、另一处显示 36.1%，看起来像是两套数据。
+ */
+export interface OverviewCounts {
+  total: number;
+  /** 至少做过一次的题数 */
+  answered: number;
+  /** 连续答对 MASTER_STREAK 次的题数 */
+  mastered: number;
+  /** 掌握率，保留一位小数（与首页显示口径一致） */
+  masteryRate: number;
+  /** 一次都没做过的题数 */
+  fresh: number;
+  /** 此刻就到复习时间的题数；没做过的新题不算在内 */
+  dueCount: number;
+  /** 错过的、且还没掌握的题数 */
+  wrongCount: number;
+  favCount: number;
+}
+
+export function overviewCounts(
+  questions: Question[],
+  progressOf: (id: string) => QProgress | undefined,
+  now: number,
+): OverviewCounts {
+  let answered = 0;
+  let mastered = 0;
+  let fresh = 0;
+  let dueCount = 0;
+  let wrongCount = 0;
+  let favCount = 0;
+
+  for (const q of questions) {
+    const p = progressOf(q.id);
+    if (!p || !p.seen) {
+      fresh += 1;
+      continue;
+    }
+    answered += 1;
+    if (isMastered(p)) mastered += 1;
+    else if (p.wrong > 0) wrongCount += 1;
+    if (isDue(p, now)) dueCount += 1;
+    if (p.fav) favCount += 1;
+  }
+
+  return {
+    total: questions.length,
+    answered,
+    mastered,
+    masteryRate: percent(mastered, questions.length),
+    fresh,
+    dueCount,
+    wrongCount,
+    favCount,
+  };
 }
 
 export function computeStats(
