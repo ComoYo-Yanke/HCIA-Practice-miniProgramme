@@ -21,11 +21,12 @@
         </view>
         <!-- 全局：与首页、统计页同一个口径 -->
         <view class="tiny dim">
-          全库 {{total}} 题 · 已练 {{answeredTotal}} · 已掌握 {{masteryRate}}% · 到期待复习 {{dueCount}}
+           记忆规划 {{roundRemaining}} · 已练 {{answeredTotal}} · 已掌握 {{masteryRate}}% · 待复习 {{dueCount}} · 未学习: {{freshCount}} 
         </view>
         <!-- 本轮：只说这一场队列里还排着多少，和上面的全局数不是一回事 -->
+        <!-- （其中到期 {{roundDue}} 题）共 {{total}}  ·  -->
         <view class="tiny dim">
-          本轮还排着 {{roundRemaining}} 题（其中到期 {{roundDue}} 题）· 未做过 {{freshCount}} 题
+          
         </view>
       </view>
 
