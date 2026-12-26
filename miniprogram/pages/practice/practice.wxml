@@ -12,8 +12,13 @@
       </view>
 
       <view class="hud">
+        <!-- 当前在刷什么：模式放最上面，颜色随模式区分 -->
+        <view class="mode-bar">
+          <text class="mode-chip mode-{{modeKey}}{{modeKey !== 'normal' ? ' mode-strong' : ''}}">{{modeTitle}}</text>
+          <text class="mode-hint tiny dim">{{modeHint}}</text>
+        </view>
         <view class="row between">
-          <text class="tiny dim nowrap">{{modeLabel}}</text>
+          <!-- <text class="tiny dim nowrap">{{bankName}}</text> -->
           <text class="tiny dim nowrap">本轮 {{sessionDone}} 题 · 正确率 {{sessionAccuracy}}%</text>
         </view>
         <view class="bar hud-bar">
@@ -21,12 +26,17 @@
         </view>
         <!-- 全局：与首页、统计页同一个口径 -->
         <view class="tiny dim">
-           记忆规划 {{roundRemaining}} · 已练 {{answeredTotal}} · 已掌握 {{masteryRate}}% · 待复习 {{dueCount}} · 未学习: {{freshCount}} 
+          规划 {{roundRemaining}} · 已练 {{answeredTotal}} · 已掌握 {{masteryRate}}% · 待复习 {{dueCount}} · 未学 {{freshCount}}
         </view>
-        <!-- 本轮：只说这一场队列里还排着多少，和上面的全局数不是一回事 -->
-        <!-- （其中到期 {{roundDue}} 题）共 {{total}}  ·  -->
+        <!-- 今日新题目标：没达标之前，已掌握的题不会插进来抢位置 -->
         <view class="tiny dim">
+          <block wx:if="{{newTarget > 0}}">今日新题 {{newToday}}/{{newTarget}}
+            <!-- <text wx:if="{{newToday < newTarget}}"> · 未达标，已掌握的题暂不出</text>
+            <text wx:else> · 已达标</text> -->
+          </block>
+          <block wx:else>今日新题 {{newToday}}</block>
           
+          <text wx:if="{{retryPending > 0}}"> · 待回炉 {{retryPending}}</text>
         </view>
       </view>
 
@@ -60,7 +70,7 @@
       <view class="op-bar">
         <view class="op-btn" bindtap="peekLast" wx:if="{{!peeking && canPeek}}">看上一题</view>
         <view class="op-btn" bindtap="skip" wx:if="{{!submitted && !peeking}}">跳过</view>
-        <view class="op-btn" bindtap="toggleFav" wx:if="{{!peeking}}">{{fav ? '已收藏' : '收藏'}}</view>
+        <view class="op-btn{{known ? ' op-on' : ''}}" bindtap="markKnown" wx:if="{{!peeking && (submitted && correct || known)}}">{{known ? '已熟知' : '加入熟知'}}</view>
         <view class="op-btn op-primary" wx:if="{{!submitted && !peeking && qType === 'multiple'}}" bindtap="submit">确认答案</view>
         <view class="op-btn op-primary" wx:if="{{submitted && !peeking}}" bindtap="next">下一题</view>
         <view class="op-btn op-primary" wx:if="{{peeking}}" bindtap="backToCurrent">返回当前题</view>
@@ -71,6 +81,18 @@
         <view class="small fb-line">正确答案：<text class="fb-strong">{{answerText}}</text></view>
         <view class="small fb-line" wx:if="{{!correct}}">你的选择：<text class="fb-strong">{{chosenText}}</text></view>
         <view class="srs-line" wx:if="{{srsText}}">📈 {{srsText}}</view>
+
+        <!-- 答对了才提供「熟知」入口：进了熟知名单的题，练题队列就再也不出它 -->
+        <view class="known-row" wx:if="{{correct && !peeking}}">
+          <text class="tiny muted">这题记住了？加入熟知后不会再出，并计入已掌握</text>
+          <view class="known-btn{{known ? ' known-on' : ''}}" bindtap="markKnown">{{known ? '✓ 已熟知，点此移出' : '+ 加入熟知'}}</view>
+        </view>
+
+        <!-- 答错了，而这题本来算「已掌握」：移不移出由用户自己决定 -->
+        <view class="known-row" wx:if="{{!correct && !peeking && mastered}}">
+          <text class="tiny muted">这题本来算已掌握，现在答错了，要移出吗？不移出也可以继续练</text>
+          <view class="known-btn known-off" bindtap="unmasterCurrent">移出已掌握，回到规划</view>
+        </view>
 
         <view class="self-row" wx:if="{{!correct && !peeking}}">
           <text class="tiny muted">错因：</text>
@@ -93,7 +115,7 @@
         <block wx:if="{{aiText}}">
           <view class="row between">
             <text class="an-title">AI 解析</text>
-            <text class="tiny dim">{{aiCached ? '来自本地缓存' : '由本机模型生成'}}</text>
+            <text class="tiny dim">由本机模型生成 · 换题后清除</text>
           </view>
           <view class="ai-body">{{aiText}}</view>
           <view class="row ai-ops">
@@ -106,7 +128,7 @@
         </block>
         <block wx:elif="{{aiEnabled}}">
           <view class="an-title">AI 解析</view>
-          <view class="an-body muted">官方题库没给解析，或者你想换个说法理解。</view>
+          <view class="an-body muted">官方题库没给解析，或者你想换个说法理解。解析不会保存，换题就清掉。</view>
           <view class="row ai-ops">
             <view class="mini-btn mini-primary" bindtap="askAnalysis">让本机 AI 讲一遍</view>
           </view>
@@ -124,6 +146,8 @@
       <view class="card empty">
         <view class="empty-icon">🎯</view>
         <view>{{emptyText}}</view>
+        <!-- 练完之后不用退出去再进来：直接在这里重开一轮 -->
+        <view class="btn btn-primary btn-block empty-btn" bindtap="restart">再来一轮</view>
         <view class="btn btn-ghost btn-block empty-btn" bindtap="goBank">去题库管理</view>
       </view>
     </block>

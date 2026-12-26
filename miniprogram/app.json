@@ -5,7 +5,8 @@
     "pages/wrongbook/wrongbook",
     "pages/stats/stats",
     "pages/bank/bank",
-    "pages/more/more"
+    "pages/more/more",
+    "pages/known/known"
   ],
   "window": {
     "navigationBarBackgroundColor": "#2f6fed",

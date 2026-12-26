@@ -8,7 +8,8 @@
     <block wx:if="{{hasBank}}">
       <view class="card head" wx:if="{{count > 0}}">
         <view class="big num-bad">{{count}}</view>
-        <view class="tiny muted">道错题待复习 · {{bankName}}</view>
+        <view class="tiny muted">道错题待复习</view>
+        <!-- {{bankName}} -->
         <view class="btn btn-primary btn-block head-btn" bindtap="startWrong">开始错题强化</view>
         <view class="tiny dim head-tip">这些题会在刷题时按「回流强度」随机插回，也可以在这里单独刷</view>
       </view>

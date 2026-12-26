@@ -3,26 +3,38 @@ import { Intensity, MASTER_STREAK, QProgress } from './schema';
 
 /**
  * 各记忆阶段对应的下次复习间隔（分钟）：
- * 5分钟 → 30分钟 → 12小时 → 1天 → 2天 → 4天 → 7天 → 15天 → 30天
+ * 1天 → 2天 → 3天 → 5天 → 10天 → 30天 → 60天
  * 间隔随阶段成倍拉长，正是遗忘曲线的核心：越熟越久才复习。
+ *
+ * 注意这里刻意从「1 天」起步，而不是 5 分钟。
+ * 同一天之内的重复由队列的「本场再现计划」负责（见 RETRY_* 常量），
+ * 跨会话的复习则至少隔一天 —— 否则用户会一整天都在被同一批题反复回炉，新题永远刷不到。
  */
-export const STAGE_MINUTES = [5, 30, 720, 1440, 2880, 5760, 10080, 21600, 43200];
+export const STAGE_MINUTES = [1440, 2880, 4320, 7200, 14400, 43200, 86400];
 export const MAX_STAGE = STAGE_MINUTES.length - 1;
 
-/** 答错后的跨会话复习间隔（分钟）：几乎是马上重来 */
-export const WRONG_MINUTES = 1;
+/**
+ * 本场再现的基础间隔（题数）与每多追一次的递增步长。
+ * 第 1 次回炉排在约 4 题之后，第 2 次约 10 题之后，越往后越远。
+ */
+export const RETRY_BASE = 4;
+export const RETRY_STEP = 6;
 
-/** 本场内的再现间隔（题数），随阶段一起拉长 */
-export const SESSION_GAP = [2, 5, 10, 18, 30, 45, 60, 80, 100];
-
-/** 答错后本场快速回炉的间隔（题数） */
-export const HOT_GAP = 2;
+/** 本场最多同时挂多少条再现预约，防止复习预约把新题挤没 */
+export const RETRY_CAP = 60;
 
 /** 强度对本场再现间隔的缩放：强化档来得更密 */
-const GAP_SCALE: Record<Intensity, number> = { light: 1.8, normal: 1, strong: 0.65 };
+const GAP_SCALE: Record<Intensity, number> = { light: 1.4, normal: 1, strong: 0.7 };
 
 /** 每轮中「到期复习题」最多占的比例，防止复习洪峰把新题全挤掉 */
 export const DUE_SHARE: Record<Intensity, number> = { light: 0.3, normal: 0.5, strong: 0.7 };
+
+/** 当天 0 点的时间戳（本地时区），用于统计「今天学了多少道新题」 */
+export function dayStart(now: number): number {
+  const d = new Date(now);
+  d.setHours(0, 0, 0, 0);
+  return d.getTime();
+}
 
 export function clampStage(stage: number): number {
   if (!(stage >= 0)) return 0;
@@ -66,19 +78,19 @@ export function overdueMs(p: QProgress, now: number): number {
   return now - due;
 }
 
-/** 把一次作答结果写进进度：推进阶段、安排下次复习 */
+/** 把一次作答结果写进进度：推进阶段、安排下次复习（至少隔一天） */
 export function applySchedule(p: QProgress, correct: boolean, now: number): void {
   p.stage = nextStage(stageOf(p), correct);
-  const minutes = correct ? intervalMinutes(p.stage) : WRONG_MINUTES;
-  p.dueAt = now + Math.round(minutes * 60000);
+  p.dueAt = now + Math.round(intervalMinutes(p.stage) * 60000);
 }
 
-/** 本场内在多少题之后再现这一题 */
-export function sessionGap(stage: number, intensity: Intensity, wrong: boolean): number {
-  if (wrong) return HOT_GAP;
-  const base = SESSION_GAP[Math.min(SESSION_GAP.length - 1, clampStage(stage))];
+/** 本场内在多少题之后再现这一题；attempts 是这题本场已经被追的次数 */
+export function retryGap(attempts: number, intensity: Intensity, rng: () => number): number {
+  const base = RETRY_BASE + Math.max(0, attempts) * RETRY_STEP;
   const scale = GAP_SCALE[intensity] || 1;
-  return Math.max(1, Math.round(base * scale));
+  // 加一点抖动，避免同一批题总在同一位置扎堆出现
+  const jitter = 1 + rng() * 0.3;
+  return Math.max(RETRY_BASE, Math.round(base * scale * jitter));
 }
 
 /**
@@ -97,7 +109,9 @@ export function normalizeProgress(p: QProgress, now: number): QProgress {
   if (typeof p.dueAt !== 'number' || !p.dueAt) {
     p.dueAt = (p.lastSeenAt || now) + Math.round(intervalMinutes(p.stage) * 60000);
   }
-  if (typeof p.fav !== 'boolean') p.fav = false;
+  // 旧数据里这里是 fav（收藏），该功能已删除；fav 字段留着不用，known 从 false 起算
+  if (typeof (p as { known?: unknown }).known !== 'boolean') p.known = false;
+  if (typeof p.firstSeenAt !== 'number') p.firstSeenAt = p.seen > 0 ? p.lastSeenAt || 0 : 0;
   if (typeof p.seen !== 'number') p.seen = 0;
   if (typeof p.right !== 'number') p.right = 0;
   if (typeof p.wrong !== 'number') p.wrong = 0;

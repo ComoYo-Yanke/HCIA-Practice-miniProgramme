@@ -9,7 +9,7 @@
       <view class="card hero">
         <view class="row between">
           <view class="grow">
-            <view class="tiny dim nowrap">{{bankName}}</view>
+            <!-- <view class="tiny dim nowrap">{{bankName}}</view> -->
             <view class="big">{{accuracy}}<text class="unit">%</text></view>
             <view class="tiny muted">总正确率 · 已练 {{answered}} / {{total}} 题</view>
           </view>
@@ -21,7 +21,9 @@
         <view class="bar hero-bar">
           <view class="bar-fill ok" style="width:{{masteryRate}}%"></view>
         </view>
-        <view class="tiny dim">「连续答对 2 次」记为掌握</view>
+        <view class="tiny dim">「连续答对 3 次」记为掌握</view>
+        <view class="tiny dim" wx:if="{{newTarget > 0}}">今日新题 {{newToday}} / {{newTarget}}<text wx:if="{{newToday < newTarget}}"> · 未达标，已掌握的题暂不出</text><text wx:else> · 已达标</text></view>
+        <view class="tiny dim" wx:else>今日新题 {{newToday}}</view>
       </view>
 
       <view class="stat-grid">
@@ -44,9 +46,9 @@
           </view>
         </view>
         <view class="stat-cell">
-          <view class="stat-box">
-            <view class="stat-num">{{favCount}}</view>
-            <view class="stat-label">收藏题目</view>
+          <view class="stat-box" bindtap="goKnown">
+            <view class="stat-num">{{knownCount}}</view>
+            <view class="stat-label">熟知题目</view>
           </view>
         </view>
       </view>
@@ -62,6 +64,7 @@
       <view class="btn btn-primary btn-block" bindtap="goPractice">{{dueCount > 0 ? '开始复习并刷题' : '继续刷题'}}</view>
       <view class="btn-group">
         <view class="btn btn-ghost" wx:if="{{wrongCount > 0}}" bindtap="startWrong">错题强化 {{wrongCount}}</view>
+        <view class="btn btn-ghost" wx:if="{{masteredCount > 0}}" bindtap="startMastered">已掌握巩固 {{masteredCount}}</view>
         <view class="btn btn-ghost" bindtap="goStats">看数据分析</view>
       </view>
 

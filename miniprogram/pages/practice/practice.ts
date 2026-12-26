@@ -1,21 +1,20 @@
 import { ANALYSIS_MAX_CHARS, buildAnalysisPrompt, cleanAiText } from '../../core/ai-prompts';
 import { DisplayQuestion, buildDisplay, displayAnswerText, displayChosenText, isDisplayCorrect, remapLetters } from '../../core/display';
 import { PracticeQueue } from '../../core/queue';
-import { Question, QProgress, SelfTag, typeLabel } from '../../core/schema';
+import { Question, QProgress, SelfTag, isMastered, typeLabel } from '../../core/schema';
 import { dueText, stageText } from '../../core/srs';
 import { overviewCounts } from '../../core/stats';
 import { askAi, getAiSettings } from '../../services/ai';
 import {
   MergedView,
-  getAiAnalysis,
   getMergedView,
   getProgress,
   getSettings,
   recordAnswer,
-  setAiAnalysis,
+  setKnown,
+  demoteMastered,
   splitKey,
   tagLastAttempt,
-  toggleFav,
 } from '../../services/db';
 
 const MODE_KEY = 'hcia:pending-mode';
@@ -48,11 +47,11 @@ interface QSnapshot {
   reviewNote: string;
   answerText: string;
   chosenText: string;
-  fav: boolean;
+  /** 是否已被标为熟知（标了就不会再出） */
+  known: boolean;
+  /** 这道题在本次出题时是否算「已掌握」（答错时用来决定要不要给「移出已掌握」） */
+  mastered: boolean;
   srsText: string;
-  /** AI 解析的展示文本（已按本次选项编号改写） */
-  aiText: string;
-  aiCached: boolean;
 }
 
 const INTENSITY_LABEL: Record<string, string> = {
@@ -77,10 +76,9 @@ function emptySnapshot(): QSnapshot {
     reviewNote: '',
     answerText: '',
     chosenText: '',
-    fav: false,
+    known: false,
+    mastered: false,
     srsText: '',
-    aiText: '',
-    aiCached: false,
   };
 }
 
@@ -90,7 +88,12 @@ Page({
     ready: false,
     empty: false,
     emptyText: '',
-    modeLabel: '顺序练习',
+    /** 当前场次模式：normal / wrong / mastered，用来给顶部模式标签上色 */
+    modeKey: 'normal',
+    /** 顶部模式标题，如「错题强化」 */
+    modeTitle: '顺序刷题',
+    /** 模式标题右边的一句补充（回流强度、选项乱序等） */
+    modeHint: '',
     bankName: '',
     total: 0,
     stem: '',
@@ -106,7 +109,9 @@ Page({
     reviewNote: '',
     answerText: '',
     chosenText: '',
-    fav: false,
+    known: false,
+    /** 当前这道题是否算「已掌握」（答错时给「移出已掌握」按钮） */
+    mastered: false,
     srsText: '',
     selfTags: [] as ChipVM[],
     sessionDone: 0,
@@ -124,14 +129,19 @@ Page({
     roundRemaining: 0,
     /** 本轮：其中属于「到期待复习」的题数 */
     roundDue: 0,
+    /** 今天已经学过的新题数（本场开始前的 + 本场新学的） */
+    newToday: 0,
+    /** 用户设置的「今天最少学多少道新题」，0 表示不限制 */
+    newTarget: 0,
+    /** 本场还欠着回炉的题数 */
+    retryPending: 0,
     /* 回看上一题 */
     peeking: false,
     canPeek: false,
     peekTip: '',
-    /* AI */
+    /* AI。解析不落盘，只活在当前这道题上，切题即清 */
     aiEnabled: false,
     aiText: '',
-    aiCached: false,
     aiBusy: false,
     aiError: '',
   },
@@ -139,6 +149,10 @@ Page({
   /** 页面实例私有状态（不进 data，避免无谓的渲染开销） */
   view: null as MergedView | null,
   queue: null as PracticeQueue | null,
+  /** 当前场次模式：normal / wrong / mastered */
+  mode: '',
+  /** 当前场次的身份串，onShow 时比对，变了就重建队列 */
+  sessionKey: '',
   /** 取某题最新进度的统一入口（合并 id -> 真实题库进度），队列与概览数字共用 */
   progressOf: null as ((id: string) => QProgress | undefined) | null,
   /** 本次出题的显示形态（选项顺序 + 字母映射），每次出题都会重建 */
@@ -154,17 +168,63 @@ Page({
 
   onShow() {
     try {
+      // 别的页面点名要刷哪一种（顺序刷题 / 错题强化 / 已掌握巩固）
       const pending = wx.getStorageSync(MODE_KEY);
-      if (pending) {
-        wx.removeStorageSync(MODE_KEY);
-        this.startSession(String(pending));
-      } else if (!this.data.ready) {
-        this.startSession('normal');
+      if (pending) wx.removeStorageSync(MODE_KEY);
+
+      const mode = pending ? String(pending) : this.mode || 'normal';
+      // 身份串里含 mode，所以「模式变了」和「设置/题库变了」是同一条判断
+      const stale = this.sessionKeyFor(mode) !== this.sessionKey;
+      // 上一场已经结束（错题强化 / 巩固通道都会练完），回到页面就重开一轮
+      const finished = !!this.data.ready && !!this.data.empty && !!this.mode;
+
+      // 只有这三种情况才重开一场：第一次进来、设置/题库/模式变了、上一场练完了。
+      // 已经开着的同一场直接沿用 —— 否则从首页点「继续刷题」会把进度冲掉。
+      if (!this.data.ready || !this.mode || stale || finished) {
+        this.startSession(mode);
       }
       if (this.data.fatal) this.setData({ fatal: '' });
     } catch (e) {
       this.setData({ fatal: String((e && (e as Error).message) || e) });
     }
+  },
+
+  /**
+   * 一场练习的「身份」：模式 + 影响出题的全部设置 + 启用中的题库。
+   * 只要这个串没变，就不用重开一场（免得每次切回页面都把进度冲掉）；
+   * 变了说明用户改了东西，必须重建队列才生效。
+   */
+  sessionKeyFor(mode: string): string {
+    const s = getSettings();
+    let banks = '';
+    try {
+      banks = getMergedView()
+        .banks.map((b) => b.bank.id)
+        .join(',');
+    } catch (e) {
+      banks = '';
+    }
+    return [
+      mode,
+      s.intensity,
+      s.order,
+      s.repeatInterval,
+      typeof s.dailyNewTarget === 'number' ? s.dailyNewTarget : 0,
+      s.shuffleOptions !== false ? 1 : 0,
+      banks,
+    ].join('|');
+  },
+
+  /** 「本场结束」页上的重开按钮 */
+  restart() {
+    this.startSession(this.mode || 'normal');
+  },
+
+  /** 一场练完时的提示语，按模式区分 */
+  emptyTextFor(): string {
+    if (this.mode === 'wrong') return '错题已全部清空 🎉\n这一轮没有需要强化的题了';
+    if (this.mode === 'mastered') return '已掌握的题都过了一遍 🎉\n答错时点「移出已掌握」的题已经回到规划里';
+    return '这一轮没有需要练的题了';
   },
 
   startSession(mode: string) {
@@ -181,17 +241,30 @@ Page({
     }
     const settings = getSettings();
 
+    // 记下这一场的身份与模式，onShow 时用来判断「设置变没变、是不是该重开」
+    this.mode = mode;
+    this.sessionKey = this.sessionKeyFor(mode);
+
     // 取最新进度的统一入口：队列和页面上的概览数字都走它，避免两处口径不一致
     const progressOf = (id: string): QProgress | undefined => {
       const { bankId, qid } = splitKey(id);
       return bankId ? getProgress(bankId)[qid] : undefined;
     };
 
+    // 今天已经学掉的新题数：决定要不要把「已掌握」的题放回来出
+    const newToday = overviewCounts(view.questions, progressOf, Date.now()).newToday;
+
     const queue = new PracticeQueue(
       view.questions,
       progressOf,
-      { intensity: settings.intensity, order: settings.order, repeatInterval: settings.repeatInterval },
-      { onlyWrong: mode === 'wrong' },
+      {
+        intensity: settings.intensity,
+        order: settings.order,
+        repeatInterval: settings.repeatInterval,
+        dailyNewTarget: typeof settings.dailyNewTarget === 'number' ? settings.dailyNewTarget : 0,
+        newToday,
+      },
+      { onlyWrong: mode === 'wrong', onlyMastered: mode === 'mastered' },
     );
 
     this.view = view;
@@ -200,18 +273,28 @@ Page({
     // 换模式/换题库就重新开始，上一题回看也随之清空
     this.last = null;
 
-    let modeLabel = '顺序练习';
-    if (mode === 'wrong') modeLabel = '错题强化';
-    else if (settings.order === 'shuffle') modeLabel = '随机练习';
-    modeLabel += ` · ${INTENSITY_LABEL[settings.intensity] || '标准回流'}`;
-    if (settings.shuffleOptions !== false) modeLabel += ' · 选项乱序';
+    // 顶部模式标识：一眼能看出现在刷的是哪一批题
+    let modeTitle = '顺序刷题';
+    if (mode === 'wrong') modeTitle = '错题强化';
+    else if (mode === 'mastered') modeTitle = '已掌握巩固';
+    else if (settings.order === 'shuffle') modeTitle = '随机刷题';
+
+    let modeHint = INTENSITY_LABEL[settings.intensity] || '标准回流';
+    if (settings.shuffleOptions !== false) modeHint += ' · 选项乱序';
+    if (mode === 'wrong') modeHint += ' · 只出做错过的题';
+    else if (mode === 'mastered') modeHint += ' · 只出已掌握的题';
+
+    // 模式也写到导航栏标题上，滑到题卡下方时抬头就能看见
+    wx.setNavigationBarTitle({ title: modeTitle });
 
     this.setData({
       ready: true,
       empty: false,
       bankName: view.banks.map((b) => b.bank.name).join(' + '),
       total: view.questions.length,
-      modeLabel,
+      modeKey: mode || 'normal',
+      modeTitle,
+      modeHint,
       sessionDone: 0,
       sessionRight: 0,
       sessionAccuracy: 0,
@@ -237,10 +320,12 @@ Page({
     if (!q) {
       this.setData({
         empty: true,
-        emptyText: '错题已全部清空 🎉\n这一轮没有需要强化的题了',
+        emptyText: this.emptyTextFor(),
         optionList: [],
         submitted: false,
         stem: '',
+        aiText: '',
+        aiError: '',
       });
       return;
     }
@@ -255,7 +340,6 @@ Page({
     const d = buildDisplay(q, getSettings().shuffleOptions !== false);
     this.display = d;
 
-    const cached = getAiAnalysis(q.id);
     this.current = {
       label: `第 ${q.no} 题 · ${typeLabel(q.type)}`,
       stem: q.stem,
@@ -272,10 +356,9 @@ Page({
       reviewNote: remapLetters(q.reviewNote || '', d.letterMap),
       answerText: displayAnswerText(d),
       chosenText: '',
-      fav: !!(p && p.fav),
+      known: !!(p && p.known),
+      mastered: isMastered(p),
       srsText: p && p.seen ? `${stageText(p)} · ${dueText(p, Date.now())}` : '新题',
-      aiText: cached ? remapLetters(cached.text, d.letterMap) : '',
-      aiCached: !!cached,
     };
 
     this.showSnapshot(this.current, false);
@@ -300,10 +383,13 @@ Page({
       reviewNote: s.reviewNote,
       answerText: s.answerText,
       chosenText: s.chosenText,
-      fav: s.fav,
+      known: s.known,
+      mastered: s.mastered,
       srsText: s.srsText,
-      aiText: s.aiText,
-      aiCached: s.aiCached,
+      // 每换一道题就把上一题的 AI 解析清掉：解析不保存，也不跟着题目走。
+      // aiBusy 也一并复位 —— 上一题的请求即使还在飞，它的结果也已经作废了。
+      aiText: '',
+      aiBusy: false,
       aiError: '',
       empty: false,
       selfTags: [
@@ -346,7 +432,17 @@ Page({
     const of = this.progressOf;
     const queue = this.queue;
     if (!view || !of || !view.questions.length) {
-      return { masteryRate: 0, answeredTotal: 0, freshCount: 0, dueCount: 0, roundRemaining: 0, roundDue: 0 };
+      return {
+        masteryRate: 0,
+        answeredTotal: 0,
+        freshCount: 0,
+        dueCount: 0,
+        roundRemaining: 0,
+        roundDue: 0,
+        newToday: 0,
+        newTarget: 0,
+        retryPending: 0,
+      };
     }
     const c = overviewCounts(view.questions, of, Date.now());
     const roundDue = queue ? queue.dueCount : 0;
@@ -358,6 +454,10 @@ Page({
       dueCount: c.dueCount,
       roundRemaining,
       roundDue,
+      // 「今天学了几道新题 / 目标几道」——这一行是用户能看见「为什么旧题不再刷屏」的地方
+      newToday: queue ? queue.newTodayCount : c.newToday,
+      newTarget: typeof getSettings().dailyNewTarget === 'number' ? getSettings().dailyNewTarget : 0,
+      retryPending: queue ? queue.retryPending : 0,
     };
   },
 
@@ -476,13 +576,76 @@ Page({
     wx.showToast({ title: '已记录错因', icon: 'none' });
   },
 
-  toggleFav() {
+  /**
+   * 把这道题加进「熟知」——之后练题队列不再出它。
+   *
+   * 只有答对过的题才能标（用户要求「做对一道题才可以加进熟知」）；
+   * 已经标过的再点一次就是移出，免得还要专门跑一趟熟知列表。
+   */
+  markKnown() {
     if (this.data.peeking) return;
     const { bankId, qid } = splitKey(this.currentId);
     if (!bankId) return;
-    const on = toggleFav(bankId, qid);
-    this.current.fav = on;
-    this.setData({ fav: on });
+
+    if (!this.current.known) {
+      if (!this.current.submitted) {
+        wx.showToast({ title: '先把这道题做完', icon: 'none' });
+        return;
+      }
+      if (!this.current.correct) {
+        wx.showToast({ title: '答对之后才能加入熟知', icon: 'none' });
+        return;
+      }
+    }
+
+    const on = setKnown(bankId, qid, !this.current.known);
+    this.current.known = on;
+    // 队列里也要立刻摘掉：不然本题这一场还会因为已排定的再现再冒出来一次
+    if (on && this.queue) this.queue.forget(this.currentId);
+
+    this.setData({ known: on, ...this.hudNumbers() });
+    wx.showToast({
+      title: on ? '已加入熟知，不会再出' : '已移出熟知，会重新出现',
+      icon: 'none',
+    });
+  },
+
+  /**
+   * 「移出已掌握」：答错时**由用户自己决定**要不要把这题退回练题库。
+   *
+   * 答错本身只是给个提示，绝不自动降级；而且这是会丢掉已有进度的操作，
+   * 所以先弹确认，避免误触。
+   */
+  unmasterCurrent() {
+    if (this.data.peeking) return;
+    const { bankId, qid } = splitKey(this.currentId);
+    if (!bankId) return;
+    if (!this.current.mastered) {
+      wx.showToast({ title: '这题已经不算已掌握了', icon: 'none' });
+      return;
+    }
+
+    wx.showModal({
+      title: '移出已掌握？',
+      content: '这题会退出已掌握，立刻回到练题规划里重新排，熟知标记也一起取消。\n只是答错的话，不移出也可以继续练。',
+      confirmText: '移出',
+      cancelText: '不移出',
+      success: (res) => {
+        if (!res.confirm) return;
+        if (!demoteMastered(bankId, qid)) {
+          wx.showToast({ title: '这道题还没有进度', icon: 'none' });
+          return;
+        }
+
+        this.current.mastered = false;
+        this.current.known = false;
+        // 队列缓存了「已掌握」判断，直接摘掉，避免本题这一场又被当成已掌握
+        if (this.queue) this.queue.forget(this.currentId);
+
+        this.setData({ mastered: false, known: false, ...this.hudNumbers() });
+        wx.showToast({ title: '已移出，这道题回到规划里了', icon: 'none' });
+      },
+    });
   },
 
   /* ------------------------------------------------------------ AI */
@@ -505,22 +668,17 @@ Page({
       return;
     }
 
-    // 已经有缓存就直接用，不重复打模型
-    const cached = getAiAnalysis(q.id);
-    if (cached) {
-      const text = remapLetters(cached.text, d.letterMap);
-      this.current.aiText = text;
-      this.current.aiCached = true;
-      this.setData({ aiText: text, aiCached: true, aiError: '' });
-      return;
-    }
-
+    // 不查缓存也不写缓存：解析只在内存里活着，切题就没了，
+    // 所以每次点「AI 解析」都是真的打一次模型
     const wrong = this.data.submitted && !this.data.correct;
     const prompt = buildAnalysisPrompt(q, this.lastChosenOrigin, wrong);
+    // 记下是给哪道题问的：模型还没回来就换题的话，这次结果直接丢掉
+    const askedId = this.currentId;
     this.setData({ aiBusy: true, aiError: '' });
 
     askAi(prompt)
       .then((res) => {
+        if (this.currentId !== askedId) return;
         if (!res.ok) {
           this.setData({ aiBusy: false, aiError: res.error });
           return;
@@ -530,19 +688,16 @@ Page({
           this.setData({ aiBusy: false, aiError: '模型返回了空内容，可以再试一次' });
           return;
         }
-        setAiAnalysis(q.id, cleaned, cfg.model);
         const text = remapLetters(cleaned, d.letterMap);
-        this.current.aiText = text;
-        this.current.aiCached = false;
         this.setData({
           aiBusy: false,
           aiText: text,
-          aiCached: false,
-          aiError: res.truncated ? '' : '',
+          aiError: '',
           srsText: this.current.srsText,
         });
       })
       .catch((e) => {
+        if (this.currentId !== askedId) return;
         this.setData({ aiBusy: false, aiError: String((e && (e as Error).message) || e) });
       });
   },

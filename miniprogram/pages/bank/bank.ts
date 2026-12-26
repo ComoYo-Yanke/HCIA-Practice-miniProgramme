@@ -1,5 +1,6 @@
 import { ImportIssue } from '../../core/import';
 import { AiSettings, DEFAULT_AI } from '../../core/schema';
+import { overviewCounts } from '../../core/stats';
 import { listModels, normalizeBaseUrl } from '../../services/ai';
 import {
   deleteImportedBank,
@@ -8,6 +9,7 @@ import {
   getSettings,
   importBankFromPath,
   listBanks,
+  listKnown,
   resetProgress,
   restoreBackup,
   saveSettings,
@@ -51,9 +53,12 @@ Page({
     order: 'sequence',
     autoNext: false,
     shuffleOptions: true,
+    dailyNewTarget: 20,
     hasActive: false,
     activeName: '',
     activeCount: 0,
+    knownCount: 0,
+    masteredCount: 0,
     /* AI 助手 */
     aiEnabled: false,
     aiBaseUrl: '',
@@ -90,9 +95,12 @@ Page({
       order: settings.order,
       autoNext: settings.autoNext,
       shuffleOptions: settings.shuffleOptions !== false,
+      dailyNewTarget: typeof settings.dailyNewTarget === 'number' ? settings.dailyNewTarget : 0,
       hasActive: view.questions.length > 0,
       activeName: view.banks.map((b) => b.bank.name).join(' + '),
       activeCount: view.questions.length,
+      knownCount: listKnown().length,
+      masteredCount: overviewCounts(view.questions, (id) => view.progress[id], Date.now()).mastered,
       aiEnabled: settings.ai.enabled,
       aiBaseUrl: settings.ai.baseUrl,
       aiModel: settings.ai.model,
@@ -170,6 +178,16 @@ Page({
 
   goMoreBanks() {
     wx.navigateTo({ url: '/pages/more/more' });
+  },
+
+  goKnown() {
+    wx.navigateTo({ url: '/pages/known/known' });
+  },
+
+  /** 去刷题页并切到「已掌握巩固」通道 */
+  goMastered() {
+    wx.setStorageSync('hcia:pending-mode', 'mastered');
+    wx.switchTab({ url: '/pages/practice/practice' });
   },
 
   /* ------------------------------------------------------------ 题库 */
@@ -264,6 +282,24 @@ Page({
     this.setData({ shuffleOptions: value });
   },
 
+  /** 每日新题目标：0 ~ 200，步进 5；超过 200 就当作「不限制」 */
+  patchDailyNewTarget(delta: number) {
+    const cur = typeof getSettings().dailyNewTarget === 'number' ? getSettings().dailyNewTarget : 0;
+    let next = Math.round((cur + delta) / 5) * 5;
+    if (next < 0) next = 0;
+    if (next > 200) next = 200;
+    saveSettings({ dailyNewTarget: next });
+    this.setData({ dailyNewTarget: next });
+  },
+
+  decDailyNewTarget() {
+    this.patchDailyNewTarget(-5);
+  },
+
+  incDailyNewTarget() {
+    this.patchDailyNewTarget(5);
+  },
+
   /* ----------------------------------------------------- 备份 / 重置 */
 
   doExport() {
@@ -295,7 +331,7 @@ Page({
     if (!view.banks.length) return;
     wx.showModal({
       title: '清空做题记录',
-      content: `将清空「${view.banks.map((b) => b.bank.name).join(' + ')}」的正确率、错题本与收藏。题库本身不受影响。`,
+      content: `将清空「${view.banks.map((b) => b.bank.name).join(' + ')}」的正确率、错题本与熟知标记。题库本身不受影响。`,
       confirmColor: '#e5484d',
       success: (res) => {
         if (!res.confirm) return;

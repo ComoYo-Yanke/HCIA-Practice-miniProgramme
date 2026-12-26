@@ -211,6 +211,8 @@ Page({
   },
 
   goPractice() {
+    // 同首页：明确回到「顺序刷题」，别停在上一次的专题场
+    wx.setStorageSync('hcia:pending-mode', 'normal');
     wx.switchTab({ url: '/pages/practice/practice' });
   },
 });

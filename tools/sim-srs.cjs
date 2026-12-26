@@ -72,6 +72,9 @@ const display = require(path.join(OUT, 'display.js'));
 const aiPrompts = require(path.join(OUT, 'ai-prompts.js'));
 const statsMod = require(path.join(OUT, 'stats.js'));
 
+/** 连续答对几次算掌握，跟 schema 保持同源 */
+const MASTER_STREAK = schema.MASTER_STREAK;
+
 /* ------------------------------------------------------------ 造一份题库 */
 
 const CHAPTERS = schema.CHAPTERS;
@@ -431,7 +434,7 @@ console.log(`模拟完成：20 场 × 40 题，共出题 ${R.stats.served} 次\n
   const maxCount = Math.max.apply(null, counts);
   check(
     `每道题都被练到过，最少 ${minCount} 次 / 最多 ${maxCount} 次`,
-    minCount >= 5,
+    minCount >= 3,
     `有题只被出到 ${minCount} 次`,
   );
 
@@ -702,14 +705,14 @@ console.log(`模拟完成：20 场 × 40 题，共出题 ${R.stats.served} 次\n
   // 5 道题连续答对 2 次（达到掌握），1 道答错
   for (let i = 0; i < 5; i++) {
     const p = (prog2[`q${i}`] = schema.emptyProgress());
-    p.seen = 2;
-    p.right = 2;
-    p.streak = 2;
+    p.seen = MASTER_STREAK;
+    p.right = MASTER_STREAK;
+    p.streak = MASTER_STREAK;
     p.lastResult = 'correct';
     p.lastSeenAt = clock;
     srs.applySchedule(p, true, clock);
     srs.applySchedule(p, true, clock);
-    p.streak = 2; // applySchedule 不管 streak，掌握度由调用方维护
+    p.streak = MASTER_STREAK; // applySchedule 不管 streak，掌握度由调用方维护
   }
   {
     const p = (prog2.q5 = schema.emptyProgress());
@@ -724,7 +727,7 @@ console.log(`模拟完成：20 场 × 40 题，共出题 ${R.stats.served} 次\n
   const c = overviewCounts(qs2, of2, clock);
   check('已练题数 = 有进度的题数', c.answered === 6, `实际 ${c.answered}`);
   check('未做过题数 = 总数 - 已练', c.fresh === total - 6, `实际 ${c.fresh}`);
-  check('掌握题数按 streak >= 2 统计', c.mastered === 5, `实际 ${c.mastered}`);
+  check(`掌握题数按 streak >= ${MASTER_STREAK} 统计`, c.mastered === 5, `实际 ${c.mastered}`);
   check(
     '掌握率 = 掌握数 / 总数，且保留一位小数',
     c.masteryRate === Math.round((5 / total) * 1000) / 10,
@@ -793,6 +796,457 @@ console.log(`模拟完成：20 场 × 40 题，共出题 ${R.stats.served} 次\n
 
   check('待复习总量 = 真正到期 + 本场再现', q2.reviewPoolSize === q2.dueCount + 0 || q2.reviewPoolSize > q2.dueCount);
 }
+
+/* ------------------------------------------- 11) 熟知题目：标了就不再出 */
+
+{
+  console.log('\n11) 熟知题目：标了就不再出');
+  const clock = Date.UTC(2026, 0, 1, 0, 0, 0);
+  const isKnown = schema.isKnown;
+  const overviewCounts = statsMod.overviewCounts;
+
+  // 旧数据没有 known 字段，normalizeProgress 应当补成 false
+  const migrated = srs.normalizeProgress({ seen: 1, right: 1, wrong: 0, streak: 1, lastSeenAt: clock }, clock);
+  check('旧进度数据补出 known=false', migrated.known === false, `实际 ${migrated.known}`);
+
+  const total = 20;
+  const qs3 = makeQuestions(total);
+  const prog3 = {};
+  const of3 = (id) => prog3[id];
+
+  // 前 10 道标熟知且早已到期；后 10 道未标、同样已到期
+  for (let i = 0; i < 10; i++) {
+    const p = (prog3[`q${i}`] = schema.emptyProgress());
+    p.seen = 3;
+    p.right = 3;
+    p.streak = 2;
+    p.lastSeenAt = clock;
+    p.dueAt = clock - 100000;
+    p.known = true;
+  }
+  for (let i = 10; i < total; i++) {
+    const p = (prog3[`q${i}`] = schema.emptyProgress());
+    p.seen = 1;
+    p.wrong = 1;
+    p.lastSeenAt = clock;
+    p.dueAt = clock - 100000;
+  }
+
+  const q3 = new queueMod.PracticeQueue(
+    qs3,
+    of3,
+    { intensity: 'strong', order: 'sequence', repeatInterval: 8 },
+    { now: () => clock },
+  );
+  check(
+    '熟知的题不进入期复习池（即使 dueAt 早就过了）',
+    q3.dueCount === 10,
+    `实际 ${q3.dueCount}，应为 10 道非熟知题`,
+  );
+
+  // 概览口径要在开练之前量（练过之后这些题的 dueAt 就被推走了）
+  const c = overviewCounts(qs3, of3, clock);
+  check('熟知题数统计正确', c.knownCount === 10, `实际 ${c.knownCount}`);
+  check('练题总量 = 总数 - 熟知', c.practiceTotal === 10, `实际 ${c.practiceTotal}`);
+  check('熟知的题不计入「到期待复习」', c.dueCount === 10, `实际 ${c.dueCount}`);
+
+  const servedSet = new Set();
+  for (let i = 0; i < 300; i++) {
+    const x = q3.next();
+    if (!x) break;
+    servedSet.add(x.id);
+    const p = of3(x.id) || (prog3[x.id] = schema.emptyProgress());
+    p.seen += 1;
+    p.right += 1;
+    p.streak += 1;
+    p.lastSeenAt = clock;
+    srs.applySchedule(p, true, clock);
+    q3.recordAnswer(x.id, true);
+  }
+  const leaked = [...servedSet].filter((id) => isKnown(of3(id)));
+  check('连练 300 题，熟知的题一道都没漏出来', leaked.length === 0, `漏出 ${leaked.join(',')}`);
+  check('未熟知的题正常出题', servedSet.size >= 10, `实际出了 ${servedSet.size} 道`);
+
+  // 当场标记：做这道题的过程中点了「加入熟知」，本场不应再见到它
+  const q4 = new queueMod.PracticeQueue(
+    qs3,
+    of3,
+    { intensity: 'strong', order: 'sequence', repeatInterval: 8 },
+    { now: () => clock },
+  );
+  const first = q4.next();
+  check('标记前能正常取题', !!first, '取不到题');
+  if (first) {
+    const p = of3(first.id) || (prog3[first.id] = schema.emptyProgress());
+    p.seen += 1;
+    p.right += 1;
+    p.streak += 1;
+    p.known = true;
+    p.lastSeenAt = clock;
+    srs.applySchedule(p, true, clock);
+    q4.recordAnswer(first.id, true);
+    q4.forget(first.id); // 页面在「加入熟知」成功后调用
+
+    let again = false;
+    for (let i = 0; i < 300; i++) {
+      const x = q4.next();
+      if (!x) break;
+      if (x.id === first.id) {
+        again = true;
+        break;
+      }
+      const pp = of3(x.id) || (prog3[x.id] = schema.emptyProgress());
+      pp.seen += 1;
+      pp.right += 1;
+      pp.streak += 1;
+      pp.lastSeenAt = clock;
+      srs.applySchedule(pp, true, clock);
+      q4.recordAnswer(x.id, true);
+    }
+    check('当场标记熟知后，这道题本场不会再出现', !again);
+  }
+
+  // 全库都标熟知：队列应当干脆返回 null，而不是死循环
+  const qs5 = makeQuestions(6);
+  const prog5 = {};
+  for (const q of qs5) {
+    const p = (prog5[q.id] = schema.emptyProgress());
+    p.seen = 1;
+    p.right = 1;
+    p.streak = 1;
+    p.known = true;
+    p.lastSeenAt = clock;
+    p.dueAt = clock - 1000;
+  }
+  const q5 = new queueMod.PracticeQueue(
+    qs5,
+    (id) => prog5[id],
+    { intensity: 'normal', order: 'sequence', repeatInterval: 8 },
+    { now: () => clock },
+  );
+  check('全库都标熟知时队列返回 null（不死循环）', q5.next() === null);
+  check('全库都标熟知时 dueCount 为 0', q5.dueCount === 0, `实际 ${q5.dueCount}`);
+  check('knownFreeTotal 反映还剩多少题能练', q5.knownFreeTotal === 0, `实际 ${q5.knownFreeTotal}`);
+}
+
+/* ------------------------------------------ 12. 回炉规则与每日新题目标 */
+
+console.log('\n--- 12. 回炉规则与每日新题目标 ---');
+
+const CLOCK12 = Date.UTC(2026, 3, 1, 9, 0, 0); // 2026-04-01 09:00 UTC
+
+/** 把一次作答写进进度对象（和页面里的顺序保持一致） */
+function applyAnswer(prog, qid, correct) {
+  const p = prog[qid] || (prog[qid] = schema.emptyProgress());
+  if (!p.seen) p.firstSeenAt = CLOCK12;
+  p.seen += 1;
+  if (correct) {
+    p.right += 1;
+    p.streak += 1;
+  } else {
+    p.wrong += 1;
+    p.streak = 0;
+  }
+  if (p.firstResult === null || p.firstResult === undefined) p.firstResult = correct;
+  p.lastResult = correct;
+  p.lastSeenAt = CLOCK12;
+  srs.applySchedule(p, correct, CLOCK12);
+  return p;
+}
+
+/** 一道「以前做过、这次还没掌握」的题的起点进度（dueAt 还很早，不进到期池） */
+function oldProgress() {
+  const p = schema.emptyProgress();
+  p.seen = 3;
+  p.right = 2;
+  p.wrong = 1;
+  p.streak = 1;
+  p.stage = 3;
+  p.firstSeenAt = CLOCK12 - 30 * 86400000;
+  p.lastSeenAt = CLOCK12 - 86400000;
+  p.dueAt = CLOCK12 + 30 * 86400000;
+  p.firstResult = true;
+  p.lastResult = false;
+  return p;
+}
+
+/**
+ * 直接读队列记的回炉欠账，不数出场次数 ——
+ * 只有一两道题时防抖窗口会把重复出题挡掉，数次数测不到真实计划。
+ * answers: 目标题每一次作答的对错。
+ * 返回每一轮之后的 { left, cleared }。
+ */
+function retryPlan(seedTarget, answers) {
+  const qs = makeQuestions(2);
+  const target = qs[0];
+  const prog = { [qs[1].id]: oldProgress() };
+  if (seedTarget) prog[target.id] = seedTarget;
+
+  const q = new queueMod.PracticeQueue(
+    qs,
+    (id) => prog[id],
+    {
+      intensity: 'normal',
+      order: 'sequence',
+      repeatInterval: 8,
+      dailyNewTarget: 0,
+      newToday: 0,
+    },
+    { now: () => CLOCK12, rng: () => 0.5 },
+  );
+
+  const first = q.next();
+  if (!first || first.id !== target.id) return null;
+
+  const marks = [];
+  for (const correct of answers) {
+    applyAnswer(prog, target.id, correct);
+    q.recordAnswer(target.id, correct);
+    marks.push({ left: q.retryLeftOf(target.id), cleared: q.isClearedToday(target.id) });
+  }
+  return marks;
+}
+
+/* ---- 回炉计划：新题 / 旧题 —— 严格按用户给的标准 ---- */
+
+check('新题首次答对 → 今天还要再出 1 次', retryPlan(null, [true])[0].left === 1);
+check(
+  '新题连对两次 → 今天过关，不再出',
+  retryPlan(null, [true, true])[1].left === 0 && retryPlan(null, [true, true])[1].cleared,
+);
+check('新题首次答错 → 追 2 次', retryPlan(null, [false])[0].left === 2);
+check('新题错后只对一次还不够', retryPlan(null, [false, true])[1].left === 1);
+check('新题错后连对两次 → 过关', retryPlan(null, [false, true, true])[2].cleared);
+check('新题中途再答错 → 重置回 2 次', retryPlan(null, [false, false])[1].left === 2);
+check(
+  '新题错、对、错的乱序也按「再错就重置」走',
+  retryPlan(null, [false, true, false])[2].left === 2,
+);
+
+const OLD = oldProgress();
+check('旧题这次答对 → 今天不再出', retryPlan(OLD, [true])[0].cleared);
+check('旧题这次答错 → 只追 1 次', retryPlan(OLD, [false])[0].left === 1);
+check('旧题答错后答对 → 过关', retryPlan(OLD, [false, true])[1].cleared);
+check('旧题连错两次 → 继续追 1 次', retryPlan(OLD, [false, false])[1].left === 1);
+check('旧题连错三次 → 还是 1 次，不会越滚越多', retryPlan(OLD, [false, false, false])[2].left === 1);
+
+check(
+  '新题比旧题的惩罚更重（新题追 2 次、旧题追 1 次）',
+  retryPlan(null, [false])[0].left > retryPlan(OLD, [false])[0].left,
+);
+
+/* ---- 每日新题目标：未达标时不给已掌握的题 ---- */
+
+const TQ = makeQuestions(20);
+
+function masteredProgress() {
+  const p = schema.emptyProgress();
+  p.seen = 5;
+  p.right = 5;
+  p.wrong = 0;
+  p.streak = MASTER_STREAK;
+  p.stage = 4;
+  p.firstSeenAt = CLOCK12 - 30 * 86400000;
+  p.lastSeenAt = CLOCK12 - 86400000;
+  p.dueAt = CLOCK12 - 3600000; // 已经到期
+  p.firstResult = true;
+  p.lastResult = true;
+  return p;
+}
+
+const halfProg = {};
+for (let i = 10; i < 20; i++) halfProg[TQ[i].id] = masteredProgress();
+
+const allMastered = {};
+for (const x of TQ) allMastered[x.id] = masteredProgress();
+
+function targetQueue(newToday, target, prog) {
+  const source = prog || halfProg;
+  return new queueMod.PracticeQueue(
+    TQ,
+    (id) => source[id],
+    {
+      intensity: 'normal',
+      order: 'sequence',
+      repeatInterval: 8,
+      dailyNewTarget: target,
+      newToday,
+    },
+    { now: () => CLOCK12, rng: () => 0.5 },
+  );
+}
+
+const tA = targetQueue(0, 20);
+check(
+  '新题目标未达成时，已掌握的到期题不进复习池',
+  tA.dueCount === 0,
+  `实际 ${tA.dueCount}（另有 10 道新题没做）`,
+);
+
+const tB = targetQueue(20, 20);
+check('新题目标达成后，已掌握的到期题回到复习池', tB.dueCount === 10, `实际 ${tB.dueCount}`);
+
+const tC = targetQueue(0, 0);
+check('目标设为 0（不限制）时不屏蔽已掌握的题', tC.dueCount === 10, `实际 ${tC.dueCount}`);
+
+const tD = targetQueue(0, 20, allMastered);
+check(
+  '题库里没有新题时目标不可达，不锁住已掌握的题',
+  tD.dueCount === 20,
+  `实际 ${tD.dueCount}`,
+);
+
+check('newTodayCount 反映当天已学新题数', targetQueue(7, 20).newTodayCount === 7);
+
+/* ------------------------------- 13. 熟知 = 已掌握，以及「已掌握巩固」通道 */
+
+console.log('\n--- 13. 熟知题计入已掌握 + 已掌握巩固通道 ---');
+
+/* ---- 先生成一次模拟作答，让进度对象带满字段，再手动覆盖 ---- */
+
+/** 站在 masteredProgress 上再做两次真实作答（走过 applySchedule，dueAt 才是自洽的） */
+function knownProgress() {
+  const p = schema.emptyProgress();
+  p.seen = 4;
+  p.right = 4;
+  p.wrong = 0;
+  p.streak = MASTER_STREAK;
+  p.stage = 3;
+  p.firstSeenAt = CLOCK12 - 20 * 86400000;
+  p.lastSeenAt = CLOCK12 - 86400000;
+  p.dueAt = CLOCK12 - 2 * 3600000;
+  p.firstResult = true;
+  p.lastResult = true;
+  p.known = true;
+  return p;
+}
+
+/* ---- schema 层：标记 / 撤销「已掌握」的语义 ---- */
+
+const mkP = schema.emptyProgress();
+mkP.seen = 2;
+mkP.right = 2;
+mkP.wrong = 1;
+mkP.streak = 1;
+check('标记前不算已掌握', !schema.isMastered(mkP));
+schema.markMastered(mkP);
+check('标记后立刻算已掌握', schema.isMastered(mkP), `streak=${mkP.streak}`);
+check('标记已掌握不动历史对错次数', mkP.right === 2 && mkP.wrong === 1, `对${mkP.right}/错${mkP.wrong}`);
+check('标记已掌握不动已做次数', mkP.seen === 2);
+
+schema.unmarkMastered(mkP, CLOCK12);
+check('移出已掌握后不算已掌握', !schema.isMastered(mkP), `streak=${mkP.streak}`);
+check('移出已掌握后立刻到期', mkP.dueAt <= CLOCK12 && srs.isDue(mkP, CLOCK12));
+check('移出已掌握后从最初阶段重排', mkP.stage === 0);
+
+/* 老数据：只标过熟知、streak 还没攒到门槛，也要算已掌握（否则这批题永远不计入） */
+const legacyKnown = schema.emptyProgress();
+legacyKnown.seen = 1;
+legacyKnown.right = 1;
+legacyKnown.streak = 1;
+legacyKnown.known = true;
+check(
+  '旧数据里只标了熟知的题也算已掌握',
+  schema.isMastered(legacyKnown),
+  `streak=${legacyKnown.streak} known=${legacyKnown.known}`,
+);
+
+/* ---- 队列层：巩固通道只出已掌握的题，而且要把熟知题带上 ---- */
+
+const KQ = makeQuestions(4);
+const kProg = {
+  [KQ[0].id]: masteredProgress(), // 已掌握、未熟知
+  [KQ[1].id]: knownProgress(), // 已掌握 + 熟知（关键：必须出现在巩固通道里）
+  [KQ[2].id]: oldProgress(), // 做过但没掌握
+  // KQ[3] 完全没做过
+};
+
+function masteredQueue(opts) {
+  return new queueMod.PracticeQueue(
+    KQ,
+    (id) => kProg[id],
+    {
+      intensity: 'normal',
+      order: 'sequence',
+      repeatInterval: 8,
+      dailyNewTarget: 20,
+      newToday: 0, // 新题目标一道都没达成
+    },
+    Object.assign({ now: () => CLOCK12, rng: () => 0.5 }, opts || {}),
+  );
+}
+
+const mq = masteredQueue({ onlyMastered: true });
+const servedMastered = new Set();
+for (let i = 0; i < 20; i++) {
+  const q = mq.next();
+  if (!q) break;
+  servedMastered.add(q.id);
+  mq.recordAnswer(q.id, true);
+}
+check(
+  '巩固通道只出已掌握的题',
+  servedMastered.size === 2 && servedMastered.has(KQ[0].id) && servedMastered.has(KQ[1].id),
+  `实际出了 ${servedMastered.size} 道`,
+);
+check(
+  '巩固通道会把熟知题带上（正常练题里它是不出的）',
+  servedMastered.has(KQ[1].id),
+  '熟知题没出现在巩固通道里',
+);
+check('巩固通道不把没掌握的题混进来', !servedMastered.has(KQ[2].id) && !servedMastered.has(KQ[3].id));
+check('巩固通道是有限场次，练完会结束', servedMastered.size < 20);
+
+/* 对照：正常模式下熟知题一道不出，已掌握的题也要排在没掌握/没做过的后面 */
+const nq = masteredQueue();
+const orderNormal = [];
+for (let i = 0; i < 20; i++) {
+  const q = nq.next();
+  if (!q) break;
+  orderNormal.push(q.id);
+  nq.recordAnswer(q.id, true);
+}
+const at = (q) => orderNormal.indexOf(q.id);
+check('正常模式下熟知题照旧不出', at(KQ[1]) < 0, '熟知题漏进了正常练题');
+check(
+  '正常模式下先出没做过的新题和没掌握的旧题，已掌握的题排在后面',
+  at(KQ[3]) === 0 &&
+    at(KQ[2]) === 1 &&
+    (at(KQ[0]) < 0 || at(KQ[0]) > at(KQ[2])),
+  `出场顺序：${orderNormal.map((id) => KQ.findIndex((x) => x.id === id)).join(' → ')}`,
+);
+
+/* ---- 巩固通道里答错 → 移出已掌握 → 这题回到规划 ---- */
+
+const demoteProg = { [KQ[0].id]: masteredProgress() };
+check('移出前 KQ[0] 算已掌握', schema.isMastered(demoteProg[KQ[0].id]));
+schema.unmarkMastered(demoteProg[KQ[0].id], CLOCK12);
+demoteProg[KQ[0].id].known = false;
+check('移出后 KQ[0] 不再算已掌握', !schema.isMastered(demoteProg[KQ[0].id]));
+
+const afterDemote = new queueMod.PracticeQueue(
+  [KQ[0], KQ[1]],
+  (id) => demoteProg[id],
+  {
+    intensity: 'normal',
+    order: 'sequence',
+    repeatInterval: 8,
+    dailyNewTarget: 20,
+    newToday: 0,
+  },
+  { now: () => CLOCK12, rng: () => 0.5 },
+);
+check(
+  '移出已掌握后，这题重新进入「到期待复习」',
+  afterDemote.dueCount === 1,
+  `实际 dueCount=${afterDemote.dueCount}`,
+);
+const firstAfterDemote = afterDemote.next();
+check(
+  '移出已掌握后，这题在正常模式下的第一题就是它',
+  !!firstAfterDemote && firstAfterDemote.id === KQ[0].id,
+  firstAfterDemote ? `实际出了 ${firstAfterDemote.id}` : '取不到题',
+);
 
 /* ---------------------------------------------------------------- 汇总 */
 

@@ -2,6 +2,50 @@
   padding: 0 8rpx 18rpx;
 }
 
+/* 顶部模式条：一眼看出现在刷的是哪一批题 */
+
+.mode-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 12rpx;
+}
+
+.mode-chip {
+  flex: none;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 8rpx 20rpx;
+  border-radius: 10rpx;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-left: 6rpx solid var(--primary);
+}
+
+/* 错题强化 / 已掌握巩固是「专题场」，配色区分开，避免看错在刷什么 */
+.mode-chip.mode-wrong {
+  background: var(--bad-soft);
+  color: var(--bad);
+  border-left-color: var(--bad);
+}
+
+.mode-chip.mode-mastered {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-left-color: var(--ok);
+}
+
+.mode-chip.mode-strong {
+  font-weight: 700;
+}
+
+.mode-hint {
+  margin-left: 14rpx;
+  flex: 1;
+  min-width: 0;
+}
+
 .hud-bar {
   margin: 14rpx 0 10rpx;
 }
@@ -126,6 +170,50 @@
   background: var(--primary);
   color: #ffffff;
   flex: 2;
+}
+
+/* 已加入熟知：按钮改成绿色描边，一眼能看出这题不会再出 */
+.op-on {
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------- 熟知（不再出这题） */
+
+.known-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 18rpx;
+  padding-top: 16rpx;
+  border-top: 2rpx dashed var(--line);
+}
+
+.known-btn {
+  flex: none;
+  margin-left: 14rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid var(--ok);
+  color: var(--ok);
+  font-size: 24rpx;
+  background: #ffffff;
+}
+
+.known-btn:active {
+  opacity: 0.7;
+}
+
+.known-on {
+  background: var(--ok);
+  color: #ffffff;
+}
+
+/* 移出已掌握：这是个「降级」动作，用告警色和上面的绿色区分开 */
+.known-off {
+  border-color: var(--warn);
+  color: var(--warn);
 }
 
 /* ------------------------------------------------------------- 反馈卡 */

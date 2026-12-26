@@ -8,9 +8,13 @@ import {
   ProgressMap,
   QProgress,
   Question,
+  QuestionType,
   SelfTag,
   Settings,
   emptyProgress,
+  markMastered,
+  typeLabel,
+  unmarkMastered,
 } from '../core/schema';
 import { ImportResult, parseBank } from '../core/import';
 import { applySchedule, normalizeProgress } from '../core/srs';
@@ -21,9 +25,10 @@ const K_SETTINGS = 'hcia:settings:v1';
 const K_IMPORTED = 'hcia:imported:v1';
 const K_PROGRESS = (bankId: string) => `hcia:progress:${bankId}`;
 const K_ATTEMPTS = (bankId: string) => `hcia:attempts:${bankId}`;
-/* AI 结果缓存：键是「题库id#题目id」或策略快照指纹 */
-const K_AI_ANALYSIS = 'hcia:ai-analysis:v1';
+/* AI 策略建议的缓存：键是数据快照指纹 */
 const K_AI_STRATEGY = 'hcia:ai-strategy:v1';
+/* 旧版单题 AI 解析的缓存键。解析现在只在刷题页内存里活着，这个键只用于清理历史遗留数据 */
+const K_AI_ANALYSIS_LEGACY = 'hcia:ai-analysis:v1';
 
 const MAX_ATTEMPTS = 2000;
 
@@ -360,6 +365,8 @@ export function recordAnswer(
 ): QProgress {
   const map = getProgress(bankId);
   const p = map[qid] ? map[qid] : emptyProgress();
+  const now = Date.now();
+  if (!p.seen) p.firstSeenAt = now; // 第一次作答：记下「今天学了几道新题」的依据
   p.seen += 1;
   if (correct) {
     p.right += 1;
@@ -371,7 +378,6 @@ export function recordAnswer(
     p.lastResult = 'wrong';
   }
   if (!p.firstResult) p.firstResult = correct ? 'correct' : 'wrong';
-  const now = Date.now();
   p.lastSeenAt = now;
   // 推进艾宾浩斯阶段并算出下次该复习的时间
   applySchedule(p, correct, now);
@@ -394,13 +400,127 @@ export function tagLastAttempt(bankId: string, selfTag: SelfTag) {
   wx.setStorageSync(K_ATTEMPTS(bankId), attempts);
 }
 
-export function toggleFav(bankId: string, qid: string): boolean {
+/* ------------------------------------------------------------ 熟知题目 */
+
+/**
+ * 标记 / 取消标记「熟知」。
+ * 熟知 = 用户确认这题已经记住了，练题队列从此不再出它（只能在熟知列表里移出）。
+ * 标熟知的题同时算「已掌握」——用户都明确说记住了，不该再统计成没掌握。
+ * 反过来取消熟知不撤销已掌握（那是独立的事实判断）。
+ */
+export function setKnown(bankId: string, qid: string, known: boolean): boolean {
   const map = getProgress(bankId);
   const p = map[qid] ? map[qid] : emptyProgress();
-  p.fav = !p.fav;
+  p.known = !!known;
+  if (p.known) markMastered(p);
   map[qid] = p;
   saveProgress(bankId, map);
-  return p.fav;
+  return p.known;
+}
+
+export function toggleKnown(bankId: string, qid: string): boolean {
+  const map = getProgress(bankId);
+  const p = map[qid] ? map[qid] : emptyProgress();
+  return setKnown(bankId, qid, !p.known);
+}
+
+/**
+ * 撤销「已掌握」：连对清零、立刻到期，题目重新回到规划里排队。
+ * 用户在巩固通道里答错时用这个把题退回练题库；顺带取消熟知，
+ * 否则它还挂在熟知列表里，退回规划也不会再出。
+ */
+export function demoteMastered(bankId: string, qid: string): boolean {
+  const map = getProgress(bankId);
+  const p = map[qid];
+  if (!p) return false;
+  unmarkMastered(p, Date.now());
+  p.known = false;
+  map[qid] = p;
+  saveProgress(bankId, map);
+  return true;
+}
+
+export interface KnownItem {
+  /** 合并 id：bankId#qid */
+  key: string;
+  bankId: string;
+  bankName: string;
+  qid: string;
+  no: number;
+  type: QuestionType;
+  typeLabelText: string;
+  chapter: string;
+  stem: string;
+  answerText: string;
+  seen: number;
+  right: number;
+  wrong: number;
+  knownAt: number;
+}
+
+/**
+ * 熟知列表。
+ * 默认按「最近标记的排前面」——刚标完的题最需要能立刻看到、确认或撤销。
+ */
+export function listKnown(): KnownItem[] {
+  const out: KnownItem[] = [];
+  for (const bank of getActiveBanks()) {
+    const bankId = bank.bank.id;
+    const bankName = bank.bank.name;
+    const prog = getProgress(bankId);
+    for (const q of bank.questions) {
+      const p = prog[q.id];
+      if (!p || !p.known) continue;
+      out.push({
+        key: `${bankId}${KEY_SEP}${q.id}`,
+        bankId,
+        bankName,
+        qid: q.id,
+        no: q.no,
+        type: q.type,
+        typeLabelText: typeLabel(q.type),
+        chapter: q.chapter || '',
+        stem: q.stem,
+        answerText: q.answer.map((k) => optionsText(q, k)).join(' / '),
+        seen: p.seen,
+        right: p.right,
+        wrong: p.wrong,
+        knownAt: p.lastSeenAt,
+      });
+    }
+  }
+  out.sort((a, b) => b.knownAt - a.knownAt || a.no - b.no);
+  return out;
+}
+
+/** 把熟知列表里的题重新放回练题库；不传 qid 表示全部放回。返回放回的数量 */
+export function unmarkKnown(items: { bankId: string; qid: string }[]): number {
+  let n = 0;
+  const byBank: Record<string, { bankId: string; qid: string }[]> = {};
+  for (const it of items) {
+    if (!byBank[it.bankId]) byBank[it.bankId] = [];
+    byBank[it.bankId].push(it);
+  }
+  for (const bankId of Object.keys(byBank)) {
+    const map = getProgress(bankId);
+    for (const it of byBank[bankId]) {
+      const p = map[it.qid];
+      if (!p || !p.known) continue;
+      p.known = false;
+      map[it.qid] = p;
+      n += 1;
+    }
+    saveProgress(bankId, map);
+  }
+  return n;
+}
+
+/** 取选项文本（用于在列表里显示答案内容而不是字母） */
+function optionsText(q: Question, key: string): string {
+  for (const o of q.options) {
+    if (o.key === key) return o.text;
+  }
+  return key;
 }
 
 /** 从错题本移除（清掉错题计数，保留作答历史） */
@@ -460,27 +580,22 @@ function writeAiEntry(storageKey: string, key: string, text: string, model: stri
   writeAiMap(storageKey, map);
 }
 
-/** 按题缓存的 AI 解析；key 用「题库id#题目id」 */
-export function getAiAnalysis(key: string): AiCacheEntry | null {
-  return readAiEntry(K_AI_ANALYSIS, key);
-}
-export function setAiAnalysis(key: string, text: string, model: string) {
-  writeAiEntry(K_AI_ANALYSIS, key, text, model);
-}
-export function countAiAnalysis(): number {
-  return Object.keys(readAiMap(K_AI_ANALYSIS)).length;
-}
-export function getAllAiAnalysis(): Record<string, AiCacheEntry> {
-  return readAiMap(K_AI_ANALYSIS);
-}
-export function getAllAiStrategy(): Record<string, AiCacheEntry> {
-  return readAiMap(K_AI_STRATEGY);
-}
-export function clearAiAnalysis() {
-  wx.removeStorageSync(K_AI_ANALYSIS);
+/**
+ * 单题 AI 解析以前按题缓存在本地，现在改成「不保存、切题即清」，
+ * 这里把老版本留下的缓存删干净，免得白占空间。
+ */
+export function dropLegacyAiAnalysis() {
+  try {
+    wx.removeStorageSync(K_AI_ANALYSIS_LEGACY);
+  } catch (e) {
+    /* 存储不可用就算了，只是清一份再也读不到的缓存 */
+  }
 }
 
 /** AI 策略建议按「数据快照指纹」缓存，数据没变就不重复调用模型 */
+export function getAllAiStrategy(): Record<string, AiCacheEntry> {
+  return readAiMap(K_AI_STRATEGY);
+}
 export function getAiStrategy(key: string): AiCacheEntry | null {
   return readAiEntry(K_AI_STRATEGY, key);
 }
@@ -502,7 +617,6 @@ export interface Backup {
   attempts: Record<string, Attempt[]>;
   importedBanks: Bank[];
   /** 已生成的 AI 解析，随备份带走可以省掉重新生成的等待 */
-  aiAnalysis?: Record<string, AiCacheEntry>;
   aiStrategy?: Record<string, AiCacheEntry>;
 }
 
@@ -530,7 +644,6 @@ export function exportBackup(): string {
     progress,
     attempts,
     importedBanks,
-    aiAnalysis: getAllAiAnalysis(),
     aiStrategy: getAllAiStrategy(),
   };
   return JSON.stringify(backup);
@@ -555,7 +668,7 @@ export function restoreBackup(text: string): { ok: boolean; message: string } {
   for (const bankId of Object.keys(data.attempts || {})) {
     wx.setStorageSync(K_ATTEMPTS(bankId), data.attempts[bankId]);
   }
-  if (data.aiAnalysis) wx.setStorageSync(K_AI_ANALYSIS, data.aiAnalysis);
+  // 旧备份里的 aiAnalysis 字段直接忽略：单题解析已不再保存
   if (data.aiStrategy) wx.setStorageSync(K_AI_STRATEGY, data.aiStrategy);
 
   if (Array.isArray(data.importedBanks)) {    try {

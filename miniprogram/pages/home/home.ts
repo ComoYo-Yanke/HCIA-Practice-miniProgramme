@@ -1,6 +1,6 @@
 import { buildAdvice, computeStats, overviewCounts } from '../../core/stats';
 import { percent } from '../../core/schema';
-import { getMergedView } from '../../services/db';
+import { getMergedView, getSettings } from '../../services/db';
 
 interface AdviceVM {
   title: string;
@@ -20,8 +20,11 @@ Page({
     todayDone: 0,
     todayAccuracy: 0,
     wrongCount: 0,
-    favCount: 0,
+    knownCount: 0,
+    masteredCount: 0,
     dueCount: 0,
+    newToday: 0,
+    newTarget: 0,
     advice: [] as AdviceVM[],
   },
 
@@ -69,13 +72,19 @@ Page({
       todayDone,
       todayAccuracy: percent(todayRight, todayDone),
       wrongCount: counts.wrongCount,
-      favCount: counts.favCount,
+      knownCount: counts.knownCount,
+      masteredCount: counts.mastered,
       dueCount: counts.dueCount,
+      newToday: counts.newToday,
+      newTarget: typeof getSettings().dailyNewTarget === 'number' ? getSettings().dailyNewTarget : 0,
       advice: buildAdvice(s).slice(0, 2) as AdviceVM[],
     });
   },
 
   goPractice() {
+    // 明确回到「顺序刷题」：上一步可能停在错题强化 / 已掌握巩固，
+    // 不显式指定的话切回来还是那个专题场，用户会以为按钮点错了
+    wx.setStorageSync('hcia:pending-mode', 'normal');
     wx.switchTab({ url: '/pages/practice/practice' });
   },
 
@@ -85,11 +94,22 @@ Page({
     wx.switchTab({ url: '/pages/practice/practice' });
   },
 
+  /** 已掌握巩固：把标成熟知/已掌握过的题重新过一遍，答错当场退回规划 */
+  startMastered() {
+    wx.setStorageSync('hcia:pending-mode', 'mastered');
+    wx.switchTab({ url: '/pages/practice/practice' });
+  },
+
   goStats() {
     wx.switchTab({ url: '/pages/stats/stats' });
   },
 
   goBank() {
     wx.switchTab({ url: '/pages/bank/bank' });
+  },
+
+  /** 熟知列表是二级页（不在 tabBar 里），入口在题库页，首页这块数字点一下也能进去 */
+  goKnown() {
+    wx.navigateTo({ url: '/pages/known/known' });
   },
 });

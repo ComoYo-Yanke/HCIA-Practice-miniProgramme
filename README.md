@@ -161,7 +161,7 @@ miniprogram/pages/     视图层 —— 只负责渲染与事件转发
 
 | 功能 | 位置 | 说明 |
 |---|---|---|
-| **AI 生成解析** | 刷题页 | 答完题后点「让本机 AI 讲一遍」，按题目缓存，同一题不重复请求 |
+| **AI 生成解析** | 刷题页 | 答完题后点「让本机 AI 讲一遍」，只讲当前这道题；解析不落盘，换题即清，每次点都是重新生成 |
 | **AI 策略建议** | 统计页 | 把正确率、最弱章节、错因自评、平均用时整理成事实清单喂给模型，给出接下来该怎么练 |
 | **AI 获取更多题库** | 题库页 → 更多题库 | 扩库指南与题库模板（**模板式实现，不经过模型**） |
 
@@ -220,7 +220,7 @@ HCIA-Practice-miniProgramme/
 │   │   ├── ai-prompts.ts             AI 提示词构造与输出清洗
 │   │   └── more-banks.ts             扩库指南与题库模板内容
 │   ├── services/                   数据与网络层：唯一调用 wx.* 的地方
-│   │   ├── db.ts                     题库注册表、进度、作答明细、AI 缓存、备份恢复
+│   │   ├── db.ts                     题库注册表、进度、作答明细、AI 策略缓存、备份恢复
 │   │   └── ai.ts                     Ollama 调用（/api/generate、/api/tags）
 │   ├── pages/                      home / practice / wrongbook / stats / bank / more
 │   └── data/banks/                 内置题库（install 时自动生成）与注册表
@@ -400,7 +400,7 @@ node tools/typecheck.cjs && node tools/check-wxml.cjs && node tools/verify-banks
 - 提示词工程与实测调优：对比 `/api/chat` 与 `/api/generate`、有无 system 消息、有无少样本示例的差异
 - 确定最终方案：单段扁平 prompt + `think: false` 关思考链 + `num_predict` 限制长度
 - 实现输出清洗：去思考段、去 Markdown、去客套、超长按标点截断
-- 接入三处功能：AI 生成解析（按题缓存）、AI 策略建议（数据指纹缓存）、扩库指南
+- 接入三处功能：AI 生成解析（**不缓存，只活在当前题上**）、AI 策略建议（数据指纹缓存）、扩库指南
 - 错误提示可操作化：域名白名单、超时、连不上局域网服务，分别给出照着做就能解决的指引
 
 **产出**：可用的 AI 三件套 + 提示词实验结论

@@ -58,7 +58,17 @@ export interface QProgress {
   firstResult: 'correct' | 'wrong' | null;
   lastResult: 'correct' | 'wrong' | null;
   lastSeenAt: number;
-  fav: boolean;
+  /**
+   * 第一次作答的时间戳（毫秒）；0 表示还没做过。
+   * 用来统计「今天学了多少道新题」，从而决定要不要放出已掌握的题。
+   */
+  firstSeenAt: number;
+  /**
+   * 熟知：用户手动标记「这题我记住了，别再出」。
+   * 与「已掌握」不是一回事——已掌握是系统按连续答对次数自动判定的，仍会按记忆曲线回来复习；
+   * 熟知是人为兜底的开关，一旦打开，练题队列就彻底不再出这道题，只能在「熟知列表」里移出。
+   */
+  known: boolean;
 }
 
 export type ProgressMap = Record<string, QProgress>;
@@ -97,6 +107,13 @@ export interface Settings {
   autoNext: boolean;
   /** 每次出题打乱选项顺序并重新编号（判断题不受影响） */
   shuffleOptions: boolean;
+  /**
+   * 今天最少学多少道新题。
+   * 没达到这个数之前，已经掌握的题一律不出，优先出新题和错题；
+   * 达到了才把已掌握的题放回来（排在最后，出得少），避免反复刷旧题把新题永远拖在后面。
+   * 设为 0 表示不限制（不额外屏蔽已掌握的题）。
+   */
+  dailyNewTarget: number;
   /** AI 辅助设置（局域网自建 Ollama） */
   ai: AiSettings;
 }
@@ -117,11 +134,12 @@ export const DEFAULT_SETTINGS: Settings = {
   repeatInterval: 8,
   autoNext: false,
   shuffleOptions: true,
+  dailyNewTarget: 20,
   ai: DEFAULT_AI,
 };
 
 /** 连续答对多少次算掌握 */
-export const MASTER_STREAK = 2;
+export const MASTER_STREAK = 3;
 
 /** 章节词表：统计页分组稳定性的前提，增删需同步更新题库生成脚本 */
 export const CHAPTERS: string[] = [
@@ -149,12 +167,44 @@ export function emptyProgress(): QProgress {
     firstResult: null,
     lastResult: null,
     lastSeenAt: 0,
-    fav: false,
+    firstSeenAt: 0,
+    known: false,
   };
 }
 
+/**
+ * 是否算「已掌握」。
+ *
+ * 两个来源：
+ * 1. 系统按连续答对自动判定（streak >= MASTER_STREAK）；
+ * 2. 用户主动标了「熟知」—— 用户都明确说记住了，不该再统计成没掌握。
+ *    这里一并认掉，老数据里「只标了熟知、streak 还没攒够」的题也能正确计数。
+ */
 export function isMastered(p?: QProgress): boolean {
-  return !!p && p.streak >= MASTER_STREAK;
+  return !!p && (p.streak >= MASTER_STREAK || p.known === true);
+}
+
+/** 是否已被用户标记为熟知（标记后练题队列不再出这道题） */
+export function isKnown(p?: QProgress): boolean {
+  return !!p && p.known === true;
+}
+
+/**
+ * 由用户「手动认定已掌握」（比如标熟知时）。
+ * 只是把连对次数顶到门槛，历史对错次数不动 —— 这些是真实作答记录。
+ */
+export function markMastered(p: QProgress): void {
+  if (p.streak < MASTER_STREAK) p.streak = MASTER_STREAK;
+}
+
+/**
+ * 撤销「已掌握」：连对清零并让它立刻到期，题目马上回到规划里重新排队。
+ * 用于用户答错时主动「移出已掌握」。
+ */
+export function unmarkMastered(p: QProgress, now: number): void {
+  p.streak = 0;
+  p.stage = 0;
+  p.dueAt = now;
 }
 
 export function typeLabel(t: QuestionType): string {

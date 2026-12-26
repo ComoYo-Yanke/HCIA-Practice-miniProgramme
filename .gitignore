@@ -1,0 +1,6 @@
+node_modules/
+miniprogram_npm/
+*.log
+
+# 含个人信息的开发报告（不提交）
+docs/题库系统小程序开发实施报告.docx

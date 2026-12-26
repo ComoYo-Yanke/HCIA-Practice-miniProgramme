@@ -7,12 +7,13 @@ import {
   Question,
   QuestionType,
   SelfTag,
+  isKnown,
   isMastered,
   percent,
   selfTagLabel,
   typeLabel,
 } from './schema';
-import { isDue } from './srs';
+import { dayStart, isDue } from './srs';
 
 export interface TypeStat {
   type: QuestionType;
@@ -115,7 +116,12 @@ export interface OverviewCounts {
   dueCount: number;
   /** 错过的、且还没掌握的题数 */
   wrongCount: number;
-  favCount: number;
+  /** 被用户标成熟知、不会再出的题数 */
+  knownCount: number;
+  /** 还会出现在练题里的题数（总数 - 熟知） */
+  practiceTotal: number;
+  /** 今天第一次作答的题数（用来对比「今天最少学几个新题」的目标） */
+  newToday: number;
 }
 
 export function overviewCounts(
@@ -128,10 +134,14 @@ export function overviewCounts(
   let fresh = 0;
   let dueCount = 0;
   let wrongCount = 0;
-  let favCount = 0;
+  let knownCount = 0;
+  let newToday = 0;
+  const t0 = dayStart(now);
 
   for (const q of questions) {
     const p = progressOf(q.id);
+    if (isKnown(p)) knownCount += 1;
+    if (p && p.firstSeenAt >= t0) newToday += 1;
     if (!p || !p.seen) {
       fresh += 1;
       continue;
@@ -139,8 +149,8 @@ export function overviewCounts(
     answered += 1;
     if (isMastered(p)) mastered += 1;
     else if (p.wrong > 0) wrongCount += 1;
-    if (isDue(p, now)) dueCount += 1;
-    if (p.fav) favCount += 1;
+    // 熟知的题不再进练题队列，自然也不算「到期待复习」
+    if (!isKnown(p) && isDue(p, now)) dueCount += 1;
   }
 
   return {
@@ -151,7 +161,9 @@ export function overviewCounts(
     fresh,
     dueCount,
     wrongCount,
-    favCount,
+    knownCount,
+    practiceTotal: questions.length - knownCount,
+    newToday,
   };
 }
 

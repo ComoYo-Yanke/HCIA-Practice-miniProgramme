@@ -112,7 +112,7 @@ miniprogram/
     ai-prompts.ts  AI 提示词与输出清洗
     more-banks.ts  「获取更多题库」页内容
   services/      唯一允许调 wx.* 的层
-    db.ts          存储：题库注册表、进度、作答明细、AI 缓存、备份恢复
+    db.ts          存储：题库注册表、进度、作答明细、AI 策略缓存、备份恢复
     ai.ts          Ollama 调用（/api/generate、/api/tags）
   pages/         home / practice / wrongbook / stats / bank / more
 ```

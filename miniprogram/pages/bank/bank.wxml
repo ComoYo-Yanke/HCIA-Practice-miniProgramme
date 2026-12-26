@@ -47,6 +47,16 @@
 
     <view class="btn btn-ghost btn-block more-btn" bindtap="goMoreBanks">获取更多题库</view>
 
+    <view class="section-title">熟知题目</view>
+    <view class="btn btn-ghost btn-block more-btn" bindtap="goKnown">
+      查看熟知列表<text wx:if="{{knownCount > 0}}">（{{knownCount}} 题）</text>
+    </view>
+    <view class="tiny dim list-tip">答对时点「加入熟知」的题会进这里，练题时不再出现；标熟知的题同时算已掌握。想让它重新出题就在这里移出。</view>
+    <view class="btn btn-ghost btn-block more-btn" bindtap="goMastered" wx:if="{{masteredCount > 0}}">
+      巩固已掌握的题（{{masteredCount}} 题）
+    </view>
+    <view class="tiny dim list-tip">回头把这批题再过一遍；答错了可以当场「移出已掌握」，题就会回到规划里重新排。</view>
+
     <view class="section-title">练习设置</view>
     <view class="card">
       <view class="row between set-row">
@@ -61,7 +71,7 @@
           >{{item.label}}</view>
         </view>
       </view>
-      <view class="tiny dim set-tip">错题越多，插回越频繁；强化档会明显更偏向错题。</view>
+      <view class="tiny dim set-tip">新题首次答错会追 2 次、都答对才过；以前做过的题这次做错只追 1 次，答对就过，还没对就继续追。追对之后今天不再出，跨天的复习至少隔 1 天。强化档回炉更密。</view>
 
       <view class="divider"></view>
 
@@ -78,6 +88,18 @@
         </view>
       </view>
       <view class="tiny dim set-tip">顺序便于系统学习；随机能检验真实水平，避免顺序记忆。</view>
+
+      <view class="divider"></view>
+
+      <view class="row between set-row">
+        <text>每日新题目标</text>
+        <view class="row stepper">
+          <view class="step-btn" bindtap="decDailyNewTarget">−</view>
+          <text class="step-val">{{dailyNewTarget}}</text>
+          <view class="step-btn" bindtap="incDailyNewTarget">＋</view>
+        </view>
+      </view>
+      <view class="tiny dim set-tip">今天没学够这个数之前，已经掌握的题一律不出，优先出新题和错题；学够了才把已掌握的题放回来（排在最后，出得少）。设为 0 表示不限制。</view>
 
       <view class="divider"></view>
 
